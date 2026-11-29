@@ -14,3 +14,8 @@
 Mirror: `.kilo/handoff.md` must be byte-identical to this file (verify `diff -q research_state/agent_handoff.md .kilo/handoff.md`; re-sync after every refresh — the harness does NOT auto-sync the `.kilo/` mirrors).
 
 (End of file - total 14 lines)
+## Cycle refresh — 2026-11-29 (agent)
+- Verified mirrors rc=0 both; HEAD 1e8efdf9c847d666ef02096cfe4d41bd4f8fa9dd; git status clean; ls-remote matches HEAD.
+- verify_v6_selection_authorization_1.py rc=0 ok:true failures:[] manifest_hash 7031ee6264e7d2df2190588c82f9b2eac059a0d2b73dbe70da0d89eef71ffe8d.
+- Combined acceptance run 48 passed (tests/test_v6_campaign.py 4 + resume/holdout/data_fetcher 36 + pilot_auth/revalidation 8).
+- BRAIN-001..005 complete; holdout date-gated until 2027-01-20T02:00:00Z; known code-hash exception + prompt-injection artifact reported, not remediated.
