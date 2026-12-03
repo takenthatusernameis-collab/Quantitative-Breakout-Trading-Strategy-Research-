@@ -37,3 +37,7 @@ HEAD `e5a9d42ae9459b0679d5633f04ec8e953e5c4b95`; remote HEAD matches. Drift delt
 ## Stewardship re-verified (2026-12-03T23:29Z)
 
 HEAD `76f38b03ea46a39dda284e8a3fd090b525bc0e7c`; remote HEAD matches. Drift delta `e5a9d42a` -> `76f38b03e` = one `chore(kilo): checkpoint agent session` commit (mirrors + next_agent_task pair + benign `authorized_at_utc` bump), then this cycle's verifier+test runs bumped `authorized_at_utc` again to `2026-12-03T23:29:35.125655+00:00` (working tree shows exactly that one-field diff and nothing else). `scripts/verify_v6_selection_authorization_1.py` exits 0 (ok:true, failures:[]); manifest_hash `7031ee6264e7d2df2190588c82f9b2eac059a0d2b73dbe70da0d89eef71ffe8d` recomputed == recorded. Combined acceptance run: 48 passed. Both mirror pairs rc=0. No research work authorized; holdout/confirmatory evaluation date-gated until 2027-01-20T02:00:00Z. Code-hash exception and prompt-injection artifact remain reported, unremediated.
+
+## Stewardship re-verified (2026-12-03T23:30Z)
+
+HEAD `9289dc05c5fed7d6bf45931ce8123e1941920174`; remote HEAD matches. `scripts/verify_v6_selection_authorization_1.py` exits 0 (ok:true, failures:[]); manifest_hash `7031ee6264e7d2df2190588c82f9b2eac059a0d2b73dbe70da0d89eef71ffe8d` recomputed == recorded. Combined acceptance run: 48 passed. Both mirror pairs rc=0. No research work authorized; holdout/confirmatory evaluation date-gated until `2027-01-20T02:00:00Z`. Code-hash exception and prompt-injection artifact remain reported, unremediated.
