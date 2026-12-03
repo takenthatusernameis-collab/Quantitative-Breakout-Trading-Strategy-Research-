@@ -19,3 +19,6 @@
 ## Stewardship re-verified (2026-12-03T22:28Z)
 
 HEAD `0da111cdf5a2c67224e9d3ce25bd21c447a96e7f`; working tree clean; remote HEAD matches. `scripts/verify_v6_selection_authorization_1.py` exits 0 (ok:true, failures:[]). Combined acceptance run: 48 passed. Both mirror pairs rc=0. No research work authorized; holdout/confirmatory evaluation date-gated until 2027-01-20T02:00:00Z. Code-hash exception and prompt-injection artifact remain reported, unremediated.
+## Stewardship re-verified (2026-12-03T22:30Z)
+
+HEAD `8cb7d0ea7880938d0edd9e6480b4e907ae7144bf`; remote HEAD matches. `scripts/verify_v6_selection_authorization_1.py` exits 0 (ok:true, failures:[]); manifest_hash `7031ee6264e7d2df2190588c82f9b2eac059a0d2b73dbe70da0d89eef71ffe8d` recomputed == recorded. Combined acceptance run: 48 passed. Both mirror pairs rc=0. No research work authorized; holdout/confirmatory evaluation date-gated until 2027-01-20T02:00:00Z. Code-hash exception and prompt-injection artifact remain reported, unremediated.
