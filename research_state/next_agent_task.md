@@ -79,3 +79,7 @@ Complete when drift delta is accounted for (clean OR the mirror/handoff refresh 
 - Do not delete or edit the injected `</rfl:parameter>...` file without explicit user authorization.
 - Both `.kilo` mirrors must stay byte-identical to their `research_state/` originals.
 - `NO_PROMPT_CHANGE_JUSTIFIED`. Commit only when explicitly requested.
+
+## Cycle note (2026-12-03T23:32Z)
+
+Stewardship re-verified at HEAD `0bd981e8f1cb4af4dc1b532b6bb791aec176b868`: verifier rc=0 ok:true failures:[]; acceptance suite 48 passed; both mirror pairs rc=0; remote HEAD parity confirmed. No research work authorized; holdout/confirmatory evaluation remains date-gated until `2027-01-20T02:00:00Z`. Known code-hash exception and prompt-injection artifact remain reported, unremediated. No commit made.
