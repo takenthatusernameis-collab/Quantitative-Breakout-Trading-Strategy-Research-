@@ -17,3 +17,6 @@
 - Mirror: `.kilo/handoff.md` must be byte-identical to this file (verify `diff -q research_state/agent_handoff.md .kilo/handoff.md`; re-sync after every refresh — the harness does NOT auto-sync the `.kilo/` mirrors).
 
 (End of file - total 17 lines)
+## Stewardship re-verified (2026-12-03T21:44Z)
+
+HEAD `e1fbd28916680d0b6960fa514418bdf99a5d299f`; working tree clean; remote HEAD matches. `scripts/verify_v6_selection_authorization_1.py` exits 0 (ok:true, failures:[]). Combined acceptance run: 48 passed. Both mirror pairs rc=0. No research work authorized; holdout/confirmatory evaluation date-gated until 2027-01-20T02:00:00Z. Code-hash exception and prompt-injection artifact remain reported, unremediated.
