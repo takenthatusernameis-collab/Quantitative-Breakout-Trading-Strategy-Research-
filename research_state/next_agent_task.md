@@ -2,16 +2,16 @@
 
 Read `research_state/agent_handoff.md` first. Its `.kilo/handoff.md` twin must be byte-identical. The `research_state/` originals are the source of truth — the harness checkpoints them but does NOT auto-sync the `.kilo/` mirrors; re-copy mirrors after every refresh and verify with `diff -q` (both pairs rc=0).
 
-## Current state (verified at stewardship cycle completion, 2026-12-04T15:07:50Z @ `784cbe59cfc992c763839e89fca01fb04cab0526`)
+## Current state (verified at stewardship cycle completion, 2026-12-04T15:08:50Z @ `41e0f2e6f63e5be29ad19b88d0ddfdd2298a42b7`)
 
-- HEAD is `784cbe59cfc992c763839e89fca01fb04cab0526` (`git ls-remote origin main` == HEAD). Working tree clean. No commit made this cycle.
+- HEAD is `41e0f2e6f63e5be29ad19b88d0ddfdd2298a42b7` (`git ls-remote origin main` == HEAD). Working tree clean. No commit made this cycle.
 - Stewardship cycle re-verified: `scripts/verify_v6_selection_authorization_1.py` exits 0, ok:true, failures:[], manifest_hash recomputed == recorded `7031ee6264e7d2df2190588c82f9b2eac059a0d2b73dbe70da0d89eef71ffe8d`. Combined acceptance suite 48 passed rc=0. Both mirror pairs rc=0. BRAIN-001 RESOLVED_VERIFIED.
 - Holdout/confirmatory evaluation remains date-gated until `2027-01-20T02:00:00Z` — do NOT start (`research/holdout_campaign_result.json` absent).
 - Known code-hash exception (`scripts/verify_research_v6_spec.py` exits 1, 2 documented failures) and prompt-injection artifact remain reported, unremediated. Do NOT remediate without explicit authorization.
 
 ## Next substantive task
 
-There is no research work authorized. Confirm stewardship re-verified (HEAD `784cbe59cfc992c763839e89fca01fb04cab0526` or later, mirrors rc=0 both pairs, acceptance tests green, verifier rc=0), account for drift delta, report known code-hash exception and prompt-injection artifact, and await the holdout date gate (2027-01-20T02:00:00Z). Do not look for additional research work. Do not consume `v6-selection-20261022`.
+There is no research work authorized. Confirm stewardship re-verified (HEAD `41e0f2e6f63e5be29ad19b88d0ddfdd2298a42b7` or later, mirrors rc=0 both pairs, acceptance tests green, verifier rc=0), account for drift delta, report known code-hash exception and prompt-injection artifact, and await the holdout date gate (2027-01-20T02:00:00Z). Do not look for additional research work. Do not consume `v6-selection-20261022`.
 
 ## Start here
 
