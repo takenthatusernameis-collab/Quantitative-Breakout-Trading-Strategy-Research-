@@ -1,13 +1,13 @@
 # Next Agent Task: Stewardship Cycle Continuation
 
 ## Objective
-Perform a routine stewardship cycle to verify repository integrity, confirm the v2 confirmatory window status, and record the result. No code changes and no v2 research work are authorized in this session.
+Run the periodic stewardship cycle verification to confirm system integrity, update the durable handoff, and maintain authorization state. No code changes and no v2 research work are authorized in this session.
 
-## Context
-- **Current HEAD**: `52a141f4029a033248e5efb135a479a48e071b2a` (stewardship cycle verified; working tree clean; remote synchronized; no commit made). Drift delta accounted for: HEAD matches remote; working tree clean.
+## Current State (as of 2026-12-07T16:24:50Z)
+- **HEAD**: `0a766634995c953cfde00078e5e29f712a906fb7` (clean working tree, remote synchronized, no commit made). Drift delta accounted for: HEAD advanced `52a141f4029a033248e5efb135a479a48e071b2a` -> `0a766634995c953cfde00078e5e29f712a906fb7` via benign checkpoint commit.
 - **Working tree**: Clean
 - **Remote**: Synchronized (`git rev-parse HEAD` == `git ls-remote origin main`)
-- **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite not run (pytest unavailable in this environment); readiness preflight rc=1 with evaluation_eligible:false; BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true)
+- **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite not run (pytest unavailable in this environment); readiness preflight rc=1 with evaluation_eligible:false; BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true; manifest_hash `7031ee6264e7d2df2190588c82f9b2eac059a0d2b73dbe70da0d89eef71ffe8d` recomputed == recorded)
 - **v2 Confirmatory Window**: In progress since `2026-10-19T22:00:00Z`
 - **Window Progress**: ~41 days remaining
 - **Earliest End**: `2027-01-17T22:00:00Z` (90 days / 2,160 closed hourly candles)
@@ -28,6 +28,8 @@ Confirm: working tree clean, HEAD matches remote.
 ```bash
 python3 scripts/verify_research_v6_spec.py
 python3 scripts/v6_readiness_preflight.py
+python3 scripts/verify_v2_confirmatory_path.py
+python3 scripts/verify_v6_selection_authorization_1.py
 python3 -m pytest tests/test_v6_confirmatory.py tests/test_v6_readiness_preflight.py -v
 ```
 Expected:
