@@ -3,8 +3,8 @@
 ## Objective
 Run the periodic stewardship cycle verification to confirm system integrity, update the durable handoff, and maintain authorization state. No code changes and no v2 research work are authorized in this session.
 
-## Current State (as of 2026-12-07T16:24:50Z)
-- **HEAD**: `0a766634995c953cfde00078e5e29f712a906fb7` (clean working tree, remote synchronized, no commit made). Drift delta accounted for: HEAD advanced `52a141f4029a033248e5efb135a479a48e071b2a` -> `0a766634995c953cfde00078e5e29f712a906fb7` via benign checkpoint commit.
+## Current State (as of 2026-12-07T17:38:43Z)
+- **HEAD**: `6cbccc4ed5b580b28f75c923086e7447c77439c4` (clean working tree, remote synchronized, no commit made). Drift delta accounted for: HEAD advanced `d0625ca969348e5269b34cf3c94a7b121ccbb0cd` -> `6cbccc4ed5b580b28f75c923086e7447c77439c4` via benign checkpoint commit.
 - **Working tree**: Clean
 - **Remote**: Synchronized (`git rev-parse HEAD` == `git ls-remote origin main`)
 - **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite not run (pytest unavailable in this environment); readiness preflight rc=1 with evaluation_eligible:false; BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true; manifest_hash `7031ee6264e7d2df2190588c82f9b2eac059a0d2b73dbe70da0d89eef71ffe8d` recomputed == recorded)
