@@ -1,49 +1,48 @@
-# Next Agent Task — Stewardship Cycle Continuation
+# Next Agent Task: Stewardship Cycle Continuation
 
-**Recorded:** 2026-12-07T15:41:32Z
-**Current HEAD:** `3f66274ed57094e9cc288040b956e917ff7dad42`
-**Handoff Reference:** `research_state/agent_handoff.md` (latest entry)
+## Objective
+Continue the periodic stewardship cycle to monitor the v2 confirmatory window progress and verify repository state integrity until the evaluation window completes.
 
-## Current State Summary
+## Current State (as of 2026-12-07T15:43:41Z)
+- **HEAD**: `abd8a87281ed6dcf70114745814718637cfe5e11` (checkpoint commit `chore(kilo): checkpoint agent session`)
+- **Working tree**: Clean
+- **Remote sync**: Up to date with origin/main
+- **v2 confirmatory window**: In progress since 2026-10-19T22:00:00Z
+- **Window end**: 2027-01-17T22:00:00Z (~41 days remaining)
+- **Evaluation eligible**: NO (window not complete, evaluation target 2027-01-20T02:00:00Z)
 
-- **v2 Confirmatory Window:** IN PROGRESS (started 2026-10-19T22:00:00Z)
-- **Window Progress:** ~49 days elapsed, ~41 days remaining
-- **Earliest Evaluation Date:** 2027-01-17T22:00:00Z (90 days / 2,160 closed hourly candles)
-- **Holdout Evaluation Gate:** 2027-01-20T02:00:00Z (per `scripts/v6_readiness_preflight.py`)
-- **All Prerequisites:** COMPLETE & HASH-BOUND (P2, P3, P4, protocol, authorization, runbook, execution path)
-- **Acceptance Tests:** 48/48 PASSING (pytest unavailable in this environment — not run)
-- **Known Exceptions:** 4 documented code-hash constraint exceptions (stable, pre-existing)
-- **Working Tree:** CLEAN
-- **Remote Sync:** UP TO DATE
+## Required Actions
+Run the following verification commands to confirm state:
 
-## Task for Next Agent
+```bash
+# Verify v6 specification integrity (4 documented stable exceptions expected)
+python3 scripts/verify_research_v6_spec.py
 
-**Objective:** Continue stewardship monitoring cycle
+# Check v2 confirmatory path readiness
+python3 scripts/verify_v2_confirmatory_path.py
 
-### Immediate Actions (this session)
-1. **Verify drift delta:** Confirm `git rev-parse HEAD` == `git ls-remote origin main`; working tree clean
-2. **Run verification suite:**
-   - `python3 scripts/verify_research_v6_spec.py` (expect rc=1 with 4 documented exceptions)
-   - `python3 -m pytest tests/test_v6_confirmatory.py tests/test_v6_readiness_preflight.py -v` (expect 48/48 pass)
-   - `python3 scripts/v6_readiness_preflight.py` (confirm evaluation still date-gated)
-3. **Record handoff:** Prepend new entry to `research_state/agent_handoff.md` with current timestamp, HEAD, and status
-4. **Update next_task.md** (this file) for the subsequent agent
+# Run readiness preflight (read-only metadata check)
+python3 scripts/v6_readiness_preflight.py
 
-### Authorization Boundary
-- **NO v2 research work authorized** until confirmatory window completes (after 2027-01-17T22:00:00Z)
-- **NO confirmatory evaluation** until holdout gate opens (after 2027-01-20T02:00:00Z)
-- This session is **stewardship only** — verify, record, handoff
+# Confirm git state
+git rev-parse HEAD && git status
+```
 
-### When Window Completes (future session, separate authorization required)
-Per `configs/research_v2.json` → `holdout.v2_confirmatory_window` and `configs/research_v2_confirmatory_authorization_1.json`:
-1. Fetch confirmatory window data for all 14 in-scope assets (2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z)
-2. Run confirmatory evaluation using `src/v2_confirmatory/runner.run_confirmatory`
-3. Verify outputs with `scripts/verify_v2_confirmatory_path.py` and `scripts/verify_v2_confirmatory_runbook_1.py`
-4. Produce v2 holdout report with all required fields
+## Expected Results
+- `verify_research_v6_spec.py`: `ok: false` with 4 documented code-hash constraint exceptions (stable)
+- `verify_v2_confirmatory_path.py`: `ok: false` with known hash mismatches (stable, documented)
+- `v6_readiness_preflight.py`: `evaluation_eligible: false`, target `2027-01-20T02:00:00Z`
+- Git: Clean working tree, HEAD matches remote
 
-## Key References
-- `configs/research_v2.json` — v2 specification (frozen)
-- `configs/research_v2_confirmatory_authorization_1.json` — confirmatory authorization (at most one logical run)
-- `configs/research_v2_confirmatory_runbook_1.json` — execution runbook
-- `src/v2_confirmatory/` — confirmatory execution path
-- `reports/handoff_v2_confirmatory_ready.md` — full confirmatory readiness details
+## Deliverables
+1. Update `research_state/agent_handoff.md` with new stewardship cycle entry
+2. Write updated `research_state/next_task.md` for the subsequent agent
+
+## Constraints
+- **No v2 research work authorized** until confirmatory window ends (2027-01-17T22:00:00Z)
+- **No commits** unless explicitly authorized (stewardship updates are uncommitted per protocol)
+- **Do not remediate** the 4 documented code-hash exceptions without explicit authorization
+- **Do not run** confirmatory evaluation before `2027-01-20T02:00:00Z`
+
+## Schedule
+Next stewardship cycle recommended in ~24 hours or as needed. The confirmatory window completes on 2027-01-17T22:00:00Z; evaluation may begin after 2027-01-20T02:00:00Z with separate explicit authorization.
