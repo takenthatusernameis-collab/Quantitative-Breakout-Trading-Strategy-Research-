@@ -4,7 +4,7 @@
 Run the periodic stewardship cycle verification to confirm system integrity, update the durable handoff, and maintain authorization state.
 
 ## Current State (as of 2026-12-07T15:53:41Z)
-- **HEAD**: `4630c76de1cf2cdca5792e7250a9d8d53f864174` (clean working tree, remote in sync)
+- **HEAD**: `3e6671b2ed5021c5600e766d85a750f834a21dbc` (clean working tree, remote in sync). Prior recorded HEAD `4630c76de1cf2cdca5792e7250a9d8d53f864174` was stale; corrected to `3e6671b2ed5021c5600e766d85a750f834a21dbc`.
 - **v2 Confirmatory Window**: In progress (~41 days remaining), earliest end `2027-01-17T22:00:00Z`
 - **v2 Evaluation**: NOT STARTED (window not complete)
 - **Authorization**: Intact (`research_state/campaign_authorization.json` authorized:true)
