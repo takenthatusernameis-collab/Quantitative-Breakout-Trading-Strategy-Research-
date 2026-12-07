@@ -1,7 +1,7 @@
 Wait for v2 confirmatory window to complete (earliest end `2027-01-17T22:00:00Z`, requires 2160 closed hourly candles from window start `2026-10-19T22:00:00Z`). Current date 2026-12-07 (~41 days remaining; window not complete). No v2 research work is authorized until the window ends.
 
 Each stewardship cycle:
-1. Verify drift delta: `git rev-parse HEAD` == `git ls-remote origin main`, working tree clean, remote HEAD equals local. (HEAD currently `9fd795e8e355b7a1f78d9f805ac47d3a231951bb`.)
+1. Verify drift delta: `git rev-parse HEAD` == `git ls-remote origin main`, working tree clean, remote HEAD equals local. (HEAD currently `e1000aaa90d85e0ac892e44ef2b3c70041ebcc41`.)
 2. Re-run the offline verifier `scripts/verify_research_v6_spec.py` (expect rc=1 with the 4 stable documented code-hash exceptions; do NOT remediate without authorization).
 3. Re-run the acceptance suite `pytest tests/test_v6_confirmatory.py tests/test_v6_readiness_preflight.py` (expect 48/48, rc=0).
 4. Confirm BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true) and authorization state intact (`research_state/campaign_authorization.json` authorized:true).
