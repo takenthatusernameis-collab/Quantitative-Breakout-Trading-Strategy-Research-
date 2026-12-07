@@ -4,7 +4,7 @@
 Perform a routine stewardship cycle to verify repository integrity, confirm the v2 confirmatory window status, and record the result. No code changes and no v2 research work are authorized in this session.
 
 ## Context
-- **Current HEAD**: `73f04c458903aa381bc074b3458290864bd24308` (stewardship cycle verified; working tree clean; remote synchronized; no commit made)
+- **Current HEAD**: `50c2ed85891db4677c153539a2673f1a21547418` (stewardship cycle verified; working tree clean; remote synchronized; no commit made). Drift delta accounted for: prior entry recorded `73f04c458903aa381bc074b3458290864bd24308` (stale); corrected HEAD `50c2ed85891db4677c153539a2673f1a21547418` matches remote.
 - **Working tree**: Clean
 - **Remote**: Synchronized (`git rev-parse HEAD` == `git ls-remote origin main`)
 - **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite 48/48 (rc=0); BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true)
