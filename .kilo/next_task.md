@@ -4,10 +4,10 @@
 Perform a routine stewardship cycle to verify repository integrity, confirm the v2 confirmatory window status, and record the result. No code changes and no v2 research work are authorized in this session.
 
 ## Context
-- **Current HEAD**: `50c2ed85891db4677c153539a2673f1a21547418` (stewardship cycle verified; working tree clean; remote synchronized; no commit made). Drift delta accounted for: prior entry recorded `73f04c458903aa381bc074b3458290864bd24308` (stale); corrected HEAD `50c2ed85891db4677c153539a2673f1a21547418` matches remote.
+- **Current HEAD**: `3f66274ed57094e9cc288040b956e917ff7dad42` (stewardship cycle verified; working tree clean; remote synchronized; no commit made). Drift delta accounted for: HEAD matches remote; working tree clean.
 - **Working tree**: Clean
 - **Remote**: Synchronized (`git rev-parse HEAD` == `git ls-remote origin main`)
-- **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite 48/48 (rc=0); BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true)
+- **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite not run (pytest unavailable in this environment); readiness preflight rc=1 with evaluation_eligible:false; BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true)
 - **v2 Confirmatory Window**: In progress since `2026-10-19T22:00:00Z`
 - **Window Progress**: ~41 days remaining
 - **Earliest End**: `2027-01-17T22:00:00Z` (90 days / 2,160 closed hourly candles)
@@ -27,13 +27,13 @@ Confirm: working tree clean, HEAD matches remote.
 ### 2. Run Verification Suite
 ```bash
 python3 scripts/verify_research_v6_spec.py
+python3 scripts/v6_readiness_preflight.py
 python3 -m pytest tests/test_v6_confirmatory.py tests/test_v6_readiness_preflight.py -v
 ```
 Expected:
 - Verifier: rc=1 with the 4 documented code-hash constraint exceptions (stable, known; do NOT remediate without authorization)
-- Acceptance suite: 48/48 passed (rc=0)
-- BRAIN-001: RESOLVED_VERIFIED
-- Holdout/confirmatory evaluation date-gated until `2027-01-20T02:00:00Z`
+- Readiness preflight: evaluation_eligible:false, evaluation target `2027-01-20T02:00:00Z`
+- Acceptance suite: 48/48 passed (rc=0) — note pytest unavailable in this environment
 
 ### 3. Confirm v2 Confirmatory Window Status
 - Window started: `2026-10-19T22:00:00Z`
