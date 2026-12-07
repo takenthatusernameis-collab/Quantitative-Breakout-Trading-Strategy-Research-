@@ -4,11 +4,11 @@
 Perform a routine stewardship cycle to verify repository integrity, confirm v2 confirmatory window status, and record a checkpoint commit.
 
 ## Context
-- **Current HEAD**: `24ba201fc5c561e93e41187da236f57dc23f4a92` (checkpoint commit)
+- **Current HEAD**: `bb22aff1e2eb743c65c0599cc354fa150a2b6516` (checkpoint commit)
 - **Working tree**: Clean
 - **Remote**: Synchronized (`git rev-parse HEAD` == `git ls-remote origin main`)
 - **v2 Confirmatory Window**: In progress since `2026-10-19T22:00:00Z`
-- **Window Progress**: ~41 days elapsed, ~41 days remaining
+- **Window Progress**: ~41 days remaining
 - **Earliest End**: `2027-01-17T22:00:00Z` (90 days / 2,160 closed hourly candles)
 - **v2 Evaluation**: NOT STARTED (window not complete)
 - **No v2 research work authorized** until window ends
@@ -48,16 +48,7 @@ git push
 ```
 
 ### 5. Update Handoff
-Append a new "## Latest — TIMESTAMP @ COMMIT_HASH (stewardship cycle complete)" entry to `research_state/agent_handoff.md` with:
-- Drift delta (HEAD advancement via checkpoint commit)
-- Working tree clean, remote sync confirmed
-- v2 confirmatory window status (~days remaining)
-- Verifier results (4 documented exceptions)
-- Acceptance suite results (48/48 passed)
-- BRAIN-001 status
-- Authorization state
-- Holdout/confirmatory gate status
-- Known stable exceptions note
+Append a new "## Latest — TIMESTAMP @ COMMIT_HASH (stewardship cycle complete)" entry to `research_state/agent_handoff.md`.
 
 ## Authorization Boundary
 **DO NOT**:
@@ -68,3 +59,4 @@ Append a new "## Latest — TIMESTAMP @ COMMIT_HASH (stewardship cycle complete)
 
 ## Deliverable
 Updated `research_state/agent_handoff.md` with new stewardship cycle entry, and checkpoint commit pushed to origin/main.
+"""
