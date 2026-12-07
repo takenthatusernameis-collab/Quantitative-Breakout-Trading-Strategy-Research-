@@ -1,10 +1,10 @@
-# Next Agent Task: Stewardship Cycle Verification
+# Next Agent Task: Stewardship Cycle Continuation
 
 ## Objective
 Run the periodic stewardship cycle verification to confirm system integrity, update the durable handoff, and maintain authorization state.
 
-## Current State (as of 2026-12-07T15:50:16Z)
-- **HEAD**: `4f32b1745e2146770004fa362e27d64f249cddf5` (clean working tree, remote in sync)
+## Current State (as of 2026-12-07T15:53:41Z)
+- **HEAD**: `4630c76de1cf2cdca5792e7250a9d8d53f864174` (clean working tree, remote in sync)
 - **v2 Confirmatory Window**: In progress (~41 days remaining), earliest end `2027-01-17T22:00:00Z`
 - **v2 Evaluation**: NOT STARTED (window not complete)
 - **Authorization**: Intact (`research_state/campaign_authorization.json` authorized:true)
@@ -33,7 +33,7 @@ git ls-remote origin main
 
 ### 3. Update Handoff
 - Prepend a new "## Latest — <timestamp> @ `<HEAD>` (stewardship cycle complete)" entry to `research_state/agent_handoff.md`
-- Include: drift delta, window status, verifier results, authorization state, known exceptions
+- Include: drift delta (account for any change from the previously recorded HEAD), window status, verifier results, authorization state, known exceptions
 - Do NOT commit (per standing instruction: handoff/next-task updates recorded; no commit made)
 
 ### 4. Known Stable Exceptions (DO NOT REMEDIATE)
