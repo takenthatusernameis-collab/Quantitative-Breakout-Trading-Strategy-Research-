@@ -1,10 +1,10 @@
 # Next Agent Task: Stewardship Cycle Verification
 
 ## Objective
-Perform a routine stewardship cycle to verify repository integrity, confirm the v2 confirmatory window status, and record a checkpoint commit.
+Perform a routine stewardship cycle to verify repository integrity, confirm the v2 confirmatory window status, and record the result. No code changes and no v2 research work are authorized in this session.
 
 ## Context
-- **Current HEAD**: `708c9672706a24f033a89edb843ed776020761c9` (checkpoint commit, pushed to origin/main)
+- **Current HEAD**: `27455c46f00f2686af762d618435aa287e6a0d37` (checkpoint commit `27455c46f chore(kilo): checkpoint agent session`, pushed to origin/main)
 - **Working tree**: Clean
 - **Remote**: Synchronized (`git rev-parse HEAD` == `git ls-remote origin main`)
 - **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite 48/48 (rc=0); BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true)
@@ -41,14 +41,8 @@ Expected:
 - Earliest end: `2027-01-17T22:00:00Z`
 - No evaluation permitted before the window completes
 
-### 4. Record Checkpoint Commit (if no other changes)
-```bash
-git commit --allow-empty -m "chore(kilo): checkpoint agent session"
-git push
-```
-
-### 5. Update Handoff
-Append a new "## Latest — TIMESTAMP @ COMMIT_HASH (stewardship cycle complete)" entry to `research_state/agent_handoff.md` and `.kilo/handoff.md` (byte-identical pairs), recording the cycle result. Update the HEAD reference in `.kilo/next_task.md`. Do not commit unless authorized.
+### 4. Update Handoff
+Append a new "## Latest — TIMESTAMP @ COMMIT_HASH (stewardship cycle complete)" entry to `.kilo/handoff.md` and `research_state/agent_handoff.md` (byte-identical pairs), recording the cycle result. Update the HEAD reference in `.kilo/next_task.md` and `research_state/next_task.md`. Do not commit unless authorized.
 
 ## Authorization Boundary
 **DO NOT**:
@@ -58,4 +52,4 @@ Append a new "## Latest — TIMESTAMP @ COMMIT_HASH (stewardship cycle complete)
 - Remediate the 4 documented code-hash exceptions without explicit authorization
 
 ## Deliverable
-Updated `research_state/agent_handoff.md` and `.kilo/handoff.md` with a new stewardship cycle entry, and a checkpoint commit pushed to origin/main.
+Updated `.kilo/handoff.md` and `research_state/agent_handoff.md` with a new stewardship cycle entry. No new commit unless authorized.
