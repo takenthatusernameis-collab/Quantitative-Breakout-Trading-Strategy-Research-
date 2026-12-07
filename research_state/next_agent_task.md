@@ -4,7 +4,7 @@
 Perform a routine stewardship cycle to verify repository integrity, confirm the v2 confirmatory window status, and record a checkpoint commit.
 
 ## Context
-- **Current HEAD**: `355bc6ecc9af836e2163896e1f269a84346d5500` (checkpoint commit)
+- **Current HEAD**: `9fd795e8e355b7a1f78d9f805ac47d3a231951bb` (checkpoint commit, pushed to origin/main)
 - **Working tree**: Clean
 - **Remote**: Synchronized (`git rev-parse HEAD` == `git ls-remote origin main`)
 - **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite 48/48 (rc=0); BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true)
