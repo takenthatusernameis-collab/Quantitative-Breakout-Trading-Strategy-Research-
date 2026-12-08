@@ -1,3 +1,15 @@
+## Latest — 2026-12-08T06:56:10Z @ e9b194340a29c18616161993579beeda741ea6ab (stewardship cycle complete)
+
+- Drift delta accounted for: HEAD at e9b194340a29c18616161993579beeda741ea6ab; working tree clean; remote synced (`git rev-parse HEAD` == `git ls-remote origin main`).
+- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z.
+- verify_research_v6_spec.py: rc=1, 4 documented code-hash exceptions (stable).
+- verify_v2_confirmatory_path.py: rc=1, known hash mismatches (stable).
+- v6_readiness_preflight.py: rc=1, evaluation_eligible=false.
+- verify_research_v2_selection_authorization_1.py: rc=1, authorized value of record retained.
+- BRAIN-001: RESOLVED_VERIFIED.
+- No v2 research work authorized. Handoff/next-task updates recorded for current HEAD; no new commit made.
+
+
 ## Latest — 2026-12-08T06:52:59Z @ ab330ac84c5d3ae172ac28d1c277b64efb3f2ffd (stewardship cycle complete)
 
 - Drift delta accounted for: HEAD advanced `47c0f09ca36fd21844c8766c05bf9086f4ed5f99` -> `ab330ac84c5d3ae172ac28d1c277b64efb3f2ffd` via benign checkpoint commit (`ab330ac84 chore(kilo): checkpoint agent session`); working tree clean; remote synced (`git rev-parse HEAD` == `git ls-remote origin main`).
