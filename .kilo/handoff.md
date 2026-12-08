@@ -1,11 +1,11 @@
-## Latest — 2026-12-08T16:21:32Z @ 40f34ebc147a7c5ef84b57662151d6c759e708ef (stewardship cycle complete)
+## Latest — 2026-12-08T16:22:13Z @ f8d1f8b5fc9effdea6af6e3ebd2eab8c19781ad1 (stewardship cycle complete)
 
-- Drift delta accounted for: HEAD at 40f34ebc147a7c5ef84b57662151d6c759e708ef; working tree clean; remote synced (`git rev-parse HEAD` == `git ls-remote origin main`).
+- Drift delta accounted for: HEAD advanced 40f34ebc147a7c5ef84b57662151d6c759e708ef -> f8d1f8b5fc9effdea6af6e3ebd2eab8c19781ad1 via benign checkpoint commit (`f8d1f8b5f chore(kilo): checkpoint agent session`); matches remote; `git rev-parse HEAD` == `git ls-remote origin main`; working tree clean.
 - v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z.
 - verify_research_v6_spec.py: rc=1, 4 documented code-hash exceptions (stable).
 - verify_v2_confirmatory_path.py: rc=1, known hash mismatches (stable).
 - v6_readiness_preflight.py: rc=1, evaluation_eligible=false.
-- verify_research_v2_selection_authorization_1.py: rc=1, authorized value of record retained.
+- verify_research_v2_selection_authorization_1.py: rc=1, known hash mismatches (stable).
 - BRAIN-001: RESOLVED_VERIFIED.
 - No v2 research work authorized. Handoff/next-task updates recorded for current HEAD; no new commit made.
 
