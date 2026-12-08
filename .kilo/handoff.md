@@ -1,3 +1,15 @@
+## Latest — 2026-12-08T18:20:58Z @ c15a40d4fb5030e1d7bad7fe57ee14c8ffe7bff5 (stewardship cycle complete)
+
+- Drift delta accounted for: prior recorded HEAD `3d6e4cc382cb117c23f2d0a0bd6c1daed3e16cf2` was stale; corrected to `c15a40d4fb5030e1d7bad7fe57ee14c8ffe7bff5` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
+- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z (~40 days remaining).
+- verify_research_v6_spec.py: rc=1, 4 documented code-hash exceptions (stable).
+- verify_v2_confirmatory_path.py: rc=1, known hash mismatches (stable).
+- v6_readiness_preflight.py: rc=1, evaluation_eligible=false.
+- verify_research_v2_selection_authorization_1.py: rc=1, authorized value of record retained (stable).
+- verify_v2_confirmatory_runbook_1.py: rc=1, known hash mismatches (stable).
+- BRAIN-001: RESOLVED_VERIFIED.
+- No v2 research work authorized. Handoff/next-task updates recorded for current HEAD; no new commit made.
+
 ## Latest — 2026-12-08T18:20:24Z @ 3d6e4cc382cb117c23f2d0a0bd6c1daed3e16cf2 (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `6adfeba744b8ea8fab07c8875d5d0471e38fa402` was stale; corrected to `3d6e4cc382cb117c23f2d0a0bd6c1daed3e16cf2` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
