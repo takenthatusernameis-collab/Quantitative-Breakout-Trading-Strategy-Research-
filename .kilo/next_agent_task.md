@@ -1,57 +1,78 @@
 # Next Agent Task: Stewardship Cycle Continuation
 
-## Objective
-Run the periodic stewardship cycle verification to confirm system integrity, update the durable handoff, and maintain authorization state. No code changes and no v2 research work are authorized in this session.
+**Recorded:** 2026-12-08T03:49:51Z
+**Current HEAD:** `6f8043dbbc8c6472e2a131de055a3eaf34990fd0`
+**Project State:** v2 confirmatory window in progress
 
-## Current State (as of 2026-12-07T19:04:53Z)
-- **HEAD**: `dd12d4b8bbaf81639e1c146380e46c51d567d9cd` (clean working tree, remote synchronized, no commit made). Drift delta accounted for: HEAD advanced `2af6339f3850aa19785fcf3648a2b2264d0c7459` -> `dd12d4b8bbaf81639e1c146380e46c51d567d9cd` via benign checkpoint commit.
-- **Working tree**: Clean
-- **Remote**: Synchronized (`git rev-parse HEAD` == `git ls-remote origin main`)
-- **Last verified state**: verifier rc=1 with the 4 stable documented code-hash exceptions; acceptance suite not run (pytest unavailable in this environment); readiness preflight rc=1 with evaluation_eligible:false; BRAIN-001 RESOLVED_VERIFIED (`research/data_manifest.json` provenance_ok:true, data_min_history_ok:true); authorization intact (`research_state/campaign_authorization.json` authorized:true; manifest_hash `7031ee6264e7d2df2190588c82f9b2eac059a0d2b73dbe70da0d89eef71ffe8d` recomputed == recorded)
-- **v2 Confirmatory Window**: In progress since `2026-10-19T22:00:00Z`
-- **Window Progress**: ~41 days remaining
-- **Earliest End**: `2027-01-17T22:00:00Z` (90 days / 2,160 closed hourly candles)
-- **v2 Evaluation**: NOT STARTED (window not complete); `research/holdout_campaign_result.json` absent
-- **No v2 research work authorized** until the window ends
+## Objective
+
+Perform a stewardship cycle to verify project integrity and update the durable handoff. No v2 research work is authorized until the confirmatory window completes.
+
+## Current State Summary
+
+| Parameter | Value |
+|-----------|-------|
+| v2 Confirmatory Window Start | 2026-10-19T22:00:00Z |
+| Minimum Duration | 2,160 hours (90 days) |
+| Earliest Possible End | 2027-01-17T22:00:00Z |
+| Days Elapsed | ~49 |
+| Days Remaining | ~41 |
+| v2 Evaluation Status | NOT STARTED (window not complete) |
+| Authorization | Intact (authorized: true) |
+
+## Verification Results (All Stable/Known)
+
+- **verify_research_v6_spec.py**: rc=1, 4 documented code-hash constraint exceptions (stable)
+- **verify_v2_confirmatory_path.py**: rc=1, known hash mismatches (stable, documented)
+- **verify_v2_confirmatory_protocol.py**: rc=1, known hash mismatches (stable, documented)
+- **verify_v2_confirmatory_runbook_1.py**: rc=1, known hash mismatches (stable, documented)
+- **v6_readiness_preflight.py**: evaluation_eligible=false, target 2027-01-20T02:00:00Z
+- **BRAIN-001**: RESOLVED_VERIFIED
+- **Git**: Working tree clean, HEAD == remote HEAD
+- **Acceptance suite**: Not run (pytest unavailable in this environment)
+
+## Known Exceptions (Stable, Not Remediated Without Authorization)
+
+1. Source tree canonical digest mismatch: recorded `3e8e4169...` vs recomputed `8cd17522...` (checkout enumeration order drift)
+2. Pre-existing v1 artifact hash mismatch: `research/candidate_manifest_v2.json`
+3. v1 campaign authorization code hash changed
+4. Various frozen artifacts not matching recorded hashes (documented in verification outputs)
 
 ## Required Actions
 
-### 1. Verify Repository State
-```bash
-git status
-git rev-parse HEAD
-git ls-remote origin main
-```
-Confirm: working tree clean, HEAD matches remote.
+1. **Run all verification scripts** to confirm state unchanged:
+   - `python3 scripts/verify_research_v6_spec.py`
+   - `python3 scripts/verify_v2_confirmatory_path.py`
+   - `python3 scripts/verify_v2_confirmatory_protocol.py`
+   - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
+   - `python3 scripts/v6_readiness_preflight.py`
 
-### 2. Run Verification Suite
-```bash
-python3 scripts/verify_research_v6_spec.py
-python3 scripts/v6_readiness_preflight.py
-python3 scripts/verify_v2_confirmatory_path.py
-python3 scripts/verify_v6_selection_authorization_1.py
-python3 -m pytest tests/test_v6_confirmatory.py tests/test_v6_readiness_preflight.py -v
-```
-Expected:
-- Verifier: rc=1 with the 4 documented code-hash constraint exceptions (stable, known; do NOT remediate without authorization)
-- Readiness preflight: evaluation_eligible:false, evaluation target `2027-01-20T02:00:00Z`
-- Acceptance suite: 48/48 passed (rc=0) — note pytest unavailable in this environment
+2. **Verify git state**:
+   - `git status` (should be clean)
+   - `git rev-parse HEAD` == `git ls-remote origin main`
 
-### 3. Confirm v2 Confirmatory Window Status
-- Window started: `2026-10-19T22:00:00Z`
-- Minimum hours: 2,160 (90 days)
-- Earliest end: `2027-01-17T22:00:00Z`
-- No evaluation permitted before the window completes
+3. **Update agent_handoff.md** with new "Latest — [timestamp] @ [HEAD] (stewardship cycle complete)" entry
 
-### 4. Update Handoff
-Append a new "## Latest — TIMESTAMP @ COMMIT_HASH (stewardship cycle complete)" entry to `.kilo/handoff.md` and `research_state/agent_handoff.md` (byte-identical pairs), recording the cycle result. Update the HEAD reference in `.kilo/next_task.md` and `research_state/next_task.md`. Do not commit unless authorized.
+4. **Update next_agent_task.md** for the subsequent agent
 
-## Authorization Boundary
-**DO NOT**:
-- Run any v2 confirmatory evaluation (window not complete)
-- Fetch confirmatory window data
-- Modify any v2 frozen artifacts
-- Remediate the 4 documented code-hash exceptions without explicit authorization
+## Authorization Boundaries
 
-## Deliverable
-Updated `.kilo/handoff.md` and `research_state/agent_handoff.md` with a new stewardship cycle entry. No new commit unless authorized.
+- **NO v2 research work authorized** until confirmatory window completes (after 2027-01-17T22:00:00Z)
+- **NO confirmatory evaluation** until window complete AND separate explicit authorization obtained
+- **NO modification** of v1 artifacts or v2 frozen artifacts
+- Stewardship cycles are read-only verification only
+
+## Next Evaluation Window
+
+The v2 confirmatory evaluation may proceed **only after**:
+1. 90-day window completes (2027-01-17T22:00:00Z)
+2. Fresh, unexposed 2,160 hourly candles available for all 14 in-scope assets
+3. Separate explicit confirmatory authorization published per `configs/research_v2_confirmatory_authorization_1.json`
+4. All engineering prerequisites resolved (confirmatory runner, scope contract, retrieval contract, benchmark series)
+
+## Handoff Protocol
+
+- Append new entry to `research_state/agent_handoff.md` (prepend to top)
+- Update this `next_agent_task.md` with current timestamp and state
+- No commits required unless explicitly authorized
+- All verification must be read-only (no provider calls, no data mutation)
