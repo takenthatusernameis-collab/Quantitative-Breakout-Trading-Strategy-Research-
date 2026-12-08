@@ -1,36 +1,56 @@
-# Next Task: Stewardship Cycle Continuation
+# Next Agent Task — v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-08T19:25:04Z
-**Current HEAD:** `0b4a5d06a985c4dcb513ac54b9376c7024a4a7f0`
-**Project State:** v2 confirmatory window in progress
+**Recorded:** 2026-12-08T19:29:24Z
+**HEAD:** 946e08bcfbbc4810c8edb29ff0fdbf25fe0d6240 (clean, synced with origin/main)
 
-## Objective
+## Current State
 
-Perform a stewardship cycle to verify project integrity and update the durable handoff. No v2 research work is authorized until the confirmatory window completes.
+The v2 confirmatory window is **in progress** and will not complete until **2027-01-17T22:00:00Z** (earliest possible end). The evaluation target is 2027-01-20T02:00:00Z (~40 days remaining).
 
-## Current State Summary
+All verification scripts return expected failures (stable, documented):
+- `verify_research_v6_spec.py`: rc=1, 4 documented code-hash exceptions
+- `verify_v2_confirmatory_path.py`: rc=1, known hash mismatches
+- `v6_readiness_preflight.py`: rc=1, evaluation_eligible=false
+- `verify_research_v2_selection_authorization_1.py`: rc=1, authorized value of record retained
+- `verify_v2_confirmatory_runbook_1.py`: rc=1, known hash mismatches
 
-| Parameter | Value |
-|-----------|-------|
-| v2 Confirmatory Window Start | 2026-10-19T22:00:00Z |
-| Minimum Duration | 2,160 hours (90 days) |
-| Earliest Possible End | 2027-01-17T22:00:00Z |
-| Days Remaining | ~40 |
-| v2 Evaluation Status | NOT STARTED (window not complete) |
-| Authorization | Intact (authorized: true) |
+**BRAIN-001: RESOLVED_VERIFIED.**
 
-## Required Actions
+No v2 research work is authorized. The stewardship cycle is complete.
 
-1. Run verification suite (read-only):
-   - `python3 scripts/verify_research_v6_spec.py`
-   - `python3 scripts/verify_v2_confirmatory_path.py`
-   - `python3 scripts/v6_readiness_preflight.py`
-   - `python3 scripts/verify_research_v2_selection_authorization_1.py`
-   - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
-2. Confirm git state: `git status`, `git rev-parse HEAD`, `git ls-remote origin main`.
-3. Prepend new entry to `research_state/agent_handoff.md` and `.kilo/handoff.md`.
-4. Update `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, and `.kilo/next_agent_task.md` for the following agent.
+## Task for Next Agent
 
-## Authorization Boundary
+This is a **wait/monitor task**. The confirmatory evaluation **CANNOT RUN** until after 2027-01-17T22:00:00Z.
 
-No v2 research work authorized until confirmatory window completes (after 2027-01-17T22:00:00Z). Read-only verification and handoff updates only.
+When the window completes (after 2027-01-17T22:00:00Z), the next agent should:
+
+1. **Fetch confirmatory window data** for all 14 in-scope assets + benchmark:
+   - Use `src/breakout_research/data/fetcher.DataFetcher`
+   - Window: 2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z
+   - Interval: 1h, closed candles only
+   - Record every read in `holdout_exposed_count`
+
+2. **Run confirmatory evaluation** using the delivered execution path (`src/v2_confirmatory/runner.py`)
+
+3. **Verify outputs** with offline verifiers:
+   ```bash
+   python3 scripts/verify_v2_confirmatory_path.py
+   python3 scripts/verify_v2_confirmatory_runbook_1.py
+   ```
+
+4. **Produce v2 holdout report** with all required fields per `holdout.v2_holdout_report_required_fields`.
+
+## Until Then
+
+Run the verification scripts periodically to confirm stability:
+```bash
+python3 scripts/verify_v2_confirmatory_path.py
+python3 scripts/verify_v2_confirmatory_runbook_1.py
+python3 scripts/verify_research_v2_selection_authorization_1.py
+python3 scripts/verify_research_v6_spec.py
+python3 scripts/v6_readiness_preflight.py
+```
+
+Update `research_state/agent_handoff.md` with a new entry (drift delta, timestamp, verification results).
+
+**No code changes, no commits, no new research work authorized.**
