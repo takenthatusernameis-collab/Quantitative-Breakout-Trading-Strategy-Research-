@@ -1,7 +1,7 @@
 # Next Agent Task: Stewardship Cycle Continuation
 
-**Recorded:** 2026-12-08T04:55:58Z
-**Current HEAD:** `74f5811ba2bfded062ae02bcd9e173e209b4f4ca`
+**Recorded:** 2026-12-08T05:01:59Z
+**Current HEAD:** `720715bf67439929e7b821c83c20df6374094af3`
 **Status:** v2 confirmatory window in progress
 
 ## Objective
@@ -10,7 +10,7 @@ Continue the periodic stewardship cycle: verify project state, account for any d
 
 ## Current State Summary
 
-- **HEAD:** `74f5811ba2bfded062ae02bcd9e173e209b4f4ca` (matches remote; working tree clean)
+- **HEAD:** `720715bf67439929e7b821c83c20df6374094af3` (matches remote; working tree clean)
 - **v2 Confirmatory Window:** In progress since 2026-10-19T22:00:00Z
   - Earliest possible end: 2027-01-17T22:00:00Z (~40 days remaining)
   - Evaluation target: 2027-01-20T02:00:00Z
@@ -32,10 +32,11 @@ Continue the periodic stewardship cycle: verify project state, account for any d
    - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
    - `python3 scripts/v6_readiness_preflight.py`
    - `python3 scripts/verify_research_v2_selection_authorization_1.py`
-3. **Account for drift delta** if HEAD has advanced since `74f5811ba2bfded062ae02bcd9e173e209b4f4ca`
+3. **Account for drift delta** if HEAD has advanced since `720715bf67439929e7b821c83c20df6374094af3`
 4. **Update `research_state/agent_handoff.md`** with new entry at top (timestamp, HEAD, status)
-5. **Update `research_state/next_task.md`** with new task message for the following agent
-6. **No commits** unless explicitly authorized (stewardship cycle is read-only monitoring)
+5. **Update `.kilo/handoff.md`** with new entry at top (timestamp, HEAD, status)
+6. **Update `research_state/next_task.md`** and **`.kilo/next_task.md`** with new task message for the following agent
+7. **No commits** unless explicitly authorized (stewardship cycle is read-only monitoring)
 
 ## Next Evaluation Window
 
