@@ -7,7 +7,7 @@ Continue stewardship-only monitoring of the v2 confirmatory window. No research 
 ## Context
 
 - v2 confirmatory window started `2026-10-19T22:00:00Z`, requires 2,160 closed hourly candles (90 days).
-- Earliest end `2027-01-17T22:00:00Z` (~41 days remaining as of 2026-12-07).
+- Earliest end `2027-01-17T22:00:00Z` (~40 days remaining as of 2026-12-08).
 - v2 evaluation NOT STARTED (window not complete).
 - Holdout/confirmatory evaluation date-gated until `2027-01-20T02:00:00Z`.
 - Verifier `scripts/verify_research_v6_spec.py` exits rc=1 with 4 documented code-hash constraint exceptions (stable; do not remediate without authorization).
