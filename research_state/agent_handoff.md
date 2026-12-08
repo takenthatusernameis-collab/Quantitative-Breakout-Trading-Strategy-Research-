@@ -10,6 +10,15 @@
 - BRAIN-001: RESOLVED_VERIFIED.
 - No v2 research work authorized. Stewardship cycle complete; handoff/next-task updated for current HEAD; no new commit made.
 
+## Latest — 2026-12-08T20:20:00Z @ 4c4d755661bcbedc0a52f692e3f614500ba68ad3 (stewardship cycle verified; handoff passed)
+
+- Drift delta: HEAD at `4c4d755661bcbedc0a52f692e3f614500ba68ad3` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
+- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z (~40 days remaining).
+- All verification scripts re-run; rc=1 with stable, documented failures (no new regressions).
+- BRAIN-001: RESOLVED_VERIFIED.
+- Wait/monitor task complete. Handoff and next-agent-task current for next agent.
+- No v2 research work authorized. No code changes, no commits.
+
 ## Latest — 2026-12-08T20:06:30Z @ 8d3e215c67cb2953bf1883f9ad1538d10e235be4 (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `bbf9eed055301b68d7034292fe5ae95da870c2fb` was stale; corrected to `8d3e215c67cb2953bf1883f9ad1538d10e235be4` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
