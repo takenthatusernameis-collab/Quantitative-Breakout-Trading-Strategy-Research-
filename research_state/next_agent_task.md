@@ -1,35 +1,28 @@
-# Next Task: Stewardship Cycle Continuation
+# Next Agent Task — v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-08T17:27:39Z
-**Current HEAD:** `ae4d138a226e3d753aec4cc6a1f56fa586034608`
-**Project State:** v2 confirmatory window in progress
+**Context:** The v2 confirmatory window is in progress (started 2026-10-19T22:00:00Z, earliest end 2027-01-17T22:00:00Z). All prerequisites (P1-P5) are complete and hash-bound. The 14 candidate configurations are frozen and authorized for evaluation. No v2 research work is authorized until the confirmatory window completes.
 
-## Objective
+**Current HEAD:** 0fa7d4fb3da06f5f3cab64b88636bca79159625b (clean, synced with origin/main)
 
-Perform a stewardship cycle to verify project integrity and update the durable handoff. No v2 research work is authorized until the confirmatory window completes.
-
-## Current State Summary
-
-| Parameter | Value |
-|-----------|-------|
-| v2 Confirmatory Window Start | 2026-10-19T22:00:00Z |
-| Minimum Duration | 2,160 hours (90 days) |
-| Earliest Possible End | 2027-01-17T22:00:00Z |
-| Days Remaining | ~40 |
-| v2 Evaluation Status | NOT STARTED (window not complete) |
-| Authorization | Intact (authorized: true) |
-
-## Required Actions
-
-1. Run verification suite (read-only):
+**Your Task:** Continue the stewardship cycle pattern:
+1. Verify drift delta: `git rev-parse HEAD` == `git ls-remote origin main`; working tree clean
+2. Run the standard verification suite (read-only, no provider calls):
    - `python3 scripts/verify_research_v6_spec.py`
    - `python3 scripts/verify_v2_confirmatory_path.py`
    - `python3 scripts/v6_readiness_preflight.py`
    - `python3 scripts/verify_research_v2_selection_authorization_1.py`
-2. Confirm git state: `git status`, `git rev-parse HEAD`, `git ls-remote origin main`.
-3. Prepend new entry to `research_state/agent_handoff.md` and `.kilo/handoff.md`.
-4. Update `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, and `.kilo/next_agent_task.md` for the following agent.
+   - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
+3. Confirm all return rc=1 with documented stable exceptions only (no new failures)
+4. Confirm BRAIN-001 remains RESOLVED_VERIFIED
+5. Record a new entry in `research_state/agent_handoff.md` with current timestamp, HEAD, and verification status
+6. **Do not make any new commits** beyond the automatic checkpoint if one occurs
 
-## Authorization Boundary
+**Key Constraints:**
+- The v2 confirmatory window requires 2,160 hours (90 days) of fresh, unexposed hourly candles
+- Earliest evaluation date: 2027-01-17T22:00:00Z (window end) → 2027-01-20T02:00:00Z (evaluation target)
+- No v2 research work (data fetching, evaluation, report generation) is authorized until the window completes
+- All verification scripts must remain read-only; no external API calls
 
-No v2 research work authorized until confirmatory window completes (after 2027-01-17T22:00:00Z). Read-only verification and handoff updates only.
+**Expected Output:** Updated `research_state/agent_handoff.md` with new stewardship cycle entry. No code changes.
+
+**Authorization:** This task operates under the standing stewardship authorization. No additional v2 research authorization is granted.
