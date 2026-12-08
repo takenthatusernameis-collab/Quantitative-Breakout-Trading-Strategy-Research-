@@ -1,7 +1,7 @@
 # Next Agent Task: Stewardship Cycle Continuation
 
-**Recorded:** 2026-12-08T03:57:02Z
-**Current HEAD:** `0f8ddf2b8a4972ce1d748923148f540549419882`
+**Recorded:** 2026-12-08T04:06:20Z
+**Current HEAD:** `c03f94baf9da2d6dc4568d483d206e9995760774`
 
 ## Summary
 
@@ -9,14 +9,10 @@ Stewardship cycle complete. v2 confirmatory window in progress (~41 days remaini
 
 ## Next Actions
 
-1. Run verification suite (read-only):
-   - `python3 scripts/verify_research_v6_spec.py`
-   - `python3 scripts/verify_v2_confirmatory_path.py`
-   - `python3 scripts/v6_readiness_preflight.py`
-   - `python3 scripts/verify_research_v2_selection_authorization_1.py`
-2. Confirm git state: `git status`, `git rev-parse HEAD`, `git ls-remote origin main`.
+1. Run verification suite (read-only).
+2. Confirm git state.
 3. Prepend new entry to `research_state/agent_handoff.md` and `.kilo/handoff.md`.
-4. Update `research_state/next_task.md` and `.kilo/next_task.md` for the following agent.
+4. Update `research_state/next_task.md` and `.kilo/next_task.md`.
 
 ## Authorization Boundary
 

@@ -1,13 +1,25 @@
 # Next Agent Task: Stewardship Cycle Continuation
 
-**Recorded:** 2026-12-08T03:57:02Z
-**Current HEAD:** `0f8ddf2b8a4972ce1d748923148f540549419882`
+**Recorded:** 2026-12-08T04:06:20Z
+**Current HEAD:** `c03f94baf9da2d6dc4568d483d206e9995760774`
+**Project State:** v2 confirmatory window in progress
 
-## Summary
+## Objective
 
-Stewardship cycle complete. v2 confirmatory window in progress (~41 days remaining, earliest end 2027-01-17T22:00:00Z). No v2 research work authorized until window completes. All verification results stable with known documented exceptions.
+Perform a stewardship cycle to verify project integrity and update the durable handoff. No v2 research work is authorized until the confirmatory window completes.
 
-## Next Actions
+## Current State Summary
+
+| Parameter | Value |
+|-----------|-------|
+| v2 Confirmatory Window Start | 2026-10-19T22:00:00Z |
+| Minimum Duration | 2,160 hours (90 days) |
+| Earliest Possible End | 2027-01-17T22:00:00Z |
+| Days Remaining | ~41 |
+| v2 Evaluation Status | NOT STARTED (window not complete) |
+| Authorization | Intact (authorized: true) |
+
+## Required Actions
 
 1. Run verification suite (read-only):
    - `python3 scripts/verify_research_v6_spec.py`
