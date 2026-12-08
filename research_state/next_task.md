@@ -1,8 +1,8 @@
 # Next Agent Task: Stewardship Cycle — v2 Confirmatory Window Monitoring
 
 **Trigger:** Scheduled stewardship cycle for v2 confirmatory window monitoring
-**Current HEAD:** `13e6e0c69d1b92ddeba3330dfaef932c84f43778`
-**Recorded:** 2026-12-08T16:59:05Z
+**Current HEAD:** `65cd7efa188550e5618c4898721d7b2b01d88d96`
+**Recorded:** 2026-12-08T17:00:00Z
 
 ## Context
 
@@ -22,24 +22,13 @@ The v2 confirmatory window is **in progress** (started 2026-10-19T22:00:00Z). Th
 1. **Verify git state:**
    - `git status` — working tree clean
    - `git rev-parse HEAD` == `git ls-remote origin main` — remote synced
-
 2. **Run offline verifiers (read-only, no provider calls):**
    - `python3 scripts/verify_research_v6_spec.py` → expect rc=1, 4 documented code-hash exceptions (stable)
    - `python3 scripts/verify_v2_confirmatory_path.py` → expect rc=1, known hash mismatches (stable)
    - `python3 scripts/v6_readiness_preflight.py` → expect rc=1, evaluation_eligible=false
    - `python3 scripts/verify_research_v2_selection_authorization_1.py` → expect rc=1, authorized value of record retained
-
 3. **Confirm BRAIN-001 status:** RESOLVED_VERIFIED (unchanged)
-
-4. **Update `research_state/agent_handoff.md`** with a new "Latest" entry at the top following the established format:
-   - Timestamp: `YYYY-MM-DDTHH:MM:SSZ`
-   - HEAD commit hash
-   - Drift delta status
-   - v2 confirmatory window progress
-   - Verifier results (rc=1 with documented stable exceptions)
-   - BRAIN-001 status
-   - "No v2 research work authorized. Handoff/next-task updates recorded for current HEAD; no new commit made."
-
+4. **Update `research_state/agent_handoff.md`** with a new "Latest" entry at the top following the established format.
 5. **Update `research_state/next_task.md`** (this file) with the next scheduled stewardship cycle trigger.
 
 ## Constraints
