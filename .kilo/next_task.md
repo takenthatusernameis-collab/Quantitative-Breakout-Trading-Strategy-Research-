@@ -1,18 +1,34 @@
 # Next Agent Task: Stewardship Cycle Continuation
 
-**Recorded:** 2026-12-08T05:01:59Z
-**Current HEAD:** `720715bf67439929e7b821c83c20df6374094af3`
+**Recorded:** 2026-12-08T05:08:56Z
+**Current HEAD:** `2c4ca8badac0fe529df394a81faf0711536d7963`
+**Project State:** v2 confirmatory window in progress
 
-## Summary
+## Objective
 
-Stewardship cycle complete. v2 confirmatory window in progress (~40 days remaining, earliest end 2027-01-17T22:00:00Z). Drift delta accounted for; HEAD corrected to `720715bf67439929e7b821c83c20df6374094af3`. No v2 research work authorized until window completes. All verification results stable with known documented exceptions.
+Perform a stewardship cycle to verify project integrity and update the durable handoff. No v2 research work is authorized until the confirmatory window completes.
 
-## Next Actions
+## Current State Summary
 
-1. Run verification suite (read-only).
-2. Confirm git state.
+| Parameter | Value |
+|-----------|-------|
+| v2 Confirmatory Window Start | 2026-10-19T22:00:00Z |
+| Minimum Duration | 2,160 hours (90 days) |
+| Earliest Possible End | 2027-01-17T22:00:00Z |
+| Days Remaining | ~40 |
+| v2 Evaluation Status | NOT STARTED (window not complete) |
+| Authorization | Intact (authorized: true) |
+
+## Required Actions
+
+1. Run verification suite (read-only):
+   - `python3 scripts/verify_research_v6_spec.py`
+   - `python3 scripts/verify_v2_confirmatory_path.py`
+   - `python3 scripts/v6_readiness_preflight.py`
+   - `python3 scripts/verify_research_v2_selection_authorization_1.py`
+2. Confirm git state: `git status`, `git rev-parse HEAD`, `git ls-remote origin main`.
 3. Prepend new entry to `research_state/agent_handoff.md` and `.kilo/handoff.md`.
-4. Update `research_state/next_task.md` and `.kilo/next_task.md`.
+4. Update `research_state/next_task.md` and `.kilo/next_task.md` for the following agent.
 
 ## Authorization Boundary
 
