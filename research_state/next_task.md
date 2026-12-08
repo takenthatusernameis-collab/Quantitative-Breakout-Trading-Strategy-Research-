@@ -4,9 +4,9 @@
 
 The v2 confirmatory window is **in progress** and will not complete until **2027-01-17T22:00:00Z** (approximately 40 days remaining). No v2 research work is authorized during this window.
 
-## Current State (as of 2026-12-08T19:00:38Z)
+## Current State (as of 2026-12-08T19:09:32Z)
 
-- **HEAD:** `e07067f634e4da4ebf390e01109d06d5780b1381` (matches remote, working tree clean)
+- **HEAD:** `7251edab2cb19fea7a2fe3c70a8d2dc72e87ee0b` (matches remote, working tree clean)
 - **v2 confirmatory window:** Started 2026-10-19T22:00:00Z, ends 2027-01-17T22:00:00Z (~50 days elapsed, ~40 days remaining)
 - **Evaluation target:** 2027-01-20T02:00:00Z
 - **BRAIN-001:** RESOLVED_VERIFIED
