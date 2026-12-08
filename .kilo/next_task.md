@@ -1,7 +1,7 @@
 # Next Agent Task: Stewardship Cycle Continuation
 
-**Recorded:** 2026-12-08T06:24:26Z
-**Current HEAD:** `d77d8e25c648729f0a85ccedcb69b09fb210f729`
+**Recorded:** 2026-12-08T06:41:12Z
+**Current HEAD:** `47c0f09ca36fd21844c8766c05bf9086f4ed5f99`
 **Project State:** v2 confirmatory window in progress
 
 ## Objective
@@ -28,7 +28,7 @@ Perform a stewardship cycle to verify project integrity and update the durable h
    - `python3 scripts/verify_research_v2_selection_authorization_1.py`
 2. Confirm git state: `git status`, `git rev-parse HEAD`, `git ls-remote origin main`.
 3. Prepend new entry to `research_state/agent_handoff.md` and `.kilo/handoff.md`.
-4. Update `research_state/next_task.md` and `.kilo/next_task.md` for the following agent.
+4. Update `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, and `.kilo/next_agent_task.md` for the following agent.
 
 ## Authorization Boundary
 
