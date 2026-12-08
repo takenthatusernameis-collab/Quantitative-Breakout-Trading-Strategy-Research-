@@ -1,7 +1,7 @@
-# Next Task: Stewardship Cycle Continuation
+# Next Agent Task — v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-08T17:27:39Z
-**Current HEAD:** `ae4d138a226e3d753aec4cc6a1f56fa586034608`
+**Recorded:** 2026-12-08T18:19:14Z
+**Current HEAD:** `e922cf8b80b81df506e670501035e133dd2c00a7`
 **Project State:** v2 confirmatory window in progress
 
 ## Objective
@@ -26,6 +26,7 @@ Perform a stewardship cycle to verify project integrity and update the durable h
    - `python3 scripts/verify_v2_confirmatory_path.py`
    - `python3 scripts/v6_readiness_preflight.py`
    - `python3 scripts/verify_research_v2_selection_authorization_1.py`
+   - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
 2. Confirm git state: `git status`, `git rev-parse HEAD`, `git ls-remote origin main`.
 3. Prepend new entry to `research_state/agent_handoff.md` and `.kilo/handoff.md`.
 4. Update `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, and `.kilo/next_agent_task.md` for the following agent.
