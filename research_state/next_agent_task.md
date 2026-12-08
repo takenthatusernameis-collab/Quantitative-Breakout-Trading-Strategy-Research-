@@ -2,7 +2,7 @@
 
 **Context:** The v2 confirmatory window is in progress (started 2026-10-19T22:00:00Z, earliest end 2027-01-17T22:00:00Z). All prerequisites (P1-P5) are complete and hash-bound. The 14 candidate configurations are frozen and authorized for evaluation. No v2 research work is authorized until the confirmatory window completes.
 
-**Current HEAD:** 0fa7d4fb3da06f5f3cab64b88636bca79159625b (clean, synced with origin/main)
+**Current HEAD:** 674f4ab18881e8053c5b4cf981e621b7c61debb3 (clean, synced with origin/main)
 
 **Your Task:** Continue the stewardship cycle pattern:
 1. Verify drift delta: `git rev-parse HEAD` == `git ls-remote origin main`; working tree clean
@@ -26,3 +26,5 @@
 **Expected Output:** Updated `research_state/agent_handoff.md` with new stewardship cycle entry. No code changes.
 
 **Authorization:** This task operates under the standing stewardship authorization. No additional v2 research authorization is granted.
+
+**Pending research work (post-window / if authorized):** BRAIN-002 — implement the independent pilot gate validator (design `DESIGN_READY_FOR_DETERMINISTIC_IMPLEMENTATION` in `research_state/brainstorming_queue.md`). BRAIN-001 (real historical market data path) and BRAIN-003 (holdout confirmation) are complete and verified.
