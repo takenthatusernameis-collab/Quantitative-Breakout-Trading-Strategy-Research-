@@ -1,3 +1,15 @@
+## Latest — 2026-12-08T04:09:55Z @ 267fe8c8cdfdd48ddc7db27aa35bfe896b13029b (stewardship cycle complete)
+
+- HEAD: 267fe8c8cdfdd48ddc7db27aa35bfe896b13029b; working tree clean; remote synced.
+- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z.
+- verify_research_v6_spec.py: rc=1, 4 documented code-hash exceptions (stable).
+- verify_v2_confirmatory_path.py: rc=1, known hash mismatches (stable).
+- v6_readiness_preflight.py: rc=1, evaluation_eligible=false.
+- verify_research_v2_selection_authorization_1.py: rc=1, authorized value of record retained.
+- BRAIN-001: RESOLVED_VERIFIED.
+- No v2 research work authorized. Handoff/next-task updates recorded for current HEAD; no new commit made.
+
+
 ## Latest — 2026-12-08T04:07:35Z @ ff5221fef2f0233af222abbe8b9cd7d8d9dd2fbd (stewardship cycle complete)
 
 - HEAD: ff5221fef2f0233af222abbe8b9cd7d8d9dd2fbd; working tree clean; remote synced.
