@@ -1,7 +1,7 @@
 # Next Agent Task: v2 Confirmatory Window Evaluation
 
-**Handoff Date:** 2026-12-09T06:21:11Z
-**Current HEAD:** `b0ed5be6de3de6ffe1698dd8d4060d34e050a656`
+**Handoff Date:** 2026-12-09T18:34:53Z (HEAD/date refreshed; candidate/promotion content unchanged)
+**Current HEAD:** `b3ea7bbbfec5b6f03b1d21a00eb2bc55d9e34269`
 
 ## Task Summary
 
