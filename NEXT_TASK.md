@@ -4,7 +4,7 @@
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `6a950e51806e50a896650782a86055469430c270` (matches origin/main; working tree clean) — stewardship cycle completed at 2026-12-09T15:36:50Z; drift delta accounted for (prior recorded HEAD `f790e73f22f61099ff143fc32cb092fd62ab019a` corrected); handoff prepended in research_state/agent_handoff.md**
+- **HEAD: `709d875e89eaec6bc742eafa6fd28d38afee7014` (matches origin/main; working tree clean) — stewardship cycle completed at 2026-12-09T16:01:06Z; drift delta accounted for (prior recorded HEAD `e0f4438c06632ed483cd02d2069186324e27feb9` corrected); handoff prepended in research_state/agent_handoff.md**
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z`; evaluation target `2027-01-20T02:00:00Z` (~38 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
@@ -59,3 +59,14 @@ When the confirmatory window completes (after `2027-01-17T22:00:00Z`), a separat
 - `reports/handoff_v2_confirmatory_window_status.md` — current window status
 - `reports/handoff_v2_candidate_freeze_complete.md` — frozen candidate manifest
 - `configs/research_v2_confirmatory_authorization_1.json` — single-run authorization
+
+## Initial Task Message for the Next Agent
+
+The prior stewardship cycle is complete. The repository is in a clean, monitored state:
+
+- HEAD `709d875e89eaec6bc742eafa6fd28d38afee7014` matches origin/main; working tree clean.
+- All five offline verifiers return rc=1 with stable, documented failures (no new regressions).
+- v2 confirmatory window is in progress; earliest end `2027-01-17T22:00:00Z`; evaluation target `2027-01-20T02:00:00Z` (~38 days remaining).
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
+
+Your task is to run the next stewardship cycle: verify git state, run the five offline verifiers listed above, confirm the expected stable failures, prepend a new handoff entry to `research_state/agent_handoff.md`, and write the initial task message for the following agent. Do not commit — stewardship updates are handoff-only. No evaluation may occur before the confirmatory window completes.
