@@ -1,11 +1,11 @@
 # Handoff: v2 Confirmatory Window Status Update
 
-**Recorded:** 2026-12-09T05:29:51Z
+**Recorded:** 2026-12-09T05:36:30Z
 **Session:** Status check of v2 confirmatory window evaluation readiness (updated with latest verification)
 
 ## Summary
 
-The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window started at 2026-10-19T22:00:00Z and will end at 2027-01-17T22:00:00Z. As of 2026-12-09T03:39:08Z, approximately **51 days** have elapsed (~1,224 hours of 2,160, ~56.7% of the window).
+The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window started at 2026-10-19T22:00:00Z and will end at 2027-01-17T22:00:00Z. As of 2026-12-09T05:36:30Z, approximately **51 days** have elapsed (~1,224 hours of 2,160, ~56.7% of the window).
 
 ## Window Status
 
@@ -33,7 +33,7 @@ Failures (known/expected):
 
 These are documented as expected in the original handoff (`handoff_v2_confirmatory_ready.md` line 126).
 
-**Latest run output (2026-12-09T03:39:08Z):**
+**Latest run output (2026-12-09T05:36:30Z):**
 - `canonical_source_digest`: `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`
 - `execution_path_digest`: `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`
 - `run_code_identity`: `ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342`
@@ -45,7 +45,7 @@ These are documented as expected in the original handoff (`handoff_v2_confirmato
 
 **Status:** Same known hash mismatches
 
-**Latest run output (2026-12-09T03:39:08Z):**
+**Latest run output (2026-12-09T05:36:30Z):**
 - `execution_path_digest`: `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`
 - `run_code_identity`: `ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342`
 - `in_scope_assets`: 14
@@ -137,7 +137,7 @@ python3 scripts/verify_v2_confirmatory_runbook_1.py
 
 Expected: Same known failures as documented above. The window readiness test will fail until 2027-01-17T22:00:00Z.
 
-**Last verified:** 2026-12-09T05:29:51Z
+**Last verified:** 2026-12-09T05:36:30Z
 
 ---
 
