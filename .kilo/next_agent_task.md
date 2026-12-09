@@ -1,7 +1,7 @@
 # Next Agent Task — v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-09T14:50:39Z
-**Current HEAD:** `b1c4d2acd09a33973abca4f5c7a3a333a15dcb38` (matches remote; working tree clean)
+**Recorded:** 2026-12-09T15:36:50Z
+**Current HEAD:** `6a950e51806e50a896650782a86055469430c270` (matches remote; working tree clean)
 
 ## Current State
 
@@ -12,7 +12,7 @@ The v2 confirmatory window is **in progress** and **not yet eligible for evaluat
 | Window Start | 2026-10-19T22:00:00Z |
 | Minimum Hours Required | 2,160 (90 days) |
 | Earliest Possible End | 2027-01-17T22:00:00Z |
-| Evaluation Target | 2027-01-20T02:00:00Z (~39 days remaining) |
+| Evaluation Target | 2027-01-20T02:00:00Z (~38 days remaining) |
 | Window Complete | **NO** |
 | Ready for Evaluation | **NO** |
 
@@ -20,7 +20,7 @@ The v2 confirmatory window is **in progress** and **not yet eligible for evaluat
 
 - `verify_research_v6_spec.py`: rc=1 — 4 documented code-hash exceptions (stable)
 - `verify_v2_confirmatory_path.py`: rc=1 — known hash mismatches (stable)
-- `v6_readiness_preflight.py`: rc=1 — evaluation_eligible=false
+- `v6_readiness_preflight.py`: rc=1 — evaluation_eligible=false (blocker_count=6)
 - `verify_research_v2_selection_authorization_1.py`: rc=1 — authorized value of record retained (stable)
 - `verify_v2_confirmatory_runbook_1.py`: rc=1 — known hash mismatches (stable)
 - BRAIN-001: RESOLVED_VERIFIED
@@ -29,7 +29,7 @@ The v2 confirmatory window is **in progress** and **not yet eligible for evaluat
 
 **This is a stewardship/monitoring cycle. No research work is authorized.**
 
-1. **Verify drift delta**: Confirm `git rev-parse HEAD` == `git ls-remote origin main` and working tree is clean.
+1. **Verify drift delta**: Confirm `git rev-parse HEAD` == `git ls-remote origin main` and working tree is clean. Account for any drift delta vs. the last recorded HEAD (`6a950e51806e50a896650782a86055469430c270`).
 2. **Re-run all verification scripts** (read-only, no provider calls):
    - `python3 scripts/verify_research_v6_spec.py`
    - `python3 scripts/verify_v2_confirmatory_path.py`
@@ -37,7 +37,7 @@ The v2 confirmatory window is **in progress** and **not yet eligible for evaluat
    - `python3 scripts/verify_research_v2_selection_authorization_1.py`
    - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
 3. **Confirm all failures match documented known issues** (no new regressions).
-4. **Update handoff**: Prepend a new entry to `research_state/agent_handoff.md` with current timestamp, HEAD, and verification results.
+4. **Update handoff**: Prepend a new entry to `research_state/agent_handoff.md` with current timestamp, HEAD, drift delta (if any), and verification results. Also update `.kilo/handoff.md` and root `NEXT_TASK.md`.
 5. **Update next task**: Write a fresh `research_state/next_task.md` (and `.kilo/next_task.md` if present) for the following agent.
 6. **Do not commit** — this is a monitoring cycle; no code changes.
 
