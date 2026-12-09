@@ -1,11 +1,11 @@
 # Handoff: v2 Confirmatory Window Status Update
 
-**Recorded:** 2026-12-08T18:11:03Z
+**Recorded:** 2026-12-09T01:29:51Z
 **Session:** Status check of v2 confirmatory window evaluation readiness
 
 ## Summary
 
-The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window started at 2026-10-19T22:00:00Z and will end at 2027-01-17T22:00:00Z. As of 2026-12-08T18:11:03Z, approximately **50 days** have elapsed (~55% of the window).
+The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window started at 2026-10-19T22:00:00Z and will end at 2027-01-17T22:00:00Z. As of 2026-12-09T01:29:51Z, approximately **51 days** have elapsed (~1,224 hours of 2,160, ~56.7% of the window).
 
 ## Window Status
 
@@ -14,7 +14,7 @@ The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window
 | Window Start | 2026-10-19T22:00:00Z |
 | Minimum Hours Required | 2,160 (90 days) |
 | Earliest Possible End | 2027-01-17T22:00:00Z |
-| Current Progress | ~50 days elapsed (1,200+ hours of 2,160) |
+| Current Progress | ~51 days elapsed (1,224+ hours of 2,160, ~56.7%) |
 | Window Complete | **NO** |
 | Ready for Evaluation | **NO** (requires 2,160 closed hourly candles) |
 
@@ -28,6 +28,8 @@ Failures (known/expected):
 - Source tree canonical digest drift (checkout enumeration order) — **KNOWN**
 - `research/candidate_manifest_v2.json` hash mismatch — **KNOWN PRE-EXISTING**
 - `research/universe_manifest_v2.json` hash mismatch — **KNOWN**
+- `configs/research_v2_execution.json` hash mismatch — **KNOWN** (updated during candidate freeze)
+- V1 campaign authorization code hash changed — **KNOWN** (pre-existing)
 
 These are documented as expected in the original handoff (`handoff_v2_confirmatory_ready.md` line 126).
 
@@ -116,6 +118,7 @@ When the window completes (after 2027-01-17T22:00:00Z):
 Run the offline verifier (read-only, no provider calls):
 ```bash
 python3 scripts/verify_v2_confirmatory_path.py
+python3 scripts/verify_v2_confirmatory_runbook_1.py
 ```
 
 Expected: Same known failures as documented above. The window readiness test will fail until 2027-01-17T22:00:00Z.
