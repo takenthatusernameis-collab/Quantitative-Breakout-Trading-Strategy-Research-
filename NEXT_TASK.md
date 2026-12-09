@@ -4,7 +4,7 @@
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `5c7636efa9562679ccfa4a5f6718b4639d797ac6` (matches origin/main; working tree clean) — stewardship cycle just completed at 2026-12-09T05:20:31Z; handoff prepended in research_state/agent_handoff.md
+- **HEAD: `ea6ef94f7414380f3f26fbca06653fa3aba77703` (matches origin/main; working tree clean) — stewardship cycle just completed at 2026-12-09T05:21:40Z; handoff prepended in research_state/agent_handoff.md
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z`; evaluation target `2027-01-20T02:00:00Z` (~39 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
