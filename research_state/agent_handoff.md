@@ -1,3 +1,11 @@
+## Latest — 2026-12-09T18:09:04Z @ a9098cd0144538b7736060ae6e282158d3d91e52 (stewardship cycle complete)
+
+- Drift delta accounted for: prior recorded HEAD `ae1ddb1c6c56ea38d89bef49a65af7d87a98247f` was stale; corrected to `a9098cd0144538b7736060ae6e282158d3d91e52` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean. Intervening commit `a9098cd0 chore(kilo): checkpoint agent session` touched only handoff/next-task files.
+- Offline verifiers (all rc=1, stable documented failures, no new regressions): verify_v2_confirmatory_path.py known hash mismatches (source tree canonical digest drift — recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`; `candidate_manifest_v2.json`, `universe_manifest_v2.json`, execution path digest `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`, v1 campaign code hash changed); verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 documented code-hash exceptions; v6_readiness_preflight.py evaluation_eligible=false (blocker_count=6); verify_research_v2_selection_authorization_1.py authorized value of record retained (`13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`).
+- v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z`; evaluation target `2027-01-20T02:00:00Z` (~39 days remaining).
+- BRAIN-001: RESOLVED_VERIFIED.
+- No v2 research work authorized. Stewardship cycle complete; handoff/next-task updated for current HEAD; no new commit made.
+
 ## Latest — 2026-12-09T17:39:50Z @ ae1ddb1c6c56ea38d89bef49a65af7d87a98247f (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `25fdf87096abcee5c3598c5eb53058f446469fd0` was stale; corrected to `ae1ddb1c6c56ea38d89bef49a65af7d87a98247f` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
