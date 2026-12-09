@@ -4,7 +4,7 @@
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `35e38b357ec0e4980d222aa21300fb381ceb3f61` (matches origin/main; working tree clean) — stewardship cycle completed at 2026-12-09T16:26:16Z; drift delta accounted for (prior recorded HEAD `6a18b4e75561c019c8cbdbb80308b0c91cbc95f9` corrected); handoff prepended in research_state/agent_handoff.md**
+- **HEAD: `e37161c582eb9131a24e29126668adc8660caabb` (matches origin/main; working tree clean) — stewardship cycle completed at 2026-12-09T16:38:55Z; drift delta accounted for (prior recorded HEAD `35e38b357ec0e4980d222aa21300fb381ceb3f61` corrected); handoff prepended in research_state/agent_handoff.md**
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z`; evaluation target `2027-01-20T02:00:00Z` (~38 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
@@ -30,7 +30,7 @@ Perform a routine stewardship cycle to verify repository state, run offline veri
 
 The prior stewardship cycle is complete. The repository is in a clean, monitored state:
 
-- HEAD `35e38b357ec0e4980d222aa21300fb381ceb3f61` matches origin/main; working tree clean.
+- HEAD `e37161c582eb9131a24e29126668adc8660caabb` matches origin/main; working tree clean.
 - All five offline verifiers return rc=1 with stable, documented failures (no new regressions).
 - v2 confirmatory window is in progress; earliest end `2027-01-17T22:00:00Z`; evaluation target `2027-01-20T02:00:00Z` (~38 days remaining).
 - BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
