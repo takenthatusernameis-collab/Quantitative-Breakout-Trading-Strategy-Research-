@@ -1,7 +1,7 @@
 # Next Agent Task — v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-09T15:18:06Z
-**Current HEAD:** `560607960aae6d56d545fad17a906459768f577d` (matches remote; working tree clean)
+**Recorded:** 2026-12-09T15:23:15Z
+**Current HEAD:** `f790e73f22f61099ff143fc32cb092fd62ab019a` (matches remote; working tree clean)
 
 ## Current State
 
@@ -29,7 +29,7 @@ The v2 confirmatory window is **in progress** and **not yet eligible for evaluat
 
 **This is a stewardship/monitoring cycle. No research work is authorized.**
 
-1. **Verify drift delta**: Confirm `git rev-parse HEAD` == `git ls-remote origin main` and working tree is clean. Account for any drift delta vs. the last recorded HEAD (`560607960aae6d56d545fad17a906459768f577d`).
+1. **Verify drift delta**: Confirm `git rev-parse HEAD` == `git ls-remote origin main` and working tree is clean. Account for any drift delta vs. the last recorded HEAD (`f790e73f22f61099ff143fc32cb092fd62ab019a`).
 2. **Re-run all verification scripts** (read-only, no provider calls):
    - `python3 scripts/verify_research_v6_spec.py`
    - `python3 scripts/verify_v2_confirmatory_path.py`
