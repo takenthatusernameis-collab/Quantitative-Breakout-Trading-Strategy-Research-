@@ -4,7 +4,7 @@
 Run the periodic stewardship cycle to verify the current state of the v2 confirmatory window and update the durable handoff.
 
 ## Context
-- **Current HEAD**: `f29f49b34c97e897d3d1a3283c3979a26c18ed1f` (matches origin/main)
+- **Current HEAD**: `fec93c9a5d11afb663bb0ef7b12e0f4d2cb2ba6b` (matches origin/main)
 - **Working tree**: Clean
 - **v2 confirmatory window**: In progress since 2026-10-19T22:00:00Z
 - **Earliest window end**: 2027-01-17T22:00:00Z (~39 days remaining)
