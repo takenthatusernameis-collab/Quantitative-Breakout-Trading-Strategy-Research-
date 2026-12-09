@@ -1,7 +1,7 @@
 # Next Agent Task — v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-09T03:18:33Z
-**Current HEAD:** `3b0e073ab3f0db6ec4ae248cc2153bfff7847dce` (matches remote; working tree clean)
+**Recorded:** 2026-12-09T03:49:35Z
+**Current HEAD:** `fc67b9d4420305357b233d9298597e476f0abb38` (matches remote; working tree clean)
 
 ## Current State
 
@@ -12,7 +12,7 @@ The v2 confirmatory window is **in progress** and **not yet eligible for evaluat
 | Window Start | 2026-10-19T22:00:00Z |
 | Minimum Hours Required | 2,160 (90 days) |
 | Earliest Possible End | 2027-01-17T22:00:00Z |
-| Evaluation Target | 2027-01-20T02:00:00Z (~40 days remaining) |
+| Evaluation Target | 2027-01-20T02:00:00Z (~39 days remaining) |
 | Window Complete | **NO** |
 | Ready for Evaluation | **NO** |
 

@@ -1,7 +1,7 @@
-## Latest — 2026-12-09T03:49:01Z @ d98ba3983377d35379ca39c010c7a01fae6fd1be (stewardship cycle complete)
+## Latest — 2026-12-09T03:49:35Z @ fc67b9d4420305357b233d9298597e476f0abb38 (stewardship cycle complete)
 
-- Drift delta accounted for: prior recorded HEAD `3b0e073ab3f0db6ec4ae248cc2153bfff7847dce` was stale; corrected to `d98ba3983377d35379ca39c010c7a01fae6fd1be` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
-- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z (~40 days remaining).
+- Drift delta accounted for: prior recorded HEAD `d98ba3983377d35379ca39c010c7a01fae6fd1be` was stale; corrected to `fc67b9d4420305357b233d9298597e476f0abb38` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
+- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z (~39 days remaining).
 - verify_research_v6_spec.py: rc=1, 4 documented code-hash exceptions (stable).
 - verify_v2_confirmatory_path.py: rc=1, known hash mismatches (stable).
 - v6_readiness_preflight.py: rc=1, evaluation_eligible=false.
