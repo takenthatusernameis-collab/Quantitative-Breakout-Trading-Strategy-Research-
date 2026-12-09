@@ -1,7 +1,7 @@
 # Next Agent Task — v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-09T04:56:00Z
-**Current HEAD:** `6f2c4f5d4a71a169f901aaa9c7e6e13c21a3323f` (matches remote; working tree clean)
+**Recorded:** 2026-12-09T05:21:03Z
+**Current HEAD:** `f6328220ee7b1c5d475580dd8023fd28c4dbf5d9` (matches remote; working tree clean)
 
 ## Current State
 
@@ -37,8 +37,8 @@ The v2 confirmatory window is **in progress** and **not yet eligible for evaluat
    - `python3 scripts/verify_research_v2_selection_authorization_1.py`
    - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
 3. **Confirm all failures match documented known issues** (no new regressions).
-4. **Update handoff**: Prepend a new entry to `research_state/agent_handoff.md` and `.kilo/handoff.md` with current timestamp, HEAD, and verification results.
-5. **Update next task**: Write a fresh `research_state/next_agent_task.md`, `research_state/next_task.md`, `.kilo/next_agent_task.md`, and `.kilo/next_task.md` for the following agent.
+4. **Update handoff**: Prepend a new entry to `research_state/agent_handoff.md` with current timestamp, HEAD, and verification results.
+5. **Update next task**: Write a fresh `research_state/next_task.md` (and `.kilo/next_task.md` if present) for the following agent.
 6. **Do not commit** — this is a monitoring cycle; no code changes.
 
 ## Key Constraints
@@ -57,6 +57,5 @@ The next authorized session will:
 4. Produce v2 holdout report per `holdout.v2_holdout_report_required_fields`
 
 ---
-
 **Handoff Reference:** `reports/handoff_v2_confirmatory_window_status.md` (detailed window status)
 **Full History:** `research_state/agent_handoff.md`
