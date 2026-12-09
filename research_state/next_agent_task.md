@@ -1,7 +1,7 @@
 # Next Agent Task — v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-09T02:36:44Z
-**Current HEAD:** `22604e2c71058d949d5698bbab834611ebe780cd` (matches remote; working tree clean)
+**Recorded:** 2026-12-09T02:43:39Z
+**Current HEAD:** `3fb6bcd0d2278c62c029aa44d08b5a3b8dee85df` (matches remote; working tree clean)
 
 ## Current State
 
@@ -38,8 +38,8 @@ The v2 confirmatory window is **in progress** and **not yet eligible for evaluat
    - `python3 scripts/verify_research_v2_selection_authorization_1.py`
    - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
 3. **Confirm all failures match documented known issues** (no new regressions).
-4. **Update handoff**: Prepend a new entry to `research_state/agent_handoff.md` with current timestamp, HEAD, and verification results.
-5. **Update next task**: Write a fresh `research_state/next_agent_task.md` for the following agent.
+4. **Update handoff**: Prepend a new entry to `research_state/agent_handoff.md` and `.kilo/handoff.md` with current timestamp, HEAD, and verification results.
+5. **Update next task**: Write a fresh `research_state/next_agent_task.md`, `research_state/next_task.md`, `.kilo/next_agent_task.md`, and `.kilo/next_task.md` for the following agent.
 6. **Do not commit** — this is a monitoring cycle; no code changes.
 
 ## Key Constraints
