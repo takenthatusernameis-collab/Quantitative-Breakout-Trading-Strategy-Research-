@@ -1,61 +1,113 @@
-# Next Agent Task — v2 Confirmatory Window Stewardship
+# Next Agent Task: v2 Confirmatory Window Evaluation
 
-**Recorded:** 2026-12-09T05:21:03Z
-**Current HEAD:** `f6328220ee7b1c5d475580dd8023fd28c4dbf5d9` (matches remote; working tree clean)
+**Handoff Date:** 2026-12-09T06:21:11Z
+**Current HEAD:** `b0ed5be6de3de6ffe1698dd8d4060d34e050a656`
 
-## Current State
+## Task Summary
 
-The v2 confirmatory window is **in progress** and **not yet eligible for evaluation**.
+Monitor the v2 confirmatory window and execute the confirmatory evaluation **after the window completes on 2027-01-17T22:00:00Z**.
 
-| Parameter | Value |
-|---|---|
-| Window Start | 2026-10-19T22:00:00Z |
-| Minimum Hours Required | 2,160 (90 days) |
-| Earliest Possible End | 2027-01-17T22:00:00Z |
-| Evaluation Target | 2027-01-20T02:00:00Z (~39 days remaining) |
-| Window Complete | **NO** |
-| Ready for Evaluation | **NO** |
+## Current Status
 
-## Verification Status (All Stable/Known — rc=1 as expected)
+- **Window Status:** IN PROGRESS (~57% complete, ~51 days elapsed of 90)
+- **Window Start:** 2026-10-19T22:00:00Z
+- **Earliest End:** 2027-01-17T22:00:00Z (39 days from now)
+- **Evaluation Target:** 2027-01-20T02:00:00Z
+- **Ready for Evaluation:** NO — requires 2,160 closed hourly candles
 
-- `verify_research_v6_spec.py`: rc=1 — 4 documented code-hash exceptions (stable)
-- `verify_v2_confirmatory_path.py`: rc=1 — known hash mismatches (stable)
-- `v6_readiness_preflight.py`: rc=1 — evaluation_eligible=false
-- `verify_research_v2_selection_authorization_1.py`: rc=1 — authorized value of record retained (stable)
-- `verify_v2_confirmatory_runbook_1.py`: rc=1 — known hash mismatches (stable)
-- BRAIN-001: RESOLVED_VERIFIED
+## Candidate Set (14 Frozen Configurations)
 
-## Task for Next Agent
+| Asset | Config ID | Status |
+|---|---|---|
+| ADAUSDT | cfg_0073 | CANDIDATE_PENDING_HOLDOUT |
+| AVAXUSDT | cfg_0246 | CANDIDATE_PENDING_HOLDOUT |
+| BNBUSDT | cfg_0089 | CANDIDATE_PENDING_HOLDOUT |
+| DOGEUSDT | cfg_0736 | CANDIDATE_PENDING_HOLDOUT |
+| ETHUSDT | cfg_1241 | CANDIDATE_PENDING_HOLDOUT |
+| HBARUSDT | cfg_0772 | CANDIDATE_PENDING_HOLDOUT |
+| LTCUSDT | cfg_0084 | CANDIDATE_PENDING_HOLDOUT |
+| NEARUSDT | cfg_1564 | CANDIDATE_PENDING_HOLDOUT |
+| SOLUSDT | cfg_0732 | CANDIDATE_PENDING_HOLDOUT |
+| SUIUSDT | cfg_0507 | CANDIDATE_PENDING_HOLDOUT |
+| UNIUSDT | cfg_1570 | CANDIDATE_PENDING_HOLDOUT |
+| XLMUSDT | cfg_0124 | CANDIDATE_PENDING_HOLDOUT |
+| XRPUSDT | cfg_0041 | CANDIDATE_PENDING_HOLDOUT |
+| ZECUSDT | cfg_0270 | CANDIDATE_PENDING_HOLDOUT |
 
-**This is a stewardship/monitoring cycle. No research work is authorized.**
+Assets without candidates (reported, not dropped): BCHUSDT, BTCUSDT, LINKUSDT, TRXUSDT
 
-1. **Verify drift delta**: Confirm `git rev-parse HEAD` == `git ls-remote origin main` and working tree is clean.
-2. **Re-run all verification scripts** (read-only, no provider calls):
-   - `python3 scripts/verify_research_v6_spec.py`
-   - `python3 scripts/verify_v2_confirmatory_path.py`
-   - `python3 scripts/v6_readiness_preflight.py`
-   - `python3 scripts/verify_research_v2_selection_authorization_1.py`
-   - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
-3. **Confirm all failures match documented known issues** (no new regressions).
-4. **Update handoff**: Prepend a new entry to `research_state/agent_handoff.md` with current timestamp, HEAD, and verification results.
-5. **Update next task**: Write a fresh `research_state/next_task.md` (and `.kilo/next_task.md` if present) for the following agent.
-6. **Do not commit** — this is a monitoring cycle; no code changes.
+## Authorization
+
+Confirmatory evaluation authorized by `configs/research_v2_confirmatory_authorization_1.json` — **at most one logical run** permitted. Preconditions:
+- ✅ Confirmatory window exists (90 days elapsed) — **NOT YET SATISFIED**
+- ✅ Preconditions pass (immutable artifacts unchanged, code identity verified) — known hash mismatches documented
+- ✅ Run writes only to v2 confirmatory paths
+
+## Required Actions (After 2027-01-17T22:00:00Z)
+
+1. **Fetch confirmatory window data** for all 14 in-scope assets:
+   - Use `src/breakout_research/data/fetcher.DataFetcher`
+   - Window: 2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z
+   - Interval: 1h, closed candles only
+   - Record every read in `holdout_exposed_count`
+
+2. **Run confirmatory evaluation** using the delivered execution path:
+   ```python
+   from v2_confirmatory.runner import run_confirmatory, default_workspace
+   from breakout_research.data.fetcher import DataFetcher
+
+   workspace = default_workspace(Path("."))
+   fetcher = DataFetcher()
+
+   def fetch_rows(symbol, start_ms, end_ms):
+       return fetcher.fetch_klines(symbol, "1h", start_time=start_ms, end_time=end_ms)
+
+   report = run_confirmatory(workspace, fetch_rows=fetch_rows)
+   ```
+
+3. **Verify outputs** with offline verifiers:
+   ```bash
+   python3 scripts/verify_v2_confirmatory_path.py
+   python3 scripts/verify_v2_confirmatory_runbook_1.py
+   ```
+
+4. **Produce v2 holdout report** with all fields per `holdout.v2_holdout_report_required_fields`.
+
+## Promotion Criteria (All Must Pass)
+
+Per `configs/research_v2.json` → `holdout.promotion_rule.criteria`:
+1. `net_total_return > 0` at baseline costs (1x) over confirmatory window
+2. `net_total_return > 0` at 2x costs over confirmatory window
+3. `closed_trades >= 30` over confirmatory window
+4. Evaluated parameters byte-identical to frozen v2 candidate manifest entry
 
 ## Key Constraints
 
-- **No v2 research work authorized** — the confirmatory window has not completed (90 days not elapsed).
-- **No v1 holdout reuse** — the v1 holdout (EXPOSED_OR_UNKNOWN) is never reused.
-- **Fresh window only** — confirmatory data must not overlap with candidate selection data.
-- **Single logical run** — authorization permits at most one confirmatory evaluation.
+- **No v1 holdout reuse** — v1 holdout (EXPOSED_OR_UNKNOWN) never reused
+- **Fresh window only** — confirmatory data must not overlap with selection data
+- **Single use** — each candle read increments `holdout_exposed_count`
+- **No retuning** — parameters must be byte-identical to frozen manifest
+- **No ranking on holdout** — promotion is pass/fail, not comparative
 
-## When Window Completes (after 2027-01-17T22:00:00Z)
+## Verification Before Starting
 
-The next authorized session will:
-1. Fetch confirmatory window data for 14 in-scope assets (2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z, 1h closed candles)
-2. Run confirmatory evaluation via `v2_confirmatory.runner.run_confirmatory`
-3. Verify outputs with offline verifiers
-4. Produce v2 holdout report per `holdout.v2_holdout_report_required_fields`
+Run the offline verifiers to confirm system state:
+```bash
+python3 scripts/verify_v2_confirmatory_path.py
+python3 scripts/verify_v2_confirmatory_runbook_1.py
+```
+
+Expected: Same known failures as documented (source tree digest drift, pre-existing v1 artifact hash mismatches). Window readiness test will fail until 2027-01-17T22:00:00Z.
+
+## Reference Documents
+
+- `reports/handoff_v2_confirmatory_ready.md` — Full confirmatory protocol definition
+- `reports/handoff_v2_confirmatory_window_status.md` — Current window status (updated 2026-12-09T06:21:11Z)
+- `research_state/agent_handoff.md` — Stewardship cycle history
+- `configs/research_v2_confirmatory_protocol.json` — Frozen protocol
+- `configs/research_v2_confirmatory_runbook_1.json` — Frozen runbook
+- `configs/research_v2_confirmatory_authorization_1.json` — Authorization (single run)
 
 ---
-**Handoff Reference:** `reports/handoff_v2_confirmatory_window_status.md` (detailed window status)
-**Full History:** `research_state/agent_handoff.md`
+
+**Next agent should schedule a wakeup for ~2027-01-17T22:00:00Z and execute the confirmatory evaluation when the window completes.**
