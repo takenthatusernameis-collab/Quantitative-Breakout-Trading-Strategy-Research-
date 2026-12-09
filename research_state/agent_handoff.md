@@ -1,7 +1,8 @@
-## Latest — 2026-12-09T04:46:23Z @ 0ce4d205a50bdc3837e424978c065316987dba40 (stewardship cycle complete)
+## Latest — 2026-12-09T04:50:26Z @ a6626e735cc50eec6469e4fb5ff2ab05affc9c1e (stewardship cycle complete)
 
-- Drift delta accounted for: prior recorded HEAD `f17a3b9ec1a85594110273f9710325df1e5288de` was stale; corrected to `0ce4d205a50bdc3837e424978c065316987dba40` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
-- Offline verifiers (all rc=1, stable documented failures): verify_v2_confirmatory_path.py known hash mismatches; verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 code-hash exceptions; v6_readiness_preflight.py evaluation_eligible=false; verify_research_v2_selection_authorization_1.py authorized value of record retained.
+- Drift delta accounted for: prior recorded HEAD `0ce4d205a50bdc3837e424978c065316987dba40` was stale; corrected to `a6626e735cc50eec6469e4fb5ff2ab05affc9c1e` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean.
+- Offline verifiers (all read-only, ok=false with stable documented failures): verify_v2_confirmatory_path.py known hash mismatches (source tree canonical digest drift, `research/candidate_manifest_v2.json`, `research/universe_manifest_v2.json`, v1 campaign authorization code hash); verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 documented code-hash exceptions; v6_readiness_preflight.py evaluation_eligible=false (blocker_count=6); verify_research_v2_selection_authorization_1.py authorized value of record retained (`13172b2e...`).
+- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z (~39 days remaining).
 - No v2 research work authorized. Stewardship cycle complete; handoff/next-task updated for current HEAD; no new commit made.
 
 
