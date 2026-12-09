@@ -1,82 +1,76 @@
-# Next Agent Task: Stewardship Cycle
+# Next Agent Task: v2 Confirmatory Window Stewardship
 
-**Recorded:** 2026-12-09T13:34:33Z
-**Current HEAD:** 6dabaa9f4e1e416c84a892d26ee633413a886b24
-**Status:** v2 confirmatory window in progress (~57% complete, ~39 days remaining)
+**Context:** The v2 confirmatory window is in progress (started 2026-10-19T22:00:00Z, ends 2027-01-17T22:00:00Z). Currently ~51 days elapsed, ~39 days remaining. No evaluation can run until after the window completes.
 
-## Objective
-Perform a stewardship cycle to:
-1. Verify git HEAD matches remote (drift check)
-2. Run all offline verifiers (read-only, no provider calls)
-3. Update the durable handoff (`research_state/agent_handoff.md`) with current state
-4. Write a new `next_task.md` for the subsequent agent
+## Immediate Task (Stewardship Cycle)
 
-## Current State Summary
+1. **Verify git sync**: `git rev-parse HEAD` == `git ls-remote origin main`
+2. **Run offline verifiers** (read-only, no provider calls):
+   - `python3 scripts/verify_v2_confirmatory_path.py`
+   - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
+   - `python3 scripts/verify_research_v6_spec.py`
+   - `python3 scripts/v6_readiness_preflight.py`
+   - `python3 scripts/verify_research_v2_selection_authorization_1.py`
+3. **Confirm status**: All verifiers show known/stable failures (documented hash mismatches, v6 not ready, etc.)
+4. **Update handoff**: Add new entry to `research_state/agent_handoff.md` with current timestamp, HEAD, and status
+5. **No commits**: Working tree should remain clean; no new commit made
 
-### v2 Confirmatory Window
-- **Window start:** 2026-10-19T22:00:00Z
-- **Earliest end:** 2027-01-17T22:00:00Z (2,160 hours / 90 days required)
-- **Evaluation target:** 2027-01-20T02:00:00Z
-- **Progress:** ~51 days elapsed (~57% of window)
-- **Status:** Window in progress — evaluation blocked until after 2027-01-17T22:00:00Z
+## Expected Verifier Results
 
-### Candidate Set (Frozen)
-14 configurations selected, all `CANDIDATE_PENDING_HOLDOUT`:
-- ADAUSDT:cfg_0073, AVAXUSDT:cfg_0246, BNBUSDT:cfg_0089, DOGEUSDT:cfg_0736
-- ETHUSDT:cfg_1241, HBARUSDT:cfg_0772, LTCUSDT:cfg_0084, NEARUSDT:cfg_1564
-- SOLUSDT:cfg_0732, SUIUSDT:cfg_0507, UNIUSDT:cfg_1570, XLMUSDT:cfg_0124
-- XRPUSDT:cfg_0041, ZECUSDT:cfg_0270
+- `verify_v2_confirmatory_path.py`: ok=false, known hash mismatches (source tree digest drift, candidate_manifest_v2.json, universe_manifest_v2.json, v1 campaign code hash)
+- `verify_v2_confirmatory_runbook_1.py`: ok=false, same known mismatches
+- `verify_research_v6_spec.py`: ok=false, 4 documented code-hash exceptions
+- `v6_readiness_preflight.py`: evaluation_eligible=false, blocker_count=6
+- `verify_research_v2_selection_authorization_1.py`: ok=false, authorized value of record retained
 
-### Assets Without Candidates (Reported)
-- BCHUSDT — INSUFFICIENT_EVIDENCE
-- BTCUSDT — NO_CANDIDATE
-- LINKUSDT — INSUFFICIENT_EVIDENCE
-- TRXUSDT — INSUFFICIENT_EVIDENCE
+## Critical Constraint
 
-### Verification Results (All Stable Documented Failures)
-Run these verifiers (all expected rc=1 with known failures):
+**The confirmatory evaluation CANNOT RUN until after 2027-01-17T22:00:00Z.** The 90-day (2,160 hour) window requires 2,160 closed hourly candles.
 
-```bash
-python3 scripts/verify_v2_confirmatory_path.py
-python3 scripts/verify_v2_confirmatory_runbook_1.py
-python3 scripts/verify_research_v6_spec.py
-python3 scripts/v6_readiness_preflight.py
-python3 scripts/verify_research_v2_selection_authorization_1.py
-```
+## Future Task (After Window Completes)
 
-**Known failures (expected, do not fix):**
-- Source tree canonical digest drift (checkout enumeration order)
-- `research/candidate_manifest_v2.json` hash mismatch (pre-existing v1 artifact)
-- `research/universe_manifest_v2.json` hash mismatch
-- `configs/research_v2_execution.json` hash mismatch (updated during candidate freeze)
-- V1 campaign authorization code hash changed (pre-existing)
-- v6_readiness_preflight: 6 blockers (confirmatory scope, retrieval contract, runner, manifest, authorization, benchmark)
-- verify_research_v6_spec.py: 4 documented code-hash exceptions
+When the window completes (after 2027-01-17T22:00:00Z), a separate authorized session must:
 
-### Authorization Status
-- **No v2 research work authorized** — the confirmatory evaluation requires separate explicit authorization per `configs/research_v2_confirmatory_authorization_1.json` (permits at most one logical run)
-- **BRAIN-001:** RESOLVED_VERIFIED
+1. Fetch confirmatory window data for all 14 in-scope assets + benchmark (BTCUSDT):
+   - Use `src/breakout_research/data/fetcher.DataFetcher`
+   - Window: 2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z
+   - Interval: 1h, closed candles only
+   - Record every read in `holdout_exposed_count`
 
-## Required Actions
+2. Run confirmatory evaluation using the delivered execution path:
+   ```python
+   from v2_confirmatory.runner import run_confirmatory, default_workspace
+   from v2_confirmatory.data import retrieve_window_candles
+   from breakout_research.data.fetcher import DataFetcher
 
-1. **Check drift:** `git status && git rev-parse HEAD && git ls-remote origin main`
-2. **Run all 5 verifiers** listed above
-3. **Update `research_state/agent_handoff.md`** — prepend new entry with timestamp, HEAD, verifier results, window status
-4. **Write new `research_state/next_task.md`** — for the subsequent agent (this file)
-5. **Do not commit** — working tree should remain clean; no new commit made
+   workspace = default_workspace(Path("."))
+   fetcher = DataFetcher()
 
-## Constraints
-- All verifiers are read-only (no network calls, no mutations)
-- No v2 research work is authorized
-- The confirmatory window cannot be evaluated until after 2027-01-17T22:00:00Z
-- Working tree must remain clean
+   def fetch_rows(symbol, start_ms, end_ms):
+       return fetcher.fetch_klines(symbol, "1h", start_time=start_ms, end_time=end_ms)
 
-## Next Evaluation Window
-After 2027-01-17T22:00:00Z, a separate authorized session may:
-1. Fetch confirmatory window data (2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z, 1h closed candles)
-2. Run `v2_confirmatory.runner.run_confirmatory`
-3. Verify with offline verifiers
-4. Produce v2 holdout report per `holdout.v2_holdout_report_required_fields`
+   report = run_confirmatory(workspace, fetch_rows=fetch_rows)
+   ```
+
+3. Verify outputs with offline verifiers
+4. Produce v2 holdout report with all required fields per `holdout.v2_holdout_report_required_fields`
+
+## Key Constraints Reminder
+
+- No v1 holdout reuse — the v1 holdout (EXPOSED_OR_UNKNOWN) is never reused
+- Fresh window only — confirmatory window data must not overlap with data used for candidate selection
+- Single use — each confirmatory window candle read increments holdout_exposed_count
+- No retuning — parameters must be byte-identical to frozen manifest
+- No ranking on holdout — promotion is pass/fail per criteria, not comparative
+
+## Authorization
+
+- Current session: Stewardship only (no research work authorized)
+- Confirmatory evaluation requires separate recorded decision and evidence per `authorization.unblocking_condition`
+- v6 is not yet ready for evaluation (6 blockers)
 
 ---
-**Handoff complete.** Stewardship cycle documented; next agent should repeat this cycle.
+
+**Handoff Reference:** `research_state/agent_handoff.md` (latest entry: 2026-12-09T13:57:07Z @ 853187e8aa8fadb8ccd996817807b1e33cbbc251)
+**Window Status:** `reports/handoff_v2_confirmatory_window_status.md`
+**Candidate Freeze:** `reports/handoff_v2_candidate_freeze_complete.md`
