@@ -1,3 +1,10 @@
+## Latest — 2026-12-10T06:50:08Z @ f4ebec805ae3104ec6a0632f43499f83b21e1dbd (stewardship cycle complete)
+
+- Drift delta accounted for: prior recorded HEAD `caf5c5956941b83e81f1c5c24ffda8be77b373a1` was stale; corrected to `f4ebec805ae3104ec6a0632f43499f83b21e1dbd` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit touched only handoff/next-task copies — no source change.
+- Offline verifiers (all rc=1, stable documented failures, no new regressions): verify_v2_confirmatory_path.py known hash mismatches; verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 documented code-hash exceptions; v6_readiness_preflight.py evaluation_eligible=false (blocker_count=6); verify_research_v2_selection_authorization_1.py authorized value of record retained (`13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`; execution-path check also reports `No module named 'numpy'` in this environment).
+- v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z` (~38 days remaining); evaluation target `2027-01-20T02:00:00Z` (~40 days remaining).
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized. Stewardship cycle complete; handoff/next-task updated for current HEAD; no new commit made.
+
 ## Latest — 2026-12-10T06:42:13Z @ caf5c5956941b83e81f1c5c24ffda8be77b373a1 (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `ce5b07db355ab96b4404cf1e02046ff5663618b8` was stale; corrected to `caf5c5956941b83e81f1c5c24ffda8be77b373a1` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit `caf5c5956` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies — no source change (verified via `git diff --stat ce5b07db3..HEAD`).
