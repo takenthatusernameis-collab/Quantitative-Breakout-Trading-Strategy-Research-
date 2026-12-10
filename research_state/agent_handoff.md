@@ -1,3 +1,12 @@
+## Latest — 2026-12-10T23:31:24Z @ baa64804c50dab943459fd997ffe8db245f411b9 (stewardship cycle complete)
+
+- Drift delta accounted for: prior recorded HEAD `26b3691605273e71e4dd09d97cfdf1f38c31460d` was stale; corrected to `baa64804c50dab943459fd997ffe8db245f411b9` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit `baa64804c` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies (`.kilo/handoff.md`, `NEXT_TASK.md`, `research_state/agent_handoff.md`) — no source change (verified via `git diff --stat 26b369160..HEAD`).
+- All five offline verifiers return rc=1 with stable, documented failures (no new regressions): verify_v2_confirmatory_path.py known hash mismatches (recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`; `candidate_manifest_v2.json`, `universe_manifest_v2.json`, execution path digest `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`, v1 campaign code hash changed); verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 documented blockers; v6_readiness_preflight.py evaluation_eligible=false (blocker_count=6); verify_research_v2_selection_authorization_1.py authorized value of record retained (`13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`; execution-path check also reports `No module named 'numpy'` in this environment).
+- v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z` (~37 days remaining); evaluation target `2027-01-20T02:00:00Z` (~40 days remaining).
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
+- Prompt review: `NO_PROMPT_CHANGE_JUSTIFIED` — no prompt-level defect demonstrated in this stewardship cycle; no code changes made.
+
+
 ## Latest — 2026-12-10T23:23:13Z @ 26b3691605273e71e4dd09d97cfdf1f38c31460d (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `e02ecbbebd153f4e79b717cc3100f2d3fc82526f` was stale; corrected to `26b3691605273e71e4dd09d97cfdf1f38c31460d` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit touched only handoff/next-task copies (`.kilo/handoff.md`, `NEXT_TASK.md`, `research_state/agent_handoff.md`) — no source change (verified via `git diff --stat e02ecbbeb..HEAD`).
