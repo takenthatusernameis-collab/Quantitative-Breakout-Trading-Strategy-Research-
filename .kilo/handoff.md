@@ -1,3 +1,11 @@
+## Latest — 2026-12-10T21:05:55Z @ f817b8729e387b51173d7825a0620778359761e4 (stewardship cycle complete)
+
+- Drift delta accounted for: prior recorded HEAD `33d20519b1629e05d910544d8f66a128c1293504` was stale; corrected to `f817b8729e387b51173d7825a0620778359761e4` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit `f817b8729` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies (`.kilo/handoff.md`, `NEXT_TASK.md`, `research_state/agent_handoff.md`) — no source change (verified via `git diff --stat 33d20519b..HEAD`).
+- Offline verifiers (all rc=1, stable documented failures, no new regressions): verify_v2_confirmatory_path.py known hash mismatches; verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 documented code-hash exceptions; v6_readiness_preflight.py evaluation_eligible=false (blocker_count=6); verify_research_v2_selection_authorization_1.py authorized value of record retained (`13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`; execution-path check also reports `No module named 'numpy'` in this environment).
+- v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z` (~38 days remaining); evaluation target `2027-01-20T02:00:00Z` (~40 days remaining).
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized. Stewardship cycle complete; handoff/next-task updated for current HEAD; no new commit made.
+- Prompt review: `NO_PROMPT_CHANGE_JUSTIFIED` — no prompt-level defect demonstrated in this stewardship cycle; no code changes made.
+
 ## Latest — 2026-12-10T21:04:03Z @ 33d20519b1629e05d910544d8f66a128c1293504 (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `9924fa483cd61311a2b9080329fb0dc70c75d99a` was stale; corrected to `33d20519b1629e05d910544d8f66a128c1293504` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit `33d20519b` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies (`.kilo/handoff.md`, `NEXT_TASK.md`, `research_state/agent_handoff.md`) — no source change (verified via `git diff --stat 9924fa483..HEAD`).
