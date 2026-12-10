@@ -1,3 +1,11 @@
+## Latest — 2026-12-10T20:20:32Z @ c5c4fedfc20d72ca891f74cdd4c9a710f1f52ce9 (stewardship cycle complete)
+
+- Drift delta accounted for: prior recorded HEAD `48617b689e3ecd0079d0d7d5f0d0d84d89dfce5f` was stale; corrected to `c5c4fedfc20d72ca891f74cdd4c9a710f1f52ce9` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commits touched only handoff/next-task copies — no source change.
+- Offline verifiers (all rc=1, stable documented failures, no new regressions): verify_v2_confirmatory_path.py known hash mismatches; verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 documented code-hash exceptions; v6_readiness_preflight.py evaluation_eligible=false (blocker_count=6); verify_research_v2_selection_authorization_1.py authorized value of record retained (`13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`; execution-path check also reports `No module named 'numpy'` in this environment).
+- v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z` (~38 days remaining); evaluation target `2027-01-20T02:00:00Z` (~41 days remaining).
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized. Stewardship cycle complete; handoff/next-task updated for current HEAD; no new commit made.
+- Prompt review: `NO_PROMPT_CHANGE_JUSTIFIED` — no prompt-level defect demonstrated in this stewardship cycle; no code changes made.
+
 ## Latest — 2026-12-10T19:56:37Z @ 48617b689e3ecd0079d0d7d5f0d0d84d89dfce5f (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `7c1535c86feea6b9bf5c3aea145180a4a0547f4d` was stale; corrected to `48617b689e3ecd0079d0d7d5f0d0d84d89dfce5f` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit `48617b689` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies (`.kilo/handoff.md`, `.kilo/next_agent_task.md`, `.kilo/next_task.md`, `NEXT_TASK.md`, `research_state/agent_handoff.md`, `research_state/next_agent_task.md`) — no source change (verified via `git diff --stat 7c1535c86..HEAD`).
