@@ -1,3 +1,11 @@
+## Latest — 2026-12-10T04:18:56Z @ a7475ca651135296f15c7694e3a5f4286a68d966 (stewardship cycle complete)
+
+- Drift delta accounted for: prior recorded HEAD `a163a377266f5a4989173e95c096c6b2ad8d50f8` was stale; corrected to `a7475ca651135296f15c7694e3a5f4286a68d966` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit `a7475ca65` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies — no source change.
+- Offline verifiers (all rc=1, stable documented failures, no new regressions): verify_v2_confirmatory_path.py known hash mismatches (recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`; `candidate_manifest_v2.json`, `universe_manifest_v2.json`, execution path digest `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`, v1 campaign code hash changed); verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 documented code-hash exceptions; v6_readiness_preflight.py evaluation_eligible=false (blocker_count=6); verify_research_v2_selection_authorization_1.py authorized value of record retained (`13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`; execution-path check also reports `No module named 'numpy'` in this environment).
+- v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z` (~39 days remaining); evaluation target `2027-01-20T02:00:00Z` (~41 days remaining).
+- BRAIN-001: RESOLVED_VERIFIED.
+- No v2 research work authorized. Stewardship cycle complete; handoff/next-task updated for current HEAD; no new commit made.
+
 ## Latest — 2026-12-10T04:15:29Z @ a163a377266f5a4989173e95c096c6b2ad8d50f8 (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `3f831c873d4490ed79b1ea5561e8f8ecaefb96fa` was stale; corrected to `a163a377266f5a4989173e95c096c6b2ad8d50f8` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main`); working tree clean at verification. Intervening commit `a163a3772` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies — no source change.
