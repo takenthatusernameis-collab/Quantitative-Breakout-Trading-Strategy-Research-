@@ -4,8 +4,8 @@
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `391ce717c2320bce87842acbedb8d185faa7f739` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-10T06:29:27Z; drift delta accounted for (prior recorded HEAD `d8be05d25b987eef2864b414ec3f913ed34c52ba` corrected); handoff prepended in research_state/agent_handoff.md and .kilo/handoff.md**
-- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~38 days remaining from 2026-12-10T05:57:30Z); evaluation target `2027-01-20T02:00:00Z` (~40 days remaining)
+- **HEAD: `ce5b07db355ab96b4404cf1e02046ff5663618b8` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-10T06:30:05Z; drift delta accounted for (prior recorded HEAD `391ce717c2320bce87842acbedb8d185faa7f739` corrected); handoff prepended in research_state/agent_handoff.md and .kilo/handoff.md**
+- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~38 days remaining from 2026-12-10T06:30:05Z); evaluation target `2027-01-20T02:00:00Z` (~40 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
 ## Required Actions
@@ -30,9 +30,9 @@ Perform a routine stewardship cycle to verify repository state, run offline veri
 
 The prior stewardship cycle is complete. The repository is in a clean, monitored state:
 
-- HEAD `d8be05d25b987eef2864b414ec3f913ed34c52ba` matches origin/main; working tree clean at verification.
+- HEAD `391ce717c2320bce87842acbedb8d185faa7f739` matches origin/main; working tree clean at verification.
 - All five offline verifiers return rc=1 with stable, documented failures (no new regressions): verify_v2_confirmatory_path.py known hash mismatches (recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`; `candidate_manifest_v2.json`, `universe_manifest_v2.json`, execution path digest `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`, v1 campaign code hash changed); verify_v2_confirmatory_runbook_1.py known hash mismatches; verify_research_v6_spec.py 4 documented code-hash exceptions; v6_readiness_preflight.py evaluation_eligible=false (blocker_count=6); verify_research_v2_selection_authorization_1.py authorized value of record retained (`13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`; execution-path check also reports `No module named 'numpy'` in this environment).
 - v2 confirmatory window is in progress; earliest end `2027-01-17T22:00:00Z` (~38 days remaining); evaluation target `2027-01-20T02:00:00Z` (~40 days remaining).
 - BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
 
-Your task is to run the next stewardship cycle: verify git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), account for any drift delta vs. HEAD `d8be05d25b987eef2864b414ec3f913ed34c52ba`, run the five offline verifiers listed above (`scripts/verify_v2_confirmatory_path.py`, `scripts/verify_v2_confirmatory_runbook_1.py`, `scripts/verify_research_v6_spec.py`, `scripts/v6_readiness_preflight.py`, `scripts/verify_research_v2_selection_authorization_1.py`), confirm the expected stable failures (all rc=1), prepend a new handoff entry to `research_state/agent_handoff.md` (and `.kilo/handoff.md`), and write the initial task message for the following agent. Do not commit — stewardship updates are handoff-only. No evaluation may occur before the confirmatory window completes, and no candles may be read.
+Your task is to run the next stewardship cycle: verify git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), account for any drift delta vs. HEAD `391ce717c2320bce87842acbedb8d185faa7f739`, run the five offline verifiers listed above (`scripts/verify_v2_confirmatory_path.py`, `scripts/verify_v2_confirmatory_runbook_1.py`, `scripts/verify_research_v6_spec.py`, `scripts/v6_readiness_preflight.py`, `scripts/verify_research_v2_selection_authorization_1.py`), confirm the expected stable failures (all rc=1), prepend a new handoff entry to `research_state/agent_handoff.md` (and `.kilo/handoff.md`), and write the initial task message for the following agent. Do not commit — stewardship updates are handoff-only. No evaluation may occur before the confirmatory window completes, and no candles may be read.
