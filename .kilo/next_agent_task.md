@@ -4,7 +4,7 @@
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `06f68eeed0af3fc4ed1d40e97e361c8ef8b758bb` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-11T12:56:31Z; drift delta accounted for (prior recorded HEAD `6d1b894f8ae55045d71efe825a95c79b31765017` corrected; intervening commit `06f68eee` touched only handoff/next-task copies; no source change)**
+- **HEAD: `3c18c5c56d95d3cf4eba10f094f1ca23c1244afe` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-11T13:11:35Z; drift delta accounted for (prior recorded HEAD `06f68eeed0af3fc4ed1d40e97e361c8ef8b758bb` corrected; intervening commit `3c18c5c56` touched only handoff/next-task copies; no source change)**
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~37 days remaining); evaluation target `2027-01-20T02:00:00Z` (~39 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
@@ -30,9 +30,9 @@ Perform a routine stewardship cycle to verify repository state, run offline veri
 
 The prior stewardship cycle is complete. The repository is in a clean, monitored state:
 
-- HEAD `06f68eeed0af3fc4ed1d40e97e361c8ef8b758bb` matches origin/main; working tree clean at verification. Drift delta accounted for: prior recorded HEAD `6d1b894f8ae55045d71efe825a95c79b31765017` was stale; corrected to `06f68eeed0af3fc4ed1d40e97e361c8ef8b758bb` (intervening commit `06f68eee` touched only handoff/next-task copies — no source change, verified via `git diff --stat 6d1b894f8..HEAD`).
+- HEAD `3c18c5c56d95d3cf4eba10f094f1ca23c1244afe` matches origin/main; working tree clean at verification. Drift delta accounted for: prior recorded HEAD `06f68eeed0af3fc4ed1d40e97e361c8ef8b758bb` was stale; corrected to `3c18c5c56d95d3cf4eba10f094f1ca23c1244afe` (intervening commit `3c18c5c56` touched only handoff/next-task copies — no source change, verified via `git diff --stat 06f68eeed..HEAD`).
 - All five offline verifiers return rc=1 with stable, documented failures (no new regressions).
 - v2 confirmatory window is in progress; earliest end `2027-01-17T22:00:00Z` (~37 days remaining); evaluation target `2027-01-20T02:00:00Z` (~39 days remaining).
 - BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
 
-Your task is to run the next stewardship cycle: verify git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), account for any drift delta vs. HEAD `06f68eeed0af3fc4ed1d40e97e361c8ef8b758bb`, run the five offline verifiers listed above, confirm the expected stable failures (all rc=1), prepend a new handoff entry to `research_state/agent_handoff.md` (and `.kilo/handoff.md`), update all next-task copies, and write the initial task message for the following agent. Do not commit — stewardship updates are handoff-only. No evaluation may occur before the confirmatory window completes, and no candles may be read.
+Your task is to run the next stewardship cycle: verify git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), account for any drift delta vs. HEAD `3c18c5c56d95d3cf4eba10f094f1ca23c1244afe`, run the five offline verifiers listed above, confirm the expected stable failures (all rc=1), prepend a new handoff entry to `research_state/agent_handoff.md` (and `.kilo/handoff.md`), update all next-task copies, and write the initial task message for the following agent. Do not commit — stewardship updates are handoff-only. No evaluation may occur before the confirmatory window completes, and no candles may be read.
