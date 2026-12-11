@@ -4,19 +4,35 @@
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `9422ccb1a985ed86aa0c8b6c4c267676139e6e34` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-11T12:47:40Z**
-- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z`; evaluation target `2027-01-20T02:00:00Z`
+- **HEAD: `a7aa594e3dedaf88e05bd33c63d2a42eb29b2a9b` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-11T12:51:40Z; drift delta accounted for (prior recorded HEAD `9422ccb1a985ed86aa0c8b6c4c267676139e6e34` corrected; intervening commit `a7aa594e3` touched only handoff/next-task copies; root `NEXT_TASK.md` lag at `718aa9e704d60cd15b67c1094bc7eede3b94683b` synced in this cycle)**
+- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~37 days remaining from 2026-12-11T12:51:40Z); evaluation target `2027-01-20T02:00:00Z` (~39 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
 ## Required Actions
 1. Verify git state: `git rev-parse HEAD`, `git ls-remote origin main`, `git status`.
-2. Run all five offline verifiers; confirm all rc=1.
-3. Prepend new entry to `research_state/agent_handoff.md` (and `.kilo/handoff.md`).
-4. Update next-task copies. Do NOT commit.
+2. Run all offline verifiers:
+   - `python3 scripts/verify_v2_confirmatory_path.py`
+   - `python3 scripts/verify_v2_confirmatory_runbook_1.py`
+   - `python3 scripts/verify_research_v6_spec.py`
+   - `python3 scripts/v6_readiness_preflight.py`
+   - `python3 scripts/verify_research_v2_selection_authorization_1.py`
+3. Confirm expected stable failures (all rc=1).
+4. Update handoff (`research_state/agent_handoff.md`) — prepend new entry; also update `.kilo/handoff.md`.
+5. Update all next-task copies (`NEXT_TASK.md`, `research_state/next_agent_task.md`, `research_state/next_task.md`, `.kilo/next_agent_task.md`, `.kilo/next_task.md`). Do NOT commit.
 
 ## Constraints
-- No v1 holdout reuse. No evaluation before window completes. No candle reads. No code changes.
+- No v1 holdout reuse.
+- No evaluation before window completes.
+- No candle reads.
+- No code changes.
 
 ## Initial Task Message for the Next Agent
 
-The prior stewardship cycle is complete. Repository clean: HEAD `9422ccb1a985ed86aa0c8b6c4c267676139e6e34` matches origin/main. All five offline verifiers return rc=1 with stable, documented failures. v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z`, evaluation target `2027-01-20T02:00:00Z`. BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized. Run next stewardship cycle: verify git state, account for drift vs. `9422ccb1a985ed86aa0c8b6c4c267676139e6e34`, run five verifiers, confirm rc=1, prepend handoff entry, update next-task copies. Do not commit.
+The prior stewardship cycle is complete. The repository is in a clean, monitored state:
+
+- HEAD `a7aa594e3dedaf88e05bd33c63d2a42eb29b2a9b` matches origin/main; working tree clean at verification. Drift delta accounted for: prior recorded HEAD `9422ccb1a985ed86aa0c8b6c4c267676139e6e34` was stale; corrected to `a7aa594e3dedaf88e05bd33c63d2a42eb29b2a9b` (intervening commit `a7aa594e3` touched only handoff/next-task copies — no source change, verified via `git diff --stat 9422ccb1a..HEAD`). Root `NEXT_TASK.md` had lagged at `718aa9e704d60cd15b67c1094bc7eede3b94683b`; synced in the prior cycle.
+- All five offline verifiers return rc=1 with stable, documented failures (no new regressions).
+- v2 confirmatory window is in progress; earliest end `2027-01-17T22:00:00Z` (~37 days remaining); evaluation target `2027-01-20T02:00:00Z` (~39 days remaining).
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
+
+Your task is to run the next stewardship cycle: verify git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), account for any drift delta vs. HEAD `a7aa594e3dedaf88e05bd33c63d2a42eb29b2a9b`, run the five offline verifiers listed above, confirm the expected stable failures (all rc=1), prepend a new handoff entry to `research_state/agent_handoff.md` (and `.kilo/handoff.md`), update all next-task copies, and write the initial task message for the following agent. Do not commit — stewardship updates are handoff-only. No evaluation may occur before the confirmatory window completes, and no candles may be read.
