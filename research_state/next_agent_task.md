@@ -4,7 +4,7 @@
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `99fea3473f5eb670747a3937e1cfdaf13de099cb` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-12T06:02:07Z; drift delta accounted for (prior recorded HEAD `2017fee0669e9c3cb326084cf35eed05a23ba034` corrected; intervening commit `99fea3473` touched only handoff/next-task copies — no source change)**
+- **HEAD: `78eb02db9d66d80b89c2096905e60846c4d9516f` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-12T06:06:07Z; drift delta accounted for (prior recorded HEAD `99fea3473f5eb670747a3937e1cfdaf13de099cb` corrected; intervening commit `78eb02db9` touched only handoff/next-task copies — no source change)**
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~36 days remaining); evaluation target `2027-01-20T02:00:00Z` (~38 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
@@ -30,9 +30,9 @@ Perform a routine stewardship cycle to verify repository state, run offline veri
 
 The prior stewardship cycle is complete. The repository is in a clean, monitored state:
 
-- HEAD `99fea3473f5eb670747a3937e1cfdaf13de099cb` matches origin/main; working tree clean at verification. Drift delta accounted for: prior recorded HEAD `2017fee0669e9c3cb326084cf35eed05a23ba034` was stale; corrected to `99fea3473f5eb670747a3937e1cfdaf13de099cb` (intervening commit `99fea3473` touched only `.kilo/handoff.md`, `.kilo/next_agent_task.md`, `.kilo/next_task.md`, `NEXT_TASK.md`, `research_state/agent_handoff.md`, `research_state/next_agent_task.md`, `research_state/next_task.md` — no source change, verified via `git diff --stat 2017fee0669e9c3cb326084cf35eed05a23ba034..HEAD`).
+- HEAD `78eb02db9d66d80b89c2096905e60846c4d9516f` matches origin/main; working tree clean at verification. Drift delta accounted for: prior recorded HEAD `99fea3473f5eb670747a3937e1cfdaf13de099cb` was stale; corrected to `78eb02db9d66d80b89c2096905e60846c4d9516f` (intervening commit `78eb02db9` touched only `.kilo/handoff.md`, `.kilo/next_agent_task.md`, `.kilo/next_task.md`, `NEXT_TASK.md`, `research_state/agent_handoff.md`, `research_state/next_agent_task.md`, `research_state/next_task.md` — no source change, verified via `git diff --stat 99fea3473f5eb670747a3937e1cfdaf13de099cb..HEAD`).
 - All five offline verifiers return rc=1 with stable, documented failures (no new regressions).
 - v2 confirmatory window is in progress; earliest end `2027-01-17T22:00:00Z` (~36 days remaining); evaluation target `2027-01-20T02:00:00Z` (~38 days remaining).
 - BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
 
-Your task is to run the next stewardship cycle: verify git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), account for any drift delta vs. HEAD `99fea3473f5eb670747a3937e1cfdaf13de099cb`, run the five offline verifiers listed above, confirm the expected stable failures (all rc=1), prepend a new handoff entry to `research_state/agent_handoff.md` (and `.kilo/handoff.md`), update all next-task copies, and write the initial task message for the following agent. Do not commit — stewardship updates are handoff-only. No evaluation may occur before the confirmatory window completes, and no candles may be read.
+Your task is to run the next stewardship cycle: verify git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), account for any drift delta vs. HEAD `78eb02db9d66d80b89c2096905e60846c4d9516f`, run the five offline verifiers listed above, confirm the expected stable failures (all rc=1), prepend a new handoff entry to `research_state/agent_handoff.md` (and `.kilo/handoff.md`), update all next-task copies, and write the initial task message for the following agent. Do not commit — stewardship updates are handoff-only. No evaluation may occur before the confirmatory window completes, and no candles may be read.
