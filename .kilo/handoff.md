@@ -1,3 +1,8 @@
+## Latest — 2026-12-12T19:32:09Z @ e493d482cb0d43c28f87b6541d4ce5c422c3452a (stewardship cycle complete)
+
+- Drift delta accounted for: prior recorded HEAD `ed46991fa5ed50858a5f23072e2a2d9b4210dbfb` was stale; corrected to `e493d482cb0d43c28f87b6541d4ce5c422c3452a` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main` == `e493d482cb0d43c28f87b6541d4ce5c422c3452a`); working tree clean at verification. Intervening commit `e493d482` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies — no source change (verified via `git diff --stat ed46991fa5ed50858a5f23072e2a2d9b4210dbfb..e493d482cb0d43c28f87b6541d4ce5c422c3452a`).
+- All five offline verifiers return rc=1 with stable, documented failures (no new regressions).
+
 ## Latest — 2026-12-12T19:31:37Z @ ed46991fa5ed50858a5f23072e2a2d9b4210dbfb (stewardship cycle complete)
 
 - Drift delta accounted for: prior recorded HEAD `f4818b68ad6a6a9a19034a981de0b4ae7225a482` was stale; corrected to `ed46991fa5ed50858a5f23072e2a2d9b4210dbfb` (matches remote; `git rev-parse HEAD` == `git ls-remote origin main` == `ed46991fa5ed50858a5f23072e2a2d9b4210dbfb`); working tree clean at verification. Intervening commit `ed46991fa` (`chore(kilo): checkpoint agent session`) touched only handoff/next-task copies — no source change (verified via `git diff --stat f4818b68ad6a6a9a19034a981de0b4ae7225a482..ed46991fa5ed50858a5f23072e2a2d9b4210dbfb`).
