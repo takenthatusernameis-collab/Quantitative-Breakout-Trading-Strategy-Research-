@@ -1,19 +1,22 @@
 # Next Agent Task: Stewardship Cycle
 
+## Initial task message for the next agent
+Read the prior agent task from the durable handoff (`research_state/agent_handoff.md`, also mirrored at `.kilo/handoff.md`) and complete it. Then update the handoff and write a clear initial task message for the following agent (in all next-task copies listed below). Do NOT commit.
+
 ## Objective
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `659262afff6c67286dae4b2bb2b792ad5b2e4597` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-13T10:25:35Z; drift delta accounted for (prior recorded HEAD `7a83dec18c1d0c887a510acf4772e66272e69011` corrected)**
+- **HEAD: `8bd85b1ad5933c37e4b455cab313091ba0eb6494` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-13T10:42:24Z; drift delta accounted for (prior recorded HEAD `659262afff6c67286dae4b2bb2b792ad5b2e4597` corrected)**
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~35 days remaining); evaluation target `2027-01-20T02:00:00Z` (~38 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
 ## Required Actions
-1. Verify git state: `git rev-parse HEAD`, `git ls-remote origin main`, `git status`.
-2. Run all offline verifiers (verify_v2_confirmatory_path.py, verify_v2_confirmatory_runbook_1.py, verify_research_v6_spec.py, v6_readiness_preflight.py, verify_research_v2_selection_authorization_1.py).
-3. Confirm expected stable failures (all rc=1).
-4. Update handoff (`research_state/agent_handoff.md`) — prepend new entry; also update `.kilo/handoff.md`.
-5. Update all next-task copies. Do NOT commit.
+1. Verify git state: `git rev-parse HEAD`, `git ls-remote origin main`, `git status`. If HEAD differs from the recorded HEAD above, account for the drift delta with `git diff --stat <prior-recorded-HEAD>..<current-HEAD>` and confirm whether intervening commits touched only handoff/next-task copies.
+2. Run all offline verifiers: `python3 scripts/verify_v2_confirmatory_path.py`, `python3 scripts/verify_v2_confirmatory_runbook_1.py`, `python3 scripts/verify_research_v6_spec.py`, `python3 scripts/v6_readiness_preflight.py`, `python3 scripts/verify_research_v2_selection_authorization_1.py`.
+3. Confirm expected stable failures (all rc=1, no new regressions vs. the latest handoff entry).
+4. Update handoff (`research_state/agent_handoff.md`) — prepend new entry; also update `.kilo/handoff.md` identically.
+5. Update all next-task copies identically (`NEXT_TASK.md`, `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, `.kilo/next_agent_task.md`) with the then-current HEAD/timestamp and a clear initial task message for the following agent. Do NOT commit.
 
 ## Constraints
 - No v1 holdout reuse. No evaluation before window completes. No candle reads. No code changes.
