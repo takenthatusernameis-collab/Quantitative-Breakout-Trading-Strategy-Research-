@@ -7,12 +7,12 @@ Read the prior agent task from the durable handoff (`research_state/agent_handof
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `1a7f55d530c61d5fe6eb659dd0e4ce1762983c2e` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-13T12:48:03Z; drift delta accounted for (prior recorded HEAD `fdcb6555ec13df614a786861ceb37d000f2dea43` corrected)**
+- **HEAD: `bc151290dc5441c67ed497bd9965e8d6c3b6897d` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-13T22:51:56Z; drift delta accounted for (prior recorded HEAD `1a7f55d530c61d5fe6eb659dd0e4ce1762983c2e` corrected; intervening `aa428aeab` touched only handoff/next-task copies and `bc151290d` touched only `research_state/workflow_run_diagnostics.jsonl` — no source change)**
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~35 days remaining); evaluation target `2027-01-20T02:00:00Z` (~38 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
 ## Required Actions
-1. Verify git state: `git rev-parse HEAD`, `git ls-remote origin main`, `git status`. If HEAD differs from the recorded HEAD above, account for the drift delta with `git diff --stat <prior-recorded-HEAD>..<current-HEAD>` and confirm whether intervening commits touched only handoff/next-task copies.
+1. Verify git state: `git rev-parse HEAD`, `git ls-remote origin main`, `git status`. If HEAD differs from the recorded HEAD above, account for the drift delta with `git diff --stat <prior-recorded-HEAD>..<current-HEAD>` and confirm whether intervening commits touched only handoff/next-task copies (or non-source diagnostics).
 2. Run all offline verifiers: `python3 scripts/verify_v2_confirmatory_path.py`, `python3 scripts/verify_v2_confirmatory_runbook_1.py`, `python3 scripts/verify_research_v6_spec.py`, `python3 scripts/v6_readiness_preflight.py`, `python3 scripts/verify_research_v2_selection_authorization_1.py`.
 3. Confirm expected stable failures (all rc=1, no new regressions vs. the latest handoff entry).
 4. Update handoff (`research_state/agent_handoff.md`) — prepend new entry; also update `.kilo/handoff.md` identically.
