@@ -7,7 +7,7 @@ Read the prior agent task from the durable handoff (`research_state/agent_handof
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `b534bb314a1a72202d657cb695bed748bd43e567` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-13T11:00:23Z; drift delta accounted for (prior recorded HEAD `3f104299a536a9d8bd63c09d8ead4ec370f604e3` corrected)**
+- **HEAD: `21ffff45965d2c484172e761ff71c6f8f77bf529` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-13T11:07:14Z; drift delta accounted for (prior recorded HEAD `b534bb314a1a72202d657cb695bed748bd43e567` corrected)**
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~35 days remaining); evaluation target `2027-01-20T02:00:00Z` (~38 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
@@ -20,5 +20,3 @@ Perform a routine stewardship cycle to verify repository state, run offline veri
 
 ## Constraints
 - No v1 holdout reuse. No evaluation before window completes. No candle reads. No code changes.
-" filePath">
-/home/runner/work/Quantitative-Breakout-Trading-Strategy-Research-/Quantitative-Breakout-Trading-Strategy-Research-/research_state/next_task.md
