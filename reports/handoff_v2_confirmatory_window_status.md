@@ -1,11 +1,11 @@
 # Handoff: v2 Confirmatory Window Status Update
 
-**Recorded:** 2026-12-14T00:59:11Z
+**Recorded:** 2026-12-14T02:41:04Z
 **Session:** Status check of v2 confirmatory window evaluation readiness (updated with latest verification)
 
 ## Summary
 
-The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window started at 2026-10-19T22:00:00Z and will end at 2027-01-17T22:00:00Z. As of 2026-12-14T00:59:11Z, approximately **56 days** have elapsed (~1,344 hours of 2,160, ~62.2% of the window).
+The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window started at 2026-10-19T22:00:00Z and will end at 2027-01-17T22:00:00Z. As of 2026-12-14T02:41:04Z, approximately **56 days** have elapsed (~1,348 hours of 2,160, ~62.4% of the window).
 
 ## Window Status
 
@@ -14,7 +14,7 @@ The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window
 | Window Start | 2026-10-19T22:00:00Z |
 | Minimum Hours Required | 2,160 (90 days) |
 | Earliest Possible End | 2027-01-17T22:00:00Z |
-| Current Progress | ~56 days elapsed (1,344+ hours of 2,160, ~62.2%) |
+| Current Progress | ~56 days elapsed (1,348+ hours of 2,160, ~62.4%) |
 | Window Complete | **NO** |
 | Ready for Evaluation | **NO** (requires 2,160 closed hourly candles) |
 
@@ -137,7 +137,7 @@ python3 scripts/verify_v2_confirmatory_runbook_1.py
 
 Expected: Same known failures as documented above. The window readiness test will fail until 2027-01-17T22:00:00Z.
 
-**Last verified:** 2026-12-14T00:59:11Z
+**Last verified:** 2026-12-14T02:41:04Z
 
 ---
 
