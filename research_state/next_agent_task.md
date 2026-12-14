@@ -7,7 +7,7 @@ Read the prior agent task from the durable handoff (`research_state/agent_handof
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `9629226b1b454db4641f302fc7146f7771d46d25` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-14T00:04:25Z; drift delta accounted for (prior recorded HEAD `9263698237cd2a5917821e2263cf5ee99e3d8bd0` corrected; intervening commits touched only handoff/next-task copies — no source change)**
+- **HEAD: `95726d4c6730f050478a6822ddf9a92ea61b688c` (matches origin/main; working tree clean at verification) — stewardship cycle completed at 2026-12-14T00:28:27Z; drift delta accounted for (prior recorded HEAD `9629226b1b454db4641f302fc7146f7771d46d25` corrected; intervening commit touched only handoff/next-task copies — no source change)**
 - **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~34 days remaining); evaluation target `2027-01-20T02:00:00Z` (~37 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
