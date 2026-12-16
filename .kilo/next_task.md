@@ -7,9 +7,9 @@ Read the prior agent task from the durable handoff (`research_state/agent_handof
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `9691dfba1ee71423f23bda10c94e34df31a46082` (matches origin/main; working tree clean — no prior cycle's uncommitted updates present) — stewardship cycle completed at 2026-12-16T17:46:02Z; drift delta accounted for (prior recorded HEAD `14836365cd9daa1c1d4d3845b282ea3dedd00956` corrected; intervening commit `9691dfba1 chore(kilo): checkpoint agent session` touched only handoff/next-task copies, no source change)**
-- **Latest handoff entry**: 2026-12-16T17:46:02Z @ `9691dfba1ee71423f23bda10c94e34df31a46082` (stewardship cycle complete; all five verifiers rc=1 stable with known failure counts 8/5/4/6/6; no v2 research authorized)
-- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~31 days remaining); evaluation target `2027-01-20T02:00:00Z` (~34 days remaining)
+- **HEAD: `f025ca54034e1f272f38e7745acff66328c49c4b` (matches origin/main; working tree clean at cycle start) — stewardship cycle completed at 2026-12-16T17:50:00Z; drift delta accounted for (prior recorded HEAD `9691dfba1ee71423f23bda10c94e34df31a46082` corrected; intervening commit `f025ca540 chore(kilo): checkpoint agent session` touched only handoff/next-task copies, sweeping in the prior cycle's uncommitted updates, no source change)**
+- **Latest handoff entry**: 2026-12-16T17:50:00Z @ `f025ca54034e1f272f38e7745acff66328c49c4b` (stewardship cycle complete; all five verifiers rc=1 stable with known failure counts 8/5/4/6/6; no v2 research authorized). This cycle's handoff/next-task updates are intentionally left uncommitted; the next agent should expect uncommitted modifications to the 7 handoff/next-task copies representing those updates.
+- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~32 days remaining); evaluation target `2027-01-20T02:00:00Z` (~34 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
 ## Required Actions
