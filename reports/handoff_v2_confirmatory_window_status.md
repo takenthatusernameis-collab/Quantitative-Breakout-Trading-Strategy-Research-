@@ -1,11 +1,11 @@
 # Handoff: v2 Confirmatory Window Status Update
 
-**Recorded:** 2026-12-17T21:06:55Z
+**Recorded:** 2026-12-17T21:58:48Z
 **Session:** Status check of v2 confirmatory window evaluation readiness (updated with latest verification)
 
 ## Summary
 
-The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window started at 2026-10-19T22:00:00Z and will end at 2027-01-17T22:00:00Z. As of 2026-12-17T21:06:55Z, approximately **59 days** have elapsed (~1,416 hours of 2,160, ~65.6% of the window).
+The v2 confirmatory window **has not completed**. The 90-day (2,160 hour) window started at 2026-10-19T22:00:00Z and will end at 2027-01-17T22:00:00Z. As of 2026-12-17T21:58:48Z, approximately **59 days** have elapsed (~1,416 hours of 2,160, ~65.6% of the window).
 
 ## Window Status
 
@@ -33,7 +33,7 @@ Failures (known/expected):
 
 These are documented as expected in the original handoff (`handoff_v2_confirmatory_ready.md` line 126).
 
-**Latest run output (2026-12-17T21:06:55Z):**
+**Latest run output (2026-12-17T21:58:48Z):**
 - `canonical_source_digest`: `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`
 - `execution_path_digest`: `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`
 - `run_code_identity`: `ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342`
@@ -45,7 +45,7 @@ These are documented as expected in the original handoff (`handoff_v2_confirmato
 
 **Status:** Same known hash mismatches
 
-**Latest run output (2026-12-17T21:06:55Z):**
+**Latest run output (2026-12-17T21:58:48Z):**
 - `execution_path_digest`: `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`
 - `run_code_identity`: `ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342`
 - `in_scope_assets`: 14
@@ -91,31 +91,31 @@ The confirmatory evaluation is authorized by `configs/research_v2_confirmatory_a
 When the window completes (after 2027-01-17T22:00:00Z):
 
 1. **Fetch confirmatory window data** for all 14 in-scope assets + benchmark (BTCUSDT if needed):
-   - Use `src/breakout_research/data/fetcher.DataFetcher`
-   - Window: 2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z
-   - Interval: 1h, closed candles only
-   - Record every read in `holdout_exposed_count`
+    - Use `src/breakout_research/data/fetcher.DataFetcher`
+    - Window: 2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z
+    - Interval: 1h, closed candles only
+    - Record every read in `holdout_exposed_count`
 
 2. **Run confirmatory evaluation** using the delivered execution path:
-   ```python
-   from v2_confirmatory.runner import run_confirmatory, default_workspace
-   from v2_confirmatory.data import retrieve_window_candles
-   from breakout_research.data.fetcher import DataFetcher
+    ```python
+    from v2_confirmatory.runner import run_confirmatory, default_workspace
+    from v2_confirmatory.data import retrieve_window_candles
+    from breakout_research.data.fetcher import DataFetcher
 
-   workspace = default_workspace(Path("."))
-   fetcher = DataFetcher()
+    workspace = default_workspace(Path("."))
+    fetcher = DataFetcher()
 
-   def fetch_rows(symbol, start_ms, end_ms):
-       return fetcher.fetch_klines(symbol, "1h", start_time=start_ms, end_time=end_ms)
+    def fetch_rows(symbol, start_ms, end_ms):
+        return fetcher.fetch_klines(symbol, "1h", start_time=start_ms, end_time=end_ms)
 
-   report = run_confirmatory(workspace, fetch_rows=fetch_rows)
-   ```
+    report = run_confirmatory(workspace, fetch_rows=fetch_rows)
+    ```
 
 3. **Verify outputs** with the offline verifiers:
-   ```bash
-   python3 scripts/verify_v2_confirmatory_path.py
-   python3 scripts/verify_v2_confirmatory_runbook_1.py
-   ```
+    ```bash
+    python3 scripts/verify_v2_confirmatory_path.py
+    python3 scripts/verify_v2_confirmatory_runbook_1.py
+    ```
 
 4. **Produce v2 holdout report** with all required fields per `holdout.v2_holdout_report_required_fields`.
 
@@ -137,7 +137,7 @@ python3 scripts/verify_v2_confirmatory_runbook_1.py
 
 Expected: Same known failures as documented above. The window readiness test will fail until 2027-01-17T22:00:00Z.
 
-**Last verified:** 2026-12-17T21:06:55Z
+**Last verified:** 2026-12-17T21:58:48Z
 
 ---
 
