@@ -7,9 +7,9 @@ Read the prior agent task from the durable handoff (`research_state/agent_handof
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `8bdee872f32f8fde0a64d23dc20533c1be460f06` (matches origin/main; working tree clean at cycle start) — stewardship cycle completed at 2026-12-17T02:29:50Z; drift delta accounted for (prior recorded HEAD `e524b7c6fe6b9cc94ef25c371c11be8222b0a203` corrected to `8bdee872f32f8fde0a64d23dc20533c1be460f06`; intervening commit `8bdee872` between `e524b7c6` and `8bdee872` touched only handoff/next-task copies (7 files: 30 insertions(+), 10 deletions(-)), no source change, sweeping in the prior cycle's uncommitted updates)**
-- **Latest handoff entry**: 2026-12-17T02:29:50Z @ `8bdee872f32f8fde0a64d23dc20533c1be460f06` (stewardship cycle complete; all five verifiers rc=1 stable with known failure counts 8/5/4/blocker_count=6/6; no v2 research authorized). This cycle's updates are intentionally left uncommitted, and the next agent should expect uncommitted modifications to the 7 handoff/next-task copies representing them.**
-- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~31 days remaining); evaluation target `2027-01-20T02:00:00Z` (~34 days remaining)
+- **HEAD: `1c5d8dca39a1eee6167318cbf1654858f5c87f53` (matches origin/main; working tree clean at cycle start) — stewardship cycle completed at 2026-12-17T02:34:05Z; drift delta accounted for (prior recorded HEAD `8bdee872f32f8fde0a64d23dc20533c1be460f06` corrected to `1c5d8dca39a1eee6167318cbf1654858f5c87f53`; intervening commit `1c5d8dca` between `8bdee872` and `1c5d8dca` touched only handoff/next-task copies (7 files: 30 insertions(+), 10 deletions(-)), no source change, sweeping in the prior cycle's uncommitted updates)**
+- **Latest handoff entry**: 2026-12-17T02:34:05Z @ `1c5d8dca39a1eee6167318cbf1654858f5c87f53` (stewardship cycle complete; all five verifiers rc=1 stable with known failure counts 8/5/4/blocker_count=6/6; no v2 research authorized). This cycle's updates are intentionally left uncommitted, and the next agent should expect uncommitted modifications to the 7 handoff/next-task copies representing them.**
+- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~31 days remaining); evaluation target `2027-01-20T02:00:00Z` (~33 days remaining)
 - **No v2 research work authorized** — only stewardship monitoring permitted
 
 ## Required Actions
