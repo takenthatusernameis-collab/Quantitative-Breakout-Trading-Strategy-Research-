@@ -10,7 +10,7 @@ Evaluate the 14 frozen v2 candidates over the fresh 90-day (2,160 hour) confirma
 
 **Current Date Check:** Before starting, verify the current UTC time is **on or after 2027-01-17T22:00:00Z**. If it is before this date, the window has NOT completed — do NOT attempt to run the evaluation. The readiness test will fail.
 
-**Last Status Check:** 2026-12-09T02:16:51Z — window was at ~56.7% completion (51 days elapsed of 90).
+**Last Status Check:** 2026-12-17T21:06:55Z — window was at ~65.6% completion (59 days elapsed of 90).
 
 ## Prerequisites (All Complete)
 
@@ -178,7 +178,7 @@ python3 scripts/verify_v2_confirmatory_runbook_1.py
 
 ## Reference
 
-Current status: `reports/handoff_v2_confirmatory_window_status.md` (updated 2026-12-09T02:16:51Z)
+Current status: `reports/handoff_v2_confirmatory_window_status.md` (updated 2026-12-17T21:06:55Z)
 
 ---
 
