@@ -7,9 +7,9 @@ Read the prior agent task from the durable handoff (`research_state/agent_handof
 Perform a routine stewardship cycle to verify repository state, run offline verifiers, and update the durable handoff.
 
 ## Current State (from handoff)
-- **HEAD: `1152b75a983bcbce7711839f3cbe26cf82d3e6a9` (matches origin/main; working tree clean at verification, before this cycle's uncommitted handoff/next-task edits) — stewardship cycle completed at 2026-12-18T03:46:18Z; drift delta accounted for (prior recorded HEAD `000e53f2a53a1be4a83bb4f417c295142e14f14d` corrected to `1152b75a983bcbce7711839f3cbe26cf82d3e6a9`; intervening diff between `000e53f2a53a1be4a83bb4f417c295142e14f14d` and `1152b75a983bcbce7711839f3cbe26cf82d3e6a9` touched only handoff/next-task copies (8 files: 42 insertions(+), 40 deletions(-)) plus one non-source diagnostics append (`research_state/workflow_run_diagnostics.jsonl`, +2 lines); no source change (verified via `git diff --stat 000e53f2a53a1be4a83bb4f417c295142e14f14d..1152b75a983bcbce7711839f3cbe26cf82d3e6a9`); it swept in the prior cycle's uncommitted handoff/next-task updates, so the working tree is clean at verification.)**
-- **Latest handoff entry**: 2026-12-18T03:46:18Z @ `1152b75a983bcbce7711839f3cbe26cf82d3e6a9` (stewardship cycle complete; all five verifiers rc=1 stable with known failure counts 8/5/4/blocker_count=6/6; no v2 research authorized). This cycle's updates are intentionally left uncommitted, and the next agent should expect uncommitted modifications to the handoff/next-task copies representing them.
-- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~30 days remaining as of 2026-12-18T03:46Z); evaluation target `2027-01-20T02:00:00Z` (~33 days remaining). No confirmatory artifacts exist (empty artifact list); nothing has been executed.
+- **HEAD: `85d843a08b4d229ce3cadf46ae590f9c26fa2c71` (matches origin/main; working tree clean at verification, before this cycle's uncommitted handoff/next-task edits) — stewardship cycle completed at 2026-12-18T03:47:37Z; drift delta accounted for (prior recorded HEAD `1152b75a983bcbce7711839f3cbe26cf82d3e6a9` corrected to `85d843a08b4d229ce3cadf46ae590f9c26fa2c71`; intervening diff between `1152b75a983bcbce7711839f3cbe26cf82d3e6a9` and `85d843a08b4d229ce3cadf46ae590f9c26fa2c71` touched only handoff/next-task copies (8 files: 38 insertions(+), 18 deletions(-)); no source change (verified via `git diff --stat 1152b75a983bcbce7711839f3cbe26cf82d3e6a9..85d843a08b4d229ce3cadf46ae590f9c26fa2c71`); it swept in the prior cycle's uncommitted handoff/next-task updates, so the working tree is clean at verification.)**
+- **Latest handoff entry**: 2026-12-18T03:47:37Z @ `85d843a08b4d229ce3cadf46ae590f9c26fa2c71` (stewardship cycle complete; all five verifiers rc=1 stable with known failure counts 8/5/4/blocker_count=6/6; no v2 research authorized). This cycle's updates are intentionally left uncommitted, and the next agent should expect uncommitted modifications to the handoff/next-task copies representing them.
+- **v2 confirmatory window**: In progress; earliest end `2027-01-17T22:00:00Z` (~30 days remaining as of 2026-12-18T03:47Z); evaluation target `2027-01-20T02:00:00Z` (~33 days remaining). No confirmatory artifacts exist (empty artifact list); nothing has been executed.
 - **BRAIN-001**: RESOLVED_VERIFIED. No v2 research work authorized — only stewardship monitoring permitted.
 
 ## Required Actions
@@ -27,5 +27,3 @@ Perform a routine stewardship cycle to verify repository state, run offline veri
 
 ## Constraints
 - No v1 holdout reuse. No evaluation before window completes. No candle reads. No code changes.
-
-(End of file - total 29 lines)
