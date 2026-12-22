@@ -2,7 +2,7 @@
 
 ## Initial task message for the next agent
 
-Perform the routine stewardship cycle at HEAD `cc6840fc3fe1039bad10affce612cd51958634e5`: verify the git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), run all five offline verifiers, confirm the stable documented failure pattern with no new regressions, update the durable handoff (`research_state/agent_handoff.md`, mirrored at `.kilo/handoff.md`) by prepending a new entry for the current HEAD and timestamp, and write this initial task message identically into all six next-task copies (`NEXT_TASK.md`, `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, `.kilo/next_agent_task.md`, and `NEXT_AGENT_TASK.md`). Do NOT commit.
+Perform the routine stewardship cycle at HEAD `0c3370e920867d79ab79a3c6db91e5f855cc7f66`: verify the git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status`), run all five offline verifiers, confirm the stable documented failure pattern with no new regressions, update the durable handoff (`research_state/agent_handoff.md`, mirrored at `.kilo/handoff.md`) by prepending a new entry for the current HEAD and timestamp, and write this initial task message identically into all six next-task copies (`NEXT_TASK.md`, `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, `.kilo/next_agent_task.md`, and `NEXT_AGENT_TASK.md`). Do NOT commit.
 
 ## Objective
 
@@ -10,7 +10,7 @@ Perform a routine stewardship cycle to verify repository state, run all five off
 
 ## Current State (from handoff)
 
-- HEAD `cc6840fc3fe1039bad10affce612cd51958634e5` (matching origin/main); prior stewardship cycle completed 2026-12-22T19:19:22Z @ `fb4c2dff3ccf085b0ab86f1b96dfd11e3c3a54ae`, and `cc6840fc3fe1039bad10affce612cd51958634e5` is a harness checkpoint that swept in that refresh (path-filtered source diff empty; non-source workflow diagnostic). Working tree clean before this cycle's edits.
+- HEAD `0c3370e920867d79ab79a3c6db91e5f855cc7f66` (matching origin/main); prior stewardship cycle completed 2026-12-22T20:03:08Z @ `cc6840fc3fe1039bad10affce612cd51958634e5`, and `0c3370e920867d79ab79a3c6db91e5f855cc7f66` is a harness checkpoint that swept in that refresh (path-filtered source diff empty; non-source workflow diagnostic). Working tree clean before this cycle's edits.
 - v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z. No confirmatory artifacts exist.
 - BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized — only stewardship monitoring permitted.
 
