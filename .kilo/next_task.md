@@ -1,8 +1,8 @@
 # Next Agent Task
 
-Routine stewardship cycle. Execute at HEAD 9f8a1f201d78be4fdd1e89e50f508e51e18d88a3 (2026-12-22T23:05:13Z).
+Routine stewardship cycle. Execute at HEAD 09e581925fd151e5ae3e1ddd9adc1d965868a48b (2026-12-22T23:07:11Z).
 
-1. Verify the git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status --short`) and account for any drift from the prior recorded HEAD `c445f67f712e0d251726048048b87953c99fbb58`; the intervening commit is a non-source harness checkpoint that swept in the prior handoff/next-task refresh.
+1. Verify the git state (`git rev-parse HEAD`, `git ls-remote origin main`, `git status --short`) and account for any drift from the prior recorded HEAD `9f8a1f201d78be4fdd1e89e50f508e51e18d88a3`; the intervening commit `09e581925fd151e5ae3e1ddd9adc1d965868a48b` is a non-source harness checkpoint that swept in the prior handoff/next-task refresh.
 2. Re-run the five offline verifiers, expecting stable documented failures with rc=1 and no new regressions:
    - scripts/verify_v2_confirmatory_path.py — rc=1, 8 known hash-binding failures (canonical source digest `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`; recorded hashed-set digest `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`)
    - scripts/verify_v2_confirmatory_runbook_1.py — rc=1, 5 known hash-binding failures
