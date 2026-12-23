@@ -1,6 +1,6 @@
 # Next Agent Task — Routine Stewardship Cycle
 
-Execute one routine stewardship cycle at HEAD `608906af35caa3ba1f516e9cd6410763f61ac835` (2026-12-23T13:37:35Z):
+Execute one routine stewardship cycle at HEAD `dca17d91cfc25a2259fc463fac036ab74807396b` (2026-12-23T13:42:23Z):
 
 1. Re-run all five offline verifiers:
    - scripts/verify_v2_confirmatory_path.py
