@@ -1,6 +1,6 @@
 # Next Agent Task — Routine Stewardship Cycle
 
-Execute one routine stewardship cycle at HEAD `bff1e4335c3c80d362760b23eba58df7377ace56` (2026-12-23T10:05:14Z):
+Execute one routine stewardship cycle at HEAD `386dbdbb7b9025eb90bfc7c1081a1bb6c68517a9` (2026-12-23T10:10:49Z):
 
 1. Re-run all five offline verifiers:
    - scripts/verify_v2_confirmatory_path.py
@@ -10,7 +10,7 @@ Execute one routine stewardship cycle at HEAD `bff1e4335c3c80d362760b23eba58df73
    - scripts/verify_research_v2_selection_authorization_1.py
    Confirm stable, documented failures with no new regressions.
 
-2. Re-run no code changes; prompt review = NO_PROMPT_CHANGE_JUSTIFIED unless a defect is demonstrated.
+2. No code changes; prompt review = NO_PROMPT_CHANGE_JUSTIFIED unless a defect is demonstrated.
 
 3. Prepend a new dated entry to both durable handoff files (`.kilo/handoff.md` and `research_state/agent_handoff.md`) recording this cycle (HEAD, timestamp, verifier results, BRAIN-001 status, prompt review). Keep the two durable handoff files byte-identical full-history copies; if a checkpoint commit has truncated `.kilo/handoff.md`, sync it from `research_state/agent_handoff.md` before prepending.
 
