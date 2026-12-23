@@ -1,3 +1,16 @@
+## Latest — 2026-12-23T12:47:40Z @ 231d65448dfcece373e297acba9a75d9e35174a4
+
+- Routine stewardship cycle executed at HEAD `231d65448dfcece373e297acba9a75d9e35174a4` (drift from recorded `e1b66aeeeeee15a6d344a509edc464526116b9a6a2` via harness checkpoint commit, non-source workflow diagnostic). All five offline verifiers re-run with stable documented failures and no new regressions:
+  - scripts/verify_v2_confirmatory_path.py: FAIL (canonical source digest drift, artifact sha256 mismatches) — stable
+  - scripts/verify_v2_confirmatory_runbook_1.py: FAIL (runbook not bound to live hashed-set digest / composite identity, artifact sha256 mismatches) — stable
+  - scripts/verify_research_v6_spec.py: FAIL (identity source v2 manifest hash/file sha mismatch, canonical digest drift, authorized ordered code hash) — stable
+  - scripts/v6_readiness_preflight.py: BLOCKED (6 blockers: confirmatory scope/retrieval, confirmatory runner, selected configurations manifest, confirmatory authorization, confirmatory benchmark) — stable
+  - scripts/verify_research_v2_selection_authorization_1.py: FAIL (authorization not bound to universe manifest, hashed-set digest drift, run code identity, numpy missing, artifact sha256) — stable
+- BRAIN-001 RESOLVED_VERIFIED. No v2 research work authorized; v2 confirmatory window in progress (earliest end 2027-01-17T22:00:00Z).
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes.
+- Changes intentionally left uncommitted.
+
+
 ## Latest — 2026-12-23T12:42:22Z @ e1b66aeeeeee15a6d344a509edc464526116b9a6a2
 
 - Routine stewardship cycle executed at HEAD `e1b66aeeeeee15a6d344a509edc464526116b9a6a2` (drift from recorded `b93c45cd2c4ffd0cb11fa87ce6c5e87eb21c01b6` via harness checkpoint commit, non-source workflow diagnostic). All five offline verifiers re-run with stable documented failures and no new regressions:
