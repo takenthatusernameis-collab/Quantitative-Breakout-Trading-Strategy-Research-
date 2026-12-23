@@ -1,3 +1,29 @@
+## Latest — 2026-12-23T14:40:19Z @ c1358f4684acccfa0160170973f9eb7340625c55
+
+- Routine stewardship cycle executed at HEAD `c1358f4684acccfa0160170973f9eb7340625c55` (drift from recorded `7970cff092f1e2c5c62d4a3f00058ffc1dcfbe30` via harness checkpoint commit, non-source workflow diagnostic). All five offline verifiers re-run with stable documented failures and no new regressions:
+  - scripts/verify_v2_confirmatory_path.py: FAIL (canonical source digest drift 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff vs. recomputed 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e; authorization not bound to live digest; recorded run code identity not composite; four v1/v2 artifact sha256 mismatches; v1 campaign authorization code hash change) — stable (8 known failures)
+  - scripts/verify_v2_confirmatory_runbook_1.py: FAIL (runbook not bound to live hashed-set digest / composite run identity; four artifact sha256 mismatches) — stable (5 known failures)
+  - scripts/verify_research_v6_spec.py: FAIL (identity source v2 manifest hash/file sha mismatch, canonical digest drift, authorized ordered code hash) — stable (4 documented failures; specification hash `4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c` unchanged)
+  - scripts/v6_readiness_preflight.py: BLOCKED (6 blockers/not authorized: confirmatory scope contract, confirmatory retrieval contract, confirmatory runner, selected configurations manifest, confirmatory authorization, confirmatory benchmark) — stable (evaluation_eligible=false, run_started=false, holdout_reads_performed=0)
+  - scripts/verify_research_v2_selection_authorization_1.py: FAIL (authorization not bound to universe manifest, hashed-set digest drift, run code identity, authorized value of record not v1 code hash, numpy missing, artifact sha256) — stable (6 known failures; authorized value of record `13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3` retained)
+- BRAIN-001 RESOLVED_VERIFIED. No v2 research work authorized; v2 confirmatory window in progress (earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z). No confirmatory artifacts exist; nothing has been executed.
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes.
+- Changes intentionally left uncommitted.
+
+
+- Drift delta accounted for: prior recorded HEAD `7970cff092f1e2c5c62d4a3f00058ffc1dcfbe30` advanced to `c1358f4684acccfa0160170973f9eb7340625c55` via harness checkpoint commit (non-source workflow diagnostic / checkpoint drift). `git rev-parse HEAD` == `git ls-remote origin main` == `c1358f4684acccfa0160170973f9eb7340625c55`; working tree clean at verification before this cycle's uncommitted handoff/next-task edits. Intervening diff between `7970cff092f1e2c5c62d4a3f00058ffc1dcfbe30` and `c1358f4684acccfa0160170973f9eb7340625c55` is a harness checkpoint commit touching the eight handoff/next-task copies only; path-filtered diff excluding the eight copies is empty — non-source.
+
+- v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z` (~25 days remaining as of 2026-12-23T14:40:19Z); evaluation target `2027-01-20T02:00:00Z` (~28 days remaining). No confirmatory artifacts exist; nothing has been executed.
+
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
+
+- Prompt review: `NO_PROMPT_CHANGE_JUSTIFIED` — no prompt-level defect demonstrated in this stewardship cycle; no code changes made.
+
+- Synced `.kilo/handoff.md` identically to `research_state/agent_handoff.md` (full history, byte-identical); all six next-task copies (`NEXT_TASK.md`, `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, `.kilo/next_agent_task.md`, and `NEXT_AGENT_TASK.md`) are byte-identical with current HEAD and this cycle's timestamp.
+
+- Changes intentionally left uncommitted.
+
+
 ## Latest — 2026-12-23T14:01:40Z @ a261febc266d5d4d4b9c8986df17d3b2361575f7
 
 - Routine stewardship cycle executed at HEAD `a261febc266d5d4d4b9c8986df17d3b2361575f7` (drift from recorded `7970cff092f1e2c5c62d4a3f00058ffc1dcfbe30` via harness checkpoint commit, non-source workflow diagnostic). All five offline verifiers re-run with stable documented failures and no new regressions:
