@@ -1,3 +1,17 @@
+## Latest — 2026-12-23T15:58:47Z @ 561c9dbb6171a18736dd0b8d920f19a3ed48f9dc
+
+- Routine stewardship cycle executed at HEAD `561c9dbb6171a18736dd0b8d920f19a3ed48f9dc` (matches remote `refs/heads/main`; working tree clean at verification before this cycle's uncommitted handoff/next-task edits). All five offline verifiers re-run with stable documented failures and no new regressions:
+  - `scripts/verify_v2_confirmatory_path.py` → rc=1 (8 documented failures) — stable
+  - `scripts/verify_v2_confirmatory_runbook_1.py` → rc=1 (5 documented failures) — stable
+  - `scripts/verify_research_v6_spec.py` → rc=1 (4 documented failures; specification hash `4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c` unchanged) — stable
+  - `scripts/v6_readiness_preflight.py` → rc=1 (6 blockers; evaluation_eligible=false, run_started=false, holdout_reads_performed=0) — stable
+  - `scripts/verify_research_v2_selection_authorization_1.py` → rc=1 (6 documented failures; authorized value of record `13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3` retained) — stable
+- BRAIN-001 RESOLVED_VERIFIED. No v2 research work authorized; v2 confirmatory window in progress (earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z). No confirmatory artifacts exist; nothing has been executed.
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes.
+
+- Drift delta accounted for: prior recorded HEAD `a5319cb0f6defcdf972509fa114bb52213d04562` advanced to `561c9dbb6171a18736dd0b8d920f19a3ed48f9dc` via harness checkpoint commit (8 files changed, 74 insertions(+), 18 deletions(-); all in the eight handoff/next-task copies; handoff content otherwise unchanged). `git rev-parse HEAD` == `git ls-remote origin main` == `561c9dbb6171a18736dd0b8d920f19a3ed48f9dc`; working tree clean at verification before this cycle's uncommitted handoff/next-task edits. Path-filtered diff excluding the eight handoff/next-task copies is empty — non-source.
+- Changes intentionally left uncommitted.
+
 ## Latest — 2026-12-23T15:56:09Z @ a5319cb0f6defcdf972509fa114bb52213d04562
 
 - Routine stewardship cycle executed at HEAD `a5319cb0f6defcdf972509fa114bb52213d04562` (matches remote `refs/heads/main`; working tree clean at verification before this cycle's uncommitted handoff/next-task edits). All five offline verifiers re-run with stable documented failures and no new regressions:
