@@ -1,3 +1,28 @@
+## Latest — 2026-12-23T12:19:56Z @ cf85ff798b65ca5e0154a1c18e4e44527d9707cd
+
+- Routine stewardship cycle executed at HEAD `cf85ff798b65ca5e0154a1c18e4e44527d9707cd` (drift from recorded `ef3e57d505c390f1464567710e92d020f3dc13b4` via harness checkpoint commit, non-source workflow diagnostic). All five offline verifiers re-run with stable documented failures and no new regressions:
+  - scripts/verify_v2_confirmatory_path.py: FAIL (canonical source digest drift, artifact sha256 mismatches) — stable
+  - scripts/verify_v2_confirmatory_runbook_1.py: FAIL (runbook not bound to live hashed-set digest / composite identity, artifact sha256 mismatches) — stable
+  - scripts/verify_research_v6_spec.py: FAIL (identity source v2 manifest hash/file sha mismatch, canonical digest drift, authorized ordered code hash) — stable
+  - scripts/v6_readiness_preflight.py: BLOCKED (6 blockers: confirmatory scope/retrieval, confirmatory runner, selected configurations manifest, confirmatory authorization, confirmatory benchmark) — stable
+  - scripts/verify_research_v2_selection_authorization_1.py: FAIL (authorization not bound to universe manifest, hashed-set digest drift, run code identity, numpy missing, artifact sha256) — stable
+- BRAIN-001 RESOLVED_VERIFIED. No v2 research work authorized; v2 confirmatory window in progress (earliest end 2027-01-17T22:00:00Z).
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes.
+- Changes intentionally left uncommitted.
+
+
+- Drift delta accounted for: prior recorded HEAD `ef3e57d505c390f1464567710e92d020f3dc13b4` advanced to `cf85ff798b65ca5e0154a1c18e4e44527d9707cd` via harness checkpoint commit (non-source workflow diagnostic / checkpoint drift). `git rev-parse HEAD` == `git ls-remote origin main` == `cf85ff798b65ca5e0154a1c18e4e44527d9707cd`; working tree clean at verification before this cycle's uncommitted handoff/next-task edits. Intervening diff touched 8 files, all handoff/next-task copies only; path-filtered diff excluding the eight handoff/next-task copies is empty — non-source.
+
+- v2 confirmatory window in progress; earliest end `2027-01-17T22:00:00Z`; evaluation target `2027-01-20T02:00:00Z`. No confirmatory artifacts exist; nothing has been executed.
+
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
+
+- Prompt review: `NO_PROMPT_CHANGE_JUSTIFIED` — no prompt-level defect demonstrated in this stewardship cycle; no code changes made.
+
+- Synced `.kilo/handoff.md` identically to `research_state/agent_handoff.md` (full history, byte-identical); all six next-task copies (`NEXT_TASK.md`, `research_state/next_task.md`, `research_state/next_agent_task.md`, `.kilo/next_task.md`, `.kilo/next_agent_task.md`, and `NEXT_AGENT_TASK.md`) are byte-identical with current HEAD and this cycle's timestamp.
+
+- Changes intentionally left uncommitted.
+
 ## Latest — 2026-12-23T12:16:06Z @ ef3e57d505c390f1464567710e92d020f3dc13b4
 
 - Routine stewardship cycle executed at HEAD `ef3e57d505c390f1464567710e92d020f3dc13b4` (drift from recorded `02df79af1c94853166265a3c7b34293a0eb97670` via harness checkpoint commit, non-source workflow diagnostic). All five offline verifiers re-run with stable documented failures and no new regressions:
