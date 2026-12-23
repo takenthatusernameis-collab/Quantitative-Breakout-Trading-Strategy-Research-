@@ -1,6 +1,6 @@
 # Next Agent Task: v2 Confirmatory Window — Wait for Window Completion
 
-## Current State (as of 2026-12-17T21:06:55Z)
+## Current State (as of 2026-12-23T18:06:46Z)
 
 **The v2 confirmatory window has NOT completed.** Do not attempt to run the evaluation.
 
@@ -8,9 +8,9 @@
 |---|---|
 | Window Start | 2026-10-19T22:00:00Z |
 | Window End (earliest) | 2027-01-17T22:00:00Z |
-| Hours Elapsed | ~1,416 of 2,160 |
-| Progress | ~65.6% complete |
-| Days Remaining | ~31 days |
+| Hours Elapsed | ~1,556 of 2,160 |
+| Progress | ~72.0% complete |
+| Days Remaining | ~25 days |
 
 ## What the Next Agent Must Do
 
@@ -69,3 +69,8 @@ Expected: Same known failures (source tree digest drift, pre-existing v1 artifac
 ---
 
 **Bottom line:** If you're reading this before 2027-01-17T22:00:00Z, there is no work to do. The window is still accumulating candles. Return when the window completes.
+---
+
+## Next Agent Initial Task Message
+
+> You are continuing v2 confirmatory work. Current UTC is before 2027-01-17T22:00:00Z, so the 90-day (2,160-hour) confirmatory window is still accumulating candles. **Do not run any evaluation, read candles, or touch holdout data.** Your only actions: (1) run `date -u` to confirm; (2) if still before the window end, stop and report no work; (3) optionally run read-only verifiers `python3 scripts/verify_v2_confirmatory_path.py` and `python3 scripts/verify_v2_confirmatory_runbook_1.py`. Return when the window completes on/after 2027-01-17T22:00:00Z, then follow `reports/NEXT_AGENT_TASK_v2_confirmatory_evaluation.md`. Constraints: no evaluation before window end; single logical run only; no v1 holdout reuse; no retuning.
