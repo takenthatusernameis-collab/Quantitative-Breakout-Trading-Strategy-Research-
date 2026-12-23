@@ -1,3 +1,15 @@
+## Latest — 2026-12-23T07:58:20Z @ b95ea7d47789da5caa1ab45f821bbdc79de2d00e
+
+- Prior agent task completed: the routine stewardship cycle recorded in `NEXT_TASK.md` (HEAD `4c2d95919cc433b0446fc88e8ec629c47afd77a9`, 2026-12-23T07:55:51Z stewardship cycle entry) was executed at the current HEAD `b95ea7d47789da5caa1ab45f821bbdc79de2d00e`; HEAD advanced from `4c2d95919cc433b0446fc88e8ec629c47afd77a9` to `b95ea7d47789da5caa1ab45f821bbdc79de2d00e` (non-source workflow diagnostic / checkpoint drift). All five offline verifiers were re-run with stable documented failures and no new regressions:
+  - scripts/verify_v2_confirmatory_path.py: FAIL (canonical source digest drift, artifact sha256 mismatches) — stable
+  - scripts/verify_v2_confirmatory_runbook_1.py: FAIL (runbook not bound to live hashed-set digest / composite identity, artifact sha256 mismatches) — stable
+  - scripts/verify_research_v6_spec.py: FAIL (identity source v2 manifest/hash mismatches, recorded hashed-set digest drift) — stable
+  - scripts/v6_readiness_preflight.py: FAIL (6 blockers: confirmatory scope contract, retrieval contract, confirmatory runner absent, selected configurations manifest unpublished, confirmatory authorization not published, confirmatory benchmark not published) — stable
+  - scripts/verify_research_v2_selection_authorization_1.py: FAIL (authorization not bound to v2 universe manifest, hashed-set digest drift, run code identity mismatch, execution path numpy import, v1 artifact sha256 mismatch) — stable
+- BRAIN-001 status: RESOLVED_VERIFIED.
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED (no defect demonstrated).
+- No code changes. Changes left uncommitted.
+
 ## Latest — 2026-12-23T07:55:51Z @ 4c2d95919cc433b0446fc88e8ec629c47afd77a9
 
 - Prior agent task completed: the routine stewardship cycle recorded in `NEXT_TASK.md` (HEAD `dbb73729a35e415ff4bbf6f07a0605c093d14ddc`, 2026-12-23T07:54:04Z stewardship cycle entry) was executed at the current HEAD `4c2d95919cc433b0446fc88e8ec629c47afd77a9`; all five offline verifiers were re-run with stable documented failures and no new regressions, the durable handoff was prepended with this entry, and the initial task message was written identically to all six next-task copies. No commit was made.
