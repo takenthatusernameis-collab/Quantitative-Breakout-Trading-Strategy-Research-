@@ -1,4 +1,4 @@
-Initial task for the next agent — routine stewardship cycle, 2026-12-23T19:47:40Z @ d7c9edd85c2b1baba8a072ec3b643d53a63dc7ec.
+Initial task for the next agent — routine stewardship cycle, 2026-12-23T20:30:33Z @ d3cf0f7d0c1ef263439432658a9ec4874546905a.
 
 Scope: complete the routine stewardship cycle recorded in the durable handoff. No v2 research work is authorized; BRAIN-001 is RESOLVED_VERIFIED.
 
@@ -10,7 +10,7 @@ Steps:
    - python3 scripts/v6_readiness_preflight.py
    - python3 scripts/verify_research_v2_selection_authorization_1.py
    Expected result: each exits rc=1 with the same documented failures and no new regressions. Known-stable state: 8 path hash-binding failures (recorded canonical digest 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff vs recomputed 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e); 5 runbook hash-binding failures; 4 v6 spec blockers (spec hash 4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c unchanged); v6 readiness evaluation_eligible=false with blocker_count=6; and 6 selection-authorization failures (authorized value of record 13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3; the execution-path check also reports "No module named 'numpy'" in this environment).
-2. Prepend a new entry to research_state/agent_handoff.md and .kilo/handoff.md recording: current HEAD d7c9edd85c2b1baba8a072ec3b643d53a63dc7ec; the drift from the prior recorded HEAD fab974b72c09c3036c3698424e543d1dbbc619d6 (automatic harness checkpoint; source tree otherwise unchanged); the five verifier results and stable documented failures; the v2 confirmatory window (earliest end 2027-01-17T22:00:00Z, evaluation target 2027-01-20T02:00:00Z) with no artifacts executed; BRAIN-001 RESOLVED_VERIFIED; prompt review NO_PROMPT_CHANGE_JUSTIFIED; and that changes are intentionally left uncommitted.
+2. Prepend a new entry to research_state/agent_handoff.md and .kilo/handoff.md recording: current HEAD d3cf0f7d0c1ef263439432658a9ec4874546905a; the drift from the prior recorded HEAD d7c9edd85c2b1baba8a072ec3b643d53a63dc7ec (automatic harness checkpoint; source tree otherwise unchanged); the five verifier results and stable documented failures; the v2 confirmatory window (earliest end 2027-01-17T22:00:00Z, evaluation target 2027-01-20T02:00:00Z) with no artifacts executed; BRAIN-001 RESOLVED_VERIFIED; prompt review NO_PROMPT_CHANGE_JUSTIFIED; and that changes are intentionally left uncommitted.
 3. Write this identical task message to all six next-task copies — NEXT_TASK.md, research_state/next_task.md, research_state/next_agent_task.md, .kilo/next_task.md, .kilo/next_agent_task.md, and NEXT_AGENT_TASK.md — and verify they are byte-identical.
 
 Do not commit. Leave all changes from this cycle uncommitted. Do not start v2 confirmatory research; the window is still in progress and no artifacts exist.
