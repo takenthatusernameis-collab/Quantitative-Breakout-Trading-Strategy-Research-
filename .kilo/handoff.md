@@ -1,3 +1,15 @@
+## Latest — 2026-12-23T15:07:40Z @ 0ac43fd376d0b9e446d5955122606ca31fcc28bd
+
+- Routine stewardship cycle executed at HEAD `0ac43fd376d0b9e446d5955122606ca31fcc28bd` (drift from recorded `98c6205bc0da345179320970405c97af48b85614` via harness checkpoint commit, non-source workflow diagnostic). All five offline verifiers re-run with stable documented failures and no new regressions:
+  - `scripts/verify_v2_confirmatory_path.py` → rc=1 (8 documented failures) — stable
+  - `scripts/verify_v2_confirmatory_runbook_1.py` → rc=1 (5 documented failures) — stable
+  - `scripts/verify_research_v6_spec.py` → rc=1 (4 documented failures; specification hash `4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c` unchanged) — stable
+  - `scripts/v6_readiness_preflight.py` → rc=1 (6 blockers; evaluation_eligible=false, run_started=false, holdout_reads_performed=0) — stable
+  - `scripts/verify_research_v2_selection_authorization_1.py` → rc=1 (6 documented failures; authorized value of record `13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3` retained) — stable
+- BRAIN-001 RESOLVED_VERIFIED. No v2 research work authorized; v2 confirmatory window in progress (earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z). No confirmatory artifacts exist; nothing has been executed.
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes.
+- Changes intentionally left uncommitted.
+
 ## Latest — 2026-12-23T15:03:14Z @ 98c6205bc0da345179320970405c97af48b85614
 
 - Prior agent task completed: the routine stewardship cycle recorded in `NEXT_TASK.md` (summary `2026-12-23T14:58:02Z` @ `d2369806f39256226e349394dfde358c7686aa0f`) was re-verified at the current HEAD; that 14:58:02Z entry is now present in both durable handoff files (swept in by harness checkpoint commit `98c6205bc`). The stale task pointer to `d2369806f39256226e349394dfde358c7686aa0f` (14:56:17Z) is superseded by this cycle.
