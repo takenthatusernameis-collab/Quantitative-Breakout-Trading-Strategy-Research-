@@ -1,6 +1,6 @@
 # Next Agent Task — Routine Stewardship Cycle
 
-Execute one routine stewardship cycle at HEAD `f491fddd0f88ac06bfbf01c9f6af2c791c344250` (2026-12-23T06:06:06Z):
+Execute one routine stewardship cycle at HEAD `53eab6530e3388b5eba5737b34e703f61d4c5ee8` (2026-12-23T06:10:42Z):
 
 1. Re-run all five offline verifiers:
    - scripts/verify_v2_confirmatory_path.py
@@ -19,3 +19,5 @@ Execute one routine stewardship cycle at HEAD `f491fddd0f88ac06bfbf01c9f6af2c791
 5. Leave changes uncommitted.
 
 Constraints: BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized; v2 confirmatory window in progress (earliest end 2027-01-17T22:00:00Z). Do not commit.
+
+Note: automatic harness checkpoint commits may advance HEAD between cycles; if the HEAD recorded above has advanced before you begin, account for the drift as a non-source workflow diagnostic (handoff/next-task copies only or checkpoint commit) and execute at the current HEAD.
