@@ -1,6 +1,6 @@
-Initial task for the next agent — routine stewardship cycle, 2026-12-24T22:12Z @ 35f55fb5fb83cdceb2926cead8e9219894e05b47.
+Initial task for the next agent — routine stewardship cycle, 2026-12-24T22:12Z @ d040aa95f891e1cf3ddf2455a34243f7ab7c3d2a.
 
-Scope: complete the routine stewardship cycle recorded in the durable handoff. The prior task recorded at 2026-12-24T22:02Z @ 83c136d5edd5efea83b9399bfdfed5d4f6767bf0 was completed by the 2026-12-24T22:12Z cycle entry recorded at HEAD 35f55fb5fb83cdceb2926cead8e9219894e05b47 (uncommitted; automatic harness checkpoint commits may sweep it into a new HEAD before the next agent begins). That entry and the 2026-12-24T22:12Z next-task copies are currently uncommitted. This cycle re-verifies the state at 35f55fb5fb83cdceb2926cead8e9219894e05b47 and advances the handoff. No v2 research work is authorized; BRAIN-001 is RESOLVED_VERIFIED.
+Scope: complete the routine stewardship cycle recorded in the durable handoff. The prior task recorded at 2026-12-24T22:12Z @ 35f55fb5fb83cdceb2926cead8e9219894e05b47 was completed by the 2026-12-24T22:12Z cycle entry recorded at HEAD d040aa95f891e1cf3ddf2455a34243f7ab7c3d2a (uncommitted; automatic harness checkpoint commits may sweep it into a new HEAD before the next agent begins). That entry and the 2026-12-24T22:12Z next-task copies are currently uncommitted. This cycle re-verifies the state at d040aa95f891e1cf3ddf2455a34243f7ab7c3d2a and advances the handoff. No v2 research work is authorized; BRAIN-001 is RESOLVED_VERIFIED.
 
 Steps:
 1. Re-run all five offline verifiers from the repository root:
@@ -10,7 +10,7 @@ Steps:
    - python3 scripts/v6_readiness_preflight.py
    - python3 scripts/verify_research_v2_selection_authorization_1.py
    Expected result: each exits rc=1 with the same documented failures and no new regressions.
-2. Prepend a new entry to research_state/agent_handoff.md and .kilo/handoff.md recording the current HEAD 35f55fb5fb83cdceb2926cead8e9219894e05b47 (as of 2026-12-24T22:12Z; account for any checkpoint drift as non-source; path-filtered diff excluding the durable handoff/next-task copies is empty); the five verifier results and stable documented failures; the v2 confirmatory window (earliest end 2027-01-17T22:00:00Z, evaluation target 2027-01-20T02:00:00Z) with no artifacts executed; BRAIN-001 RESOLVED_VERIFIED; prompt review NO_PROMPT_CHANGE_JUSTIFIED; and that changes are intentionally left uncommitted.
+2. Prepend a new entry to research_state/agent_handoff.md and .kilo/handoff.md recording the current HEAD d040aa95f891e1cf3ddf2455a34243f7ab7c3d2a (as of 2026-12-24T22:12Z; account for any checkpoint drift as non-source; path-filtered diff excluding the durable handoff/next-task copies is empty); the five verifier results and stable documented failures; the v2 confirmatory window (earliest end 2027-01-17T22:00:00Z, evaluation target 2027-01-20T02:00:00Z) with no artifacts executed; BRAIN-001 RESOLVED_VERIFIED; prompt review NO_PROMPT_CHANGE_JUSTIFIED; and that changes are intentionally left uncommitted.
 3. Write this identical task message to all six next-task copies — NEXT_TASK.md, research_state/next_task.md, research_state/next_agent_task.md, .kilo/next_task.md, .kilo/next_agent_task.md, and NEXT_AGENT_TASK.md — and verify they are byte-identical.
 
 Do not commit. Leave all changes from this cycle uncommitted. Do not start v2 confirmatory research; the window is still in progress and no artifacts exist.
