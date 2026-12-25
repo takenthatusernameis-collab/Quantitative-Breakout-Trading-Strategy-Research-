@@ -1,4 +1,4 @@
-Initial task for the next agent — routine stewardship cycle, 2026-12-25T18:26:18Z @ 567b2306a376751dec2f9e15f3b0a51059d2a2c9.
+Initial task for the next agent — routine stewardship cycle, 2026-12-25T18:27:35Z @ e5f96303c0b001d8a4e360079eba2673420070cd.
 
 Scope: complete the routine stewardship cycle recorded in the durable handoff. Re-verify state at current HEAD. No v2 research work authorized; BRAIN-001 RESOLVED_VERIFIED.
 
