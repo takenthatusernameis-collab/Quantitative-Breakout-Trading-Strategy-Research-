@@ -1,10 +1,1 @@
-Initial task for the next agent — routine stewardship cycle, 2026-12-25T20:35:18Z @ f4678f2426901e0fc3952d88ffc45e7143db928a.
-
-Scope: complete the routine stewardship cycle recorded in the durable handoff. Re-verify state at current HEAD. No v2 research work authorized; BRAIN-001 RESOLVED_VERIFIED.
-
-Steps:
-1. Re-run all five offline verifiers from repository root; expect rc=1 with documented failures, no new regressions.
-2. Prepend a new entry to research_state/agent_handoff.md and .kilo/handoff.md.
-3. Write this identical task message to all seven next-task copies (the six named in the prior cycle plus `reports/next_agent_task.md`) and verify byte-identical.
-
-Do not commit. Leave changes uncommitted. Do not start v2 confirmatory research.
+Routine stewardship cycle: re-verify the five offline verifiers from the repository root (verify_v2_confirmatory_path.py, verify_v2_confirmatory_runbook_1.py, verify_research_v6_spec.py, v6_readiness_preflight.py, verify_research_v2_selection_authorization_1.py), confirm stable documented failures with no new regressions, account for any HEAD drift as non-source, prepend a new entry to research_state/agent_handoff.md and .kilo/handoff.md, and write this task message identically to all seven next-task copies (NEXT_TASK.md, research_state/next_task.md, research_state/next_agent_task.md, .kilo/next_task.md, .kilo/next_agent_task.md, NEXT_AGENT_TASK.md, reports/next_agent_task.md). Leave changes uncommitted. No v2 research work is authorized (BRAIN-001 RESOLVED_VERIFIED); v2 confirmatory window in progress, earliest end 2027-01-17T22:00:00Z.
