@@ -3,11 +3,11 @@
 ## Objective
 Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repository root at the current HEAD, confirm the stable documented failures with no new regressions, account for any git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all seven next-task copies. Do not start v2 research or evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-26T12:26:25Z)
-- HEAD: `d0661f349bfc9ef87cbd5906192fdaf697474e10` (matches `origin/main`)
+## Current State (as of 2026-12-26T12:28:00Z)
+- HEAD: `08443ebafedeb284dda9f7a03c3a53eae84dde94` (matches `origin/main`)
 - Working tree: clean before this cycle's handoff/next-task edits; no source changes
-- Prior cycle (2026-12-26T12:15:08Z @ `c7b385a523faa96301624aeffd288c39a6e464e8`) completed its verifier re-run, handoff prepend, and next-task message sync; all five offline verifiers re-run from repo root at HEAD `c7b385a523faa96301624aeffd288c39a6e464e8`, each rc=1 with the same stable documented failures and no new regressions: verify_v2_confirmatory_path.py rc=1 (8 failures), verify_v2_confirmatory_runbook_1.py rc=1 (5 failures), verify_research_v6_spec.py rc=1 (4 failures), v6_readiness_preflight.py rc=1 (`evaluation_eligible=false`, `blocker_count=6`, `holdout_reads_performed=0`), verify_research_v2_selection_authorization_1.py rc=1 (6 failures). No source changes. Working tree clean before this cycle's uncommitted handoff/next-task edits.
-- Drift delta accounted for: prior recorded HEAD `c7b385a523faa96301624aeffd288c39a6e464e8` (durable handoff latest entry, 2026-12-26T12:15:08Z; NEXT_TASK.md recorded `c7b385a523faa96301624aeffd288c39a6e464e8`) corrected to current HEAD `d0661f349bfc9ef87cbd5906192fdaf697474e10` (`git rev-parse HEAD` == `git ls-remote origin main` == `d0661f349bfc9ef87cbd5906192fdaf697474e10`); intervening diff `c7b385a52..e34fa82aa` touched only the durable handoff files and the seven next-task copies via automatic harness checkpoint commit `e34fa82aa`, sweeping in the 2026-12-26T12:15:08Z entry; path-filtered diff excluding those files is empty — no source code changes. The 12:15:08Z entry's "no commit" statement is superseded by checkpoint `e34fa82aa`. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+- Prior cycle (2026-12-26T12:15:08Z @ `d0661f349bfc9ef87cbd5906192fdaf697474e10`) completed its verifier re-run, handoff prepend, and next-task message sync; all five offline verifiers re-run from repo root at HEAD `d0661f349bfc9ef87cbd5906192fdaf697474e10`, each rc=1 with the same stable documented failures and no new regressions: verify_v2_confirmatory_path.py rc=1 (8 failures), verify_v2_confirmatory_runbook_1.py rc=1 (5 failures), verify_research_v6_spec.py rc=1 (4 failures), v6_readiness_preflight.py rc=1 (`evaluation_eligible=false`, `blocker_count=6`, `holdout_reads_performed=0`), verify_research_v2_selection_authorization_1.py rc=1 (6 failures). No source changes. Working tree clean before this cycle's uncommitted handoff/next-task edits.
+- Drift delta accounted for: prior recorded HEAD `d0661f349bfc9ef87cbd5906192fdaf697474e10` (durable handoff latest entry, 2026-12-26T12:15:08Z; NEXT_TASK.md recorded `d0661f349bfc9ef87cbd5906192fdaf697474e10`) corrected to current HEAD `08443ebafedeb284dda9f7a03c3a53eae84dde94` (`git rev-parse HEAD` == `git ls-remote origin main` == `08443ebafedeb284dda9f7a03c3a53eae84dde94`); intervening diff `c7b385a52..e34fa82aa` touched only the durable handoff files and the seven next-task copies via automatic harness checkpoint commit `e34fa82aa`, sweeping in the 2026-12-26T12:15:08Z entry; path-filtered diff excluding those files is empty — no source code changes. The 12:15:08Z entry's "no commit" statement is superseded by checkpoint `e34fa82aa`. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
 - v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days)
 - Earliest end: `2027-01-17T22:00:00Z`
 - Evaluation target: `2027-01-20T02:00:00Z`
@@ -45,9 +45,9 @@ Prepend a new `## Latest — <timestamp>Z @ <head>` entry to both `.kilo/handoff
 - window status (earliest end, evaluation target, no confirmatory artifacts, zero holdout reads)
 - BRAIN-001 status and prompt-review status
 - sync status of all seven next-task copies, including their sha256
-- note that no commit was made by this cycle and changes are left uncommitted, and note that automatic checkpoint `d0661f349bfc9ef87cbd5906192fdaf697474e10` swept in the 2026-12-26T12:15:08Z entry (superseding its "no commit" statement)
+- note that no commit was made by this cycle and changes are left uncommitted, and note that automatic checkpoint `08443ebafedeb284dda9f7a03c3a53eae84dde94` swept in the 2026-12-26T12:15:08Z entry (superseding its "no commit" statement)
 
-Keep the prior cycle entry `2026-12-26T12:15:08Z @ c7b385a523faa96301624aeffd288c39a6e464e8` as the second-newest entry; the new entry must be prepended above it.
+Keep the prior cycle entry `2026-12-26T12:15:08Z @ d0661f349bfc9ef87cbd5906192fdaf697474e10` as the second-newest entry; the new entry must be prepended above it.
 
 ### 4. Write the Next Task Message
 Write this same task message identically to all seven copies:
