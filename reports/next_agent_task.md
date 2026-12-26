@@ -3,10 +3,10 @@
 ## Objective
 Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repository root at the current HEAD, confirm the stable documented failures with no new regressions, account for any git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all seven next-task copies. Do not start v2 research or evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-26T15:13:00Z)
-- HEAD: `724761e07502bd6653781b129179e84b7681df29` (matches `origin/main`)
+## Current State (as of 2026-12-26T15:21:04Z)
+- HEAD: `c71996af54300dfccc6e7b8c94c8d4b28b71a5a5` (matches `origin/main`)
 - Working tree: clean before this cycle's handoff/next-task edits; no source changes.
-- Prior durable handoff entry: `2026-12-26T15:12:42Z @ 84775fb64c6c93442b84f16ce50094ac199876fb`
+- Prior durable handoff entry: `2026-12-26T15:13:00Z @ 724761e07502bd6653781b129179e84b7681df29`
 - Git drift accounted for: prior recorded HEAD `84775fb64c6c93442b84f16ce50094ac199876fb` corrected to current HEAD `724761e07502bd6653781b129179e84b7681df29` via automatic harness checkpoint; the intervening diff touches only the two durable handoff files and the seven next-task copies (9 files total) — non-source; path-filtered diff excluding those nine copies is empty. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
 - Handoff sync: the two durable handoff files are byte-identical after this cycle's repair.
 - v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days)
