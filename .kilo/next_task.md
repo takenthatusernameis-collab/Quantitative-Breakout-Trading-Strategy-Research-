@@ -3,11 +3,11 @@
 ## Objective
 Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repository root at the current HEAD, confirm the stable documented failures with no new regressions, account for any git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all seven next-task copies. Do not start v2 research or evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-26T16:11:19Z)
-- HEAD: `d2145651c621c1c61579958419e60d363065ac3e` (matches `origin/main`)
-- Working tree: clean before this cycle's handoff/next-task edits; no source changes.
-- Prior durable handoff entry: `2026-12-26T16:03:24Z @ d4440b5ed7ea4c7a73a14bf498a67fad9bbb0bcf`
-- Git drift accounted for: prior recorded HEAD `d4440b5ed7ea4c7a73a14bf498a67fad9bbb0bcf` corrected to current HEAD `d2145651c621c1c61579958419e60d363065ac3e` via automatic harness checkpoint; the intervening diff touches only the two durable handoff files and the seven next-task copies (9 files total) — non-source; path-filtered diff excluding those nine copies is empty. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+## Current State (as of 2026-12-26T16:13:10Z)
+- HEAD: `6d8e0892255f468aa2bc553e89211f5da79604b7` (matches `origin/main`)
+- Working tree: clean before this cycle's handoff/next-task edits; no source changes. After this cycle the working tree contains only the intended handoff/next-task updates, left uncommitted per the no-commit rule.
+- Prior durable handoff entry: `2026-12-26T16:11:19Z @ d2145651c621c1c61579958419e60d363065ac3e` (the incoming task text's reference to `2026-12-26T16:03:24Z @ d4440b5e` was stale/superseded by this entry and the automatic checkpoint).
+- Git drift accounted for: prior recorded HEAD `d2145651c621c1c61579958419e60d363065ac3e` corrected to current HEAD `6d8e0892255f468aa2bc553e89211f5da79604b7` via automatic harness checkpoint; the intervening diff touches only the two durable handoff files and the seven next-task copies (9 files total) — non-source; path-filtered diff excluding those nine copies is empty.
 - Handoff sync: the two durable handoff files are byte-identical after this cycle's repair.
 - v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days)
 - Earliest end: `2027-01-17T22:00:00Z`
@@ -15,6 +15,7 @@ Perform a routine stewardship cycle: verify the v2 confirmatory window status, r
 - Confirmatory artifacts: none (empty artifact list); zero holdout reads
 - BRAIN-001: `RESOLVED_VERIFIED`
 - No v2 research work authorized
+- Verifier baseline (stable, documented, all rc=1): verify_v2_confirmatory_path.py 8 failures; verify_v2_confirmatory_runbook_1.py 5; verify_research_v6_spec.py 4; v6_readiness_preflight.py blocker_count=6, evaluation_eligible=false, holdout_reads_performed=0; verify_research_v2_selection_authorization_1.py 6. canonical_source_digest recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`, recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`; run_code_identity `ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342`; specification hash `4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c`; authorized value of record `13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`. Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
 
 ## Required Actions
 
@@ -34,7 +35,7 @@ python3 scripts/verify_research_v6_spec.py
 python3 scripts/v6_readiness_preflight.py
 python3 scripts/verify_research_v2_selection_authorization_1.py
 ```
-Expected: all exit rc=1 with the same stable, documented failures and no new regressions.
+Expected: all exit rc=1 with the same stable, documented failures and no new regressions (counts/digests in Current State).
 
 ### 3. Update Handoff
 Prepend a new `## Latest — <timestamp>Z @ <head>` entry to both `.kilo/handoff.md` and `research_state/agent_handoff.md`, keeping the two handoff files byte-identical.
