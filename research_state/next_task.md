@@ -3,10 +3,10 @@
 ## Objective
 Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repository root at the current HEAD, confirm the stable documented failures with no new regressions, account for any git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all seven next-task copies. Do not start v2 research or evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-26T09:19:10Z)
-- HEAD: `447eb5a74237d848001651f9f5f6a5f54b70caca` (matches `origin/main`)
-- Working tree: clean before this cycle's handoff/next-task edits; no source changes
-- Drift delta accounted for: prior recorded HEAD `ab6e658fd394f484ac2f0f42547757cddb9027a0` (latest handoff entry, 2026-12-26T09:17:45Z) corrected to current HEAD `447eb5a74237d848001651f9f5f6a5f54b70caca` (`git rev-parse HEAD` == `git ls-remote origin main` == `447eb5a74237d848001651f9f5f6a5f54b70caca`); intervening diff `ab6e658fd1..447eb5a742` touched 9 files — the two durable handoff files and the seven next-task copies — via automatic harness checkpoint commit `447eb5a74237d848001651f9f5f6a5f54b70caca`, sweeping in the prior cycle's handoff/next-task updates; path-filtered diff excluding those nine files is empty — no source code changes. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+## Current State (as of 2026-12-26T09:24:23Z)
+- HEAD: `4fa3debcbaba5490527f2a530be4eb5c7ea0fe25` (matches `origin/main`)
+- Working tree: contains only the prior cycle's intended uncommitted handoff/next-task updates (or is clean if an automatic harness checkpoint swept them into HEAD); no source changes. If the tree is dirty, confirm the modifications are limited to the two handoff files and the seven next-task copies; if HEAD has advanced past `4fa3debcbaba5490527f2a530be4eb5c7ea0fe25`, account for the additional non-source checkpoint drift.
+- Drift delta accounted for: prior recorded HEAD `447eb5a74237d848001651f9f5f6a5f54b70caca` (latest handoff entry, 2026-12-26T09:19:10Z) corrected to current HEAD `4fa3debcbaba5490527f2a530be4eb5c7ea0fe25` (`git rev-parse HEAD` == `git ls-remote origin main` == `4fa3debcbaba5490527f2a530be4eb5c7ea0fe25`); intervening diff `447eb5a71..4fa3debcb` touched 9 files — the two durable handoff files and the seven next-task copies — via automatic harness checkpoint commit `4fa3debcbaba5490527f2a530be4eb5c7ea0fe25`, sweeping in the prior cycle's handoff/next-task updates; path-filtered diff excluding those nine files is empty — no source code changes. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
 - v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days)
 - Earliest end: `2027-01-17T22:00:00Z`
 - Evaluation target: `2027-01-20T02:00:00Z`
@@ -22,7 +22,7 @@ git rev-parse HEAD
 git ls-remote origin main
 git status
 ```
-Confirm HEAD matches remote and the working tree is clean. Account for any drift delta in the handoff; intervening commits should be non-source handoff/next-task copies only.
+Confirm HEAD matches remote. The working tree is expected to contain only the prior cycle's intended uncommitted handoff/next-task updates (or be clean if an automatic harness checkpoint swept them into HEAD). Verify no source/config modifications; account for any drift delta in the handoff. Intervening commits should be non-source handoff/next-task copies only.
 
 ### 2. Run Offline Verifiers (Read-Only)
 From the repository root:
@@ -44,7 +44,7 @@ Prepend a new `## Latest — <timestamp>Z @ <head>` entry to both `.kilo/handoff
 - sync status of all seven next-task copies, including their sha256
 - note that no commit was made and changes are left uncommitted
 
-Keep the prior cycle entry `2026-12-26T09:17:45Z @ ab6e658fd394f484ac2f0f42547757cddb9027a0` as the second-newest entry; the new entry must be prepended above it.
+Keep the prior cycle entry `2026-12-26T09:24:23Z @ 4fa3debcbaba5490527f2a530be4eb5c7ea0fe25` as the second-newest entry; the new entry must be prepended above it.
 
 ### 4. Write the Next Task Message
 Write this same task message identically to all seven copies:
