@@ -3,11 +3,11 @@
 ## Objective
 Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repository root at the current HEAD, confirm the stable documented failures with no new regressions, account for any git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all seven next-task copies. Do not start v2 research or evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-26T16:21:36Z)
-- HEAD: `5634c76d2eb1d362bc4c553d76fb2ec13b21846f` (matches `origin/main`)
+## Current State (as of 2026-12-26T16:46:57Z)
+- HEAD: `d7722596c88a288356ffc079992e2c0e7633400a` (matches `origin/main`)
 - Working tree: clean before this cycle's handoff/next-task edits; no source changes. After this cycle the working tree contains only the intended handoff/next-task updates, left uncommitted per the no-commit rule.
-- Prior durable handoff entry: `2026-12-26T16:13:10Z @ 4809c152c39096b1af9c6bdd3aa0f09907882fb1`
-- Git drift accounted for: prior recorded HEAD `4809c152c39096b1af9c6bdd3aa0f09907882fb1` corrected to current HEAD `5634c76d2eb1d362bc4c553d76fb2ec13b21846f` (matches `origin/main`); the intervening diff touches only the two durable handoff files and the seven next-task copies (9 files total) — non-source; path-filtered diff excluding those nine copies is empty.
+- Prior durable handoff entry: `2026-12-26T16:21:36Z @ 5634c76d2eb1d362bc4c553d76fb2ec13b21846f`
+- Git drift accounted for: prior recorded HEAD `5634c76d2eb1d362bc4c553d76fb2ec13b21846f` corrected to current HEAD `d7722596c88a288356ffc079992e2c0e7633400a` (matches `origin/main`); commits `4c8bf4e2633f22a9004bf3a18cb8e20db2c38040` (checkpoint of the prior cycle's nine handoff/next-task copies) and `d7722596c88a288356ffc079992e2c0e7633400a` (one added line in `research_state/workflow_run_diagnostics.jsonl`) are intervening. The diff touches only the two durable handoff files, the seven next-task copies, and the workflow diagnostics log — non-source; path-filtered diff excluding the nine handoff/next-task copies is the single diagnostics-log addition, not a v1/v2 artifact or config.
 - Handoff sync: the two durable handoff files are byte-identical after this cycle's repair.
 - v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days)
 - Earliest end: `2027-01-17T22:00:00Z`
