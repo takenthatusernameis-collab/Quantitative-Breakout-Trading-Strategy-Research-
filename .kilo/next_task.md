@@ -3,10 +3,11 @@
 ## Objective
 Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repository root at the current HEAD, confirm the stable documented failures with no new regressions, account for any git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all seven next-task copies. Do not start v2 research or evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-26T10:12:38Z)
-- HEAD: `7d6c77945f1be0f029364f6075f90465f140c56c` (matches `origin/main`)
-- Working tree: contains only the prior cycle's intended uncommitted handoff/next-task updates (or is clean if an automatic harness checkpoint swept them into HEAD); no source changes. If the tree is dirty, confirm the modifications are limited to the two handoff files and the seven next-task copies; if HEAD has advanced past `7d6c77945f1be0f029364f6075f90465f140c56c`, account for the additional non-source checkpoint drift.
-- Drift delta accounted for: prior recorded HEAD `4fa3debcbaba5490527f2a530be4eb5c7ea0fe25` (latest handoff entry, 2026-12-26T09:24:23Z) corrected to current HEAD `7d6c77945f1be0f029364f6075f90465f140c56c` (`git rev-parse HEAD` == `git ls-remote origin main` == `7d6c77945f1be0f029364f6075f90465f140c56c`); intervening diff `4fa3debcb..7d6c77945` touched 7 files — the seven next-task copies — via automatic harness checkpoint commit `7d6c77945f1be0f029364f6075f90465f140c56c`, sweeping in the prior cycle's next-task updates; path-filtered diff excluding those seven files is empty — no source code changes. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+## Current State (as of 2026-12-26T10:15:03Z)
+- HEAD: `dd912e59312b33fffa218919db3273e58a79b7ee` (matches `origin/main`)
+- Working tree: clean before this cycle's handoff/next-task edits; no source changes
+- Prior cycle (2026-12-26T10:12:38Z @ `7d6c77945f1be0f029364f6075f90465f140c56c`) completed its verifier re-run, handoff prepend, and next-task message sync; automatic harness checkpoint commit `dd912e59312b33fffa218919db3273e58a79b7ee` then swept those edits into HEAD. Its statement that "no commit was made" is superseded by that checkpoint; the working tree is now clean.
+- Drift delta accounted for: prior recorded HEAD `7d6c77945f1be0f029364f6075f90465f140c56c` (latest handoff entry, 2026-12-26T10:12:38Z) corrected to current HEAD `dd912e59312b33fffa218919db3273e58a79b7ee` (`git rev-parse HEAD` == `git ls-remote origin main` == `dd912e59312b33fffa218919db3273e58a79b7ee`); intervening diff `7d6c77945..dd912e593` touched 9 files — the two durable handoff files and the seven next-task copies — via automatic harness checkpoint commit `dd912e593`, sweeping in the prior cycle's updates; path-filtered diff excluding those nine files is empty — no source code changes. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
 - v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days)
 - Earliest end: `2027-01-17T22:00:00Z`
 - Evaluation target: `2027-01-20T02:00:00Z`
@@ -22,7 +23,7 @@ git rev-parse HEAD
 git ls-remote origin main
 git status
 ```
-Confirm HEAD matches remote. The working tree is expected to contain only the prior cycle's intended uncommitted handoff/next-task updates (or be clean if an automatic harness checkpoint swept them into HEAD). Verify no source/config modifications; account for any drift delta in the handoff. Intervening commits should be non-source handoff/next-task copies only.
+Confirm HEAD matches remote. The working tree is expected to be clean before this cycle's handoff/next-task edits (an automatic harness checkpoint may sweep them into HEAD at any time). Verify no source/config modifications; account for any drift delta in the handoff. Intervening commits should be non-source handoff/next-task copies only.
 
 ### 2. Run Offline Verifiers (Read-Only)
 From the repository root:
@@ -35,6 +36,8 @@ python3 scripts/verify_research_v2_selection_authorization_1.py
 ```
 Expected: all exit rc=1 with the same stable, documented failures and no new regressions: 8 / 5 / 4 / `evaluation_eligible=false` with `blocker_count=6` and `holdout_reads_performed=0` / 6 failures respectively.
 
+Known digests (stable as of 2026-12-26T10:15:03Z): canonical_source_digest recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`, recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`; run_code_identity `ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342`; specification hash `4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c`; authorized value of record `13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`. Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
+
 ### 3. Update Handoff
 Prepend a new `## Latest — <timestamp>Z @ <head>` entry to both `.kilo/handoff.md` and `research_state/agent_handoff.md` with:
 - timestamp, HEAD, and drift delta (prior recorded HEAD corrected to the current HEAD)
@@ -42,7 +45,7 @@ Prepend a new `## Latest — <timestamp>Z @ <head>` entry to both `.kilo/handoff
 - window status (earliest end, evaluation target, no confirmatory artifacts, zero holdout reads)
 - BRAIN-001 status and prompt-review status
 - sync status of all seven next-task copies, including their sha256
-- note that no commit was made and changes are left uncommitted
+- note that no commit was made by this cycle and changes are left uncommitted, and note that automatic checkpoint `dd912e593` swept in the 2026-12-26T10:12:38Z entry (superseding its "no commit" statement)
 
 Keep the prior cycle entry `2026-12-26T10:12:38Z @ 7d6c77945f1be0f029364f6075f90465f140c56c` as the second-newest entry; the new entry must be prepended above it.
 
