@@ -1,3 +1,14 @@
+## Latest — 2026-12-26T01:24:06Z @ 6ec6270d0406e03759cd02ddc05b9ac7daa66f87
+
+- Prior agent task completed: routine stewardship cycle (v2 confirmatory window in progress; no v2 research authorized). All five offline verifiers re-run with stable rc=1 failures, no new regressions. Durable handoff prepended; initial task message written identically to all seven next-task copies. No commit made.
+- Drift delta: none. `git rev-parse HEAD` == `git ls-remote origin main` == 6ec6270d0406e03759cd02ddc05b9ac7daa66f87; working tree contained only prior handoff/next-task edits.
+- Verifier results: verify_v2_confirmatory_path.py 8 failures (recorded canonical digest 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff vs recomputed 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e; run_code_identity recomputed ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342); verify_v2_confirmatory_runbook_1.py 5 failures; verify_research_v6_spec.py 4 failures (specification hash 4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c unchanged); v6_readiness_preflight.py evaluation_eligible=false, blocker_count=6, holdout_reads_performed=0 (confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL); verify_research_v2_selection_authorization_1.py 6 failures (authorized value of record 13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3).
+- v2 confirmatory window: earliest end 2027-01-17T22:00:00Z, evaluation target 2027-01-20T02:00:00Z; no confirmatory artifacts; zero holdout reads.
+- BRAIN-001: RESOLVED_VERIFIED. No v2 research authorized.
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED.
+- Sync status: all seven next-task copies byte-identical.
+- No commit made; changes left uncommitted.
+
 ## Latest — 2026-12-26T01:23:11Z @ ec070c2397dbfb5f39e86c8aa27da850f4ebd726
 
 - Prior agent task completed: the routine stewardship cycle recorded in `NEXT_TASK.md` was re-executed at the current git HEAD `ec070c2397dbfb5f39e86c8aa27da850f4ebd726` (2026-12-26T01:23:11Z); all five offline verifiers were re-run from the repository root, each exiting rc=1 with the same documented failures and no new regressions (8 / 5 / 4 documented blockers / evaluation_eligible=false with blocker_count=6 / 6 failures respectively). No commit was made by this cycle; changes are intentionally left uncommitted.
