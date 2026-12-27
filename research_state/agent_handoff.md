@@ -1,3 +1,12 @@
+## Latest — 2026-12-27T17:16:57Z @ c76becd6233df3309cbfe0dc712f06ad71a2d9b9
+
+- Prior agent task completed: routine stewardship cycle recorded in NEXT_TASK.md (prior handoff entry 2026-12-27T17:16:00Z @ b6338ed8e8b5b0e0a3b543839e59812165768630) executed and re-verified at current HEAD c76becd6233df3309cbfe0dc712f06ad71a2d9b9 (matches origin/main); all five offline verifiers re-run from repo root, each rc=1 with stable documented failures, no new regressions. No source changes. Working tree clean before this cycle's edits.
+- Git drift accounted for: prior recorded HEAD b6338ed8e8b5b0e0a3b543839e59812165768630 corrected to current HEAD c76becd6233df3309cbfe0dc712f06ad71a2d9b9 (matches origin/main) — non-source; no source changes.
+- Verifier baseline (stable, all rc=1): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6, holdout_reads_performed=0), verify_research_v2_selection_authorization_1.py (6).
+- v2 confirmatory window: in progress (started 2026-10-19T22:00:00Z; earliest end 2027-01-17T22:00:00Z; ~21.2 days remaining). Evaluation target 2027-01-20T02:00:00Z. No artifacts; zero holdout reads. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
+- Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes. Changes left uncommitted per no-commit rule.
+
 ## Latest — 2026-12-27T17:16:00Z @ b6338ed8e8b5b0e0a3b543839e59812165768630
 
 - Prior agent task completed: routine stewardship cycle recorded in NEXT_TASK.md (prior handoff entry 2026-12-27T17:14:21Z @ 762743f96060766ec4492ce0328294554fbe4fab) executed and re-verified at current HEAD b6338ed8e8b5b0e0a3b543839e59812165768630 (matches origin/main); all five offline verifiers re-run from repo root, each rc=1 with stable documented failures, no new regressions. No source changes. Working tree clean before this cycle's edits.
