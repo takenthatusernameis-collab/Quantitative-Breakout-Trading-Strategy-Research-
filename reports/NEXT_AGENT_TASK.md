@@ -1,76 +1,28 @@
-# Next Agent Task: v2 Confirmatory Window — Wait for Window Completion
+# Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
-## Current State (as of 2026-12-23T21:31:19Z)
+## Objective
+Perform a routine stewardship cycle: verify v2 confirmatory window status, re-run all five offline verifiers from repo root at current HEAD, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically. Do not start v2 research/evaluation; do not read confirmatory-window candles.
 
-**The v2 confirmatory window has NOT completed.** Do not attempt to run the evaluation.
+## Current State (as of 2026-12-27T18:18:00Z)
+- Latest handoff entry: `2026-12-27T18:18:00Z` @ `115110f10c05126d889a3385897ea48997c0614b` (this cycle's stewardship entry; all five verifiers rc=1 stable documented failures, no new regressions; git drift accounted: HEAD `c0b2382ba4a85b83f2c1f7f8d32a8c37c38c8b8f` → `5e2dd09db8a819c1cce5fea03f671fce0eec0cf3` → `3f35c0ee174e220cb755b0e31fd536c844ac6793` → `115110f10c05126d889a3385897ea48997c0614b`, matches origin/main; tree clean before this cycle's edits).
+- Prior handoff entry: `2026-12-27T17:29:04Z` @ `3f35c0ee174e220cb755b0e31fd536c844ac6793`.
+- HEAD: `115110f10c05126d889a3385897ea48997c0614b` (matches origin/main). Git drift accounted this cycle: `c3e9d355` → `3f35c0ee1` is an automatic harness checkpoint sweep that touched only `.kilo/handoff.md`, `research_state/agent_handoff.md`, `NEXT_AGENT_TASK.md`, and `NEXT_TASK.md` (non-source); path-filtered diff excluding those copies is empty.
+- v2 confirmatory window: in progress (started 2026-10-19T22:00:00Z; earliest end 2027-01-17T22:00:00Z). Evaluation target 2027-01-20T02:00:00Z. No artifacts; zero holdout reads. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
+- Verifier baseline (all rc=1): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
+- Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
 
-| Parameter | Value |
-|---|---|
-| Window Start | 2026-10-19T22:00:00Z |
-| Window End (earliest) | 2027-01-17T22:00:00Z |
-| Hours Elapsed | ~1,556 of 2,160 |
-| Progress | ~72.0% complete |
-| Days Remaining | ~25 days |
+## Required Actions
+1. Verify git state (rev-parse HEAD, ls-remote, status).
+2. Run the five offline verifiers from repo root; expect rc=1 stable failures.
+3. Prepend new Latest entry to both durable handoff files, keep byte-identical.
+4. Write this task message identically to all next-task copies.
+5. No commits.
 
-## What the Next Agent Must Do
+## Constraints
+- No v2 research/evaluation until window ends (2027-01-17T22:00:00Z).
+- Do not read confirmatory-window candles.
+- Do not modify v1/v2 artifacts or configs.
+- Verifier failures documented/stable; do not remediate without authorization.
+- No commit unless explicitly requested.
 
-### 1. Verify Current Date
-Before ANY work, check: `date -u`
-**If current UTC is before 2027-01-17T22:00:00Z → STOP. The window is not complete.**
-
-### 2. Run Readiness Probe (Only After Window Ends)
-```python
-from v2_confirmatory.window import metadata_probe, readiness
-
-probe_result = metadata_probe([
-    "ADAUSDT", "AVAXUSDT", "BNBUSDT", "DOGEUSDT",
-    "ETHUSDT", "HBARUSDT", "LTCUSDT", "NEARUSDT",
-    "SOLUSDT", "SUIUSDT", "UNIUSDT", "XLMUSDT",
-    "XRPUSDT", "ZECUSDT", "BTCUSDT"
-])
-
-readiness_record = readiness(
-    "2026-10-19T22:00:00Z",
-    probe_result,
-    ["ADAUSDT", "AVAXUSDT", "BNBUSDT", "DOGEUSDT",
-     "ETHUSDT", "HBARUSDT", "LTCUSDT", "NEARUSDT",
-     "SOLUSDT", "SUIUSDT", "UNIUSDT", "XLMUSDT",
-     "XRPUSDT", "ZECUSDT"],
-    2160
-)
-```
-
-### 3. If Readiness Passes → Run Full Evaluation
-See `reports/NEXT_AGENT_TASK_v2_confirmatory_evaluation.md` for complete steps.
-
-## Key Constraints (Non-Negotiable)
-- **No evaluation before 2027-01-17T22:00:00Z** — authorization forbids reading candles early
-- **Single logical run only** — `configs/research_v2_confirmatory_authorization_1.json` permits exactly one attempt
-- **No v1 holdout reuse** — fresh window only
-- **No retuning** — parameters must be byte-identical to frozen manifest
-
-## Artifacts Ready (All Hash-Verified)
-- 14 frozen candidates in `research/v2_selected_configurations_manifest.json`
-- Execution path: `src/v2_confirmatory/` (digest: `277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9`)
-- Protocol, authorization, runbook all frozen in `configs/`
-- Known hash mismatches documented in `reports/handoff_v2_confirmatory_window_status.md`
-
-## Verification Commands (Run Anytime, Read-Only)
-```bash
-python3 scripts/verify_v2_confirmatory_path.py
-python3 scripts/verify_v2_confirmatory_runbook_1.py
-```
-Expected: Same known failures (source tree digest drift, pre-existing v1 artifact hashes). Window readiness test fails until 2027-01-17T22:00:00Z.
-
-## Reference
-- Status handoff: `reports/handoff_v2_confirmatory_window_status.md` (updated 2026-12-17T21:06:55Z)
-- Full evaluation task: `reports/NEXT_AGENT_TASK_v2_confirmatory_evaluation.md`
-
----
-
-**Bottom line:** If you're reading this before 2027-01-17T22:00:00Z, there is no work to do. The window is still accumulating candles. Return when the window completes.
----
-
-## Next Agent Initial Task Message
-
-> You are continuing v2 confirmatory work. Current UTC is before 2027-01-17T22:00:00Z, so the 90-day (2,160-hour) confirmatory window is still accumulating candles. **Do not run any evaluation, read candles, or touch holdout data.** Your only actions: (1) run `date -u` to confirm; (2) if still before the window end, stop and report no work; (3) optionally run read-only verifiers `python3 scripts/verify_v2_confirmatory_path.py` and `python3 scripts/verify_v2_confirmatory_runbook_1.py`. Return when the window completes on/after 2027-01-17T22:00:00Z, then follow `reports/NEXT_AGENT_TASK_v2_confirmatory_evaluation.md`. Constraints: no evaluation before window end; single logical run only; no v1 holdout reuse; no retuning.
+**This is a routine stewardship cycle. The confirmatory window is not yet complete.**
