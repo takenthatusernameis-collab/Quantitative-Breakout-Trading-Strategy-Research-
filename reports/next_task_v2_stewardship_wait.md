@@ -1,34 +1,27 @@
-# Task for Next Agent: v2 Confirmatory Window Stewardship Wait
+# Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
 ## Objective
+Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repository root at the current HEAD, confirm the stable documented failures with no new regressions, account for any git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all seven next-task copies. Do not start v2 research or evaluation; do not read confirmatory-window candles.
 
-Continue stewardship-only monitoring of the v2 confirmatory window. No research work is authorized until the window ends.
+## Current State (as of 2026-12-27T16:28:44Z)
+- Latest handoff entry: `2026-12-27T16:28:44Z` @ `8b2f505141670e1eaa75fad6ed564c333cecc869`.
+- HEAD: `8b2f505141670e1eaa75fad6ed564c333cecc869` (matches `origin/main`).
+- v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; earliest end `2027-01-17T22:00:00Z`). Evaluation target `2027-01-20T02:00:00Z`. No artifacts; zero holdout reads. BRAIN-001 `RESOLVED_VERIFIED`. No v2 research authorized.
+- Verifier baseline (all rc=1): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
+- Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
 
-## Context
-
-- v2 confirmatory window started `2026-10-19T22:00:00Z`, requires 2,160 closed hourly candles (90 days).
-- Earliest end `2027-01-17T22:00:00Z` (~40 days remaining as of 2026-12-08).
-- v2 evaluation NOT STARTED (window not complete).
-- Holdout/confirmatory evaluation date-gated until `2027-01-20T02:00:00Z`.
-- Verifier `scripts/verify_research_v6_spec.py` exits rc=1 with 4 documented code-hash constraint exceptions (stable; do not remediate without authorization).
-- Acceptance suite 48/48 passed (rc=0).
-- BRAIN-001 RESOLVED_VERIFIED.
-
-## Required Work
-
-1. Re-verify drift: HEAD, working tree clean, remote HEAD equals local.
-2. Run verifier (`python3 scripts/verify_research_v6_spec.py`) — expect rc=1 with 4 documented exceptions.
-3. Run acceptance suite (`python3 -m pytest tests/test_v6_confirmatory.py tests/test_v6_readiness_preflight.py`) — expect 48/48.
-4. Append a new `## Latest — ...` entry to `research_state/agent_handoff.md` with timestamp, HEAD, drift delta, and status.
-5. Do NOT start v2 research/evaluation; do NOT read confirmatory-window candles; do NOT modify v1/v2 artifacts.
+## Required Actions
+1. Verify git state (rev-parse HEAD, ls-remote, status).
+2. Run the five offline verifiers from repo root; expect rc=1 stable failures.
+3. Prepend new Latest entry to both durable handoff files, keep byte-identical.
+4. Write this task message identically to all seven next-task copies.
+5. No commits.
 
 ## Constraints
-
-- No v2 research work authorized until window ends (`2027-01-17T22:00:00Z`).
+- No v2 research/evaluation until window ends (`2027-01-17T22:00:00Z`).
+- Do not read confirmatory-window candles.
+- Do not modify v1/v2 artifacts or configs.
+- Verifier failures documented/stable; do not remediate without authorization.
 - No commit unless explicitly requested.
-- Verifier exceptions are documented and stable; do not remediate without authorization.
 
-## Expected Outputs
-
-- Updated `research_state/agent_handoff.md` with new stewardship entry.
-- No other file changes.
+**This is a routine stewardship cycle. The confirmatory window is not yet complete.**
