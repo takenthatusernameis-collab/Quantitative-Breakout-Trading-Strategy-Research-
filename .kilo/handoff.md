@@ -1,3 +1,14 @@
+## Latest — 2026-12-27T18:21:10Z @ be3ec4282852c858fa47a8e3ac175150234c7cae
+
+- Prior agent task completed: the routine stewardship cycle recorded in `NEXT_TASK.md` (HEAD `925f22974664c6b63beeac69ff7cb13d426ca669`, 2026-12-27T18:19:00Z stewardship entry) was executed at the current HEAD `be3ec4282852c858fa47a8e3ac175150234c7cae`; all five offline verifiers were re-run with stable documented failures and no new regressions, the durable handoff was updated (removing a malformed duplicate entry), the initial task message was written identically to all six next-task copies, and no commit was made.
+- Drift delta accounted for: prior recorded HEAD `925f22974664c6b63beeac69ff7cb13d426ca669` corrected to current HEAD `be3ec4282852c858fa47a8e3ac175150234c7cae` (matches `origin/main`; `git rev-parse HEAD` == `git ls-remote origin main`). The intervening commit `be3ec4282852c858fa47a8e3ac175150234c7cae` is an automatic harness checkpoint sweep that added 22 lines to each durable handoff (the complete 2026-12-27T18:19:00Z entry plus a malformed duplicate with empty dynamic fields); path-filtered diff excluding the handoff/next-task copies is empty — non-source. The malformed duplicate was removed from both durable handoffs during this update; the earlier 2026-12-23T17:52:27Z malformed entry is intentionally retained and superseded by the 17:57:58Z entry. Working tree clean at verification before this cycle's edits.
+- All five offline verifiers return rc=1 stable documented failures (no new regressions): verify_v2_confirmatory_path.py 8 known hash-binding failures (recorded canonical digest `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff` vs. recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`; recorded run code identity `fcf8ba956d2def013af3af157c63ec08c95e851e42037a80c3f67d32c2e7f0e8` vs. `ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342`); verify_v2_confirmatory_runbook_1.py 5; verify_research_v6_spec.py 4 (spec hash `4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c` unchanged); v6_readiness_preflight.py `evaluation_eligible=false`, `blocker_count=6`, `holdout_reads_performed=0`, mode `READ_ONLY_METADATA_PREFLIGHT_NO_CANDLE_READS`; verify_research_v2_selection_authorization_1.py 6 (authorized value of record retained: `13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`; execution-path check also reports `No module named 'numpy'`).
+- Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
+- v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days). Earliest end: `2027-01-17T22:00:00Z` (~21.2 days remaining as of 2026-12-27T18:21:10Z). Evaluation target: `2027-01-20T02:00:00Z`. Confirmatory artifacts: none; zero holdout reads. BRAIN-001: `RESOLVED_VERIFIED`. No v2 research work authorized.
+- Handoff sync: both durable handoff files (`.kilo/handoff.md` and `research_state/agent_handoff.md`) are byte-identical after prepending this entry and after removing the malformed duplicate; all six next-task copies refreshed byte-identically this cycle.
+- Prompt review: `NO_PROMPT_CHANGE_JUSTIFIED`. No code changes made.
+- Changes from this cycle are intentionally left uncommitted per the task; the working tree contains only the intended handoff/next-task updates (no commit was made).
+
 ## Latest — 2026-12-27T18:19:00Z @ 925f22974664c6b63beeac69ff7cb13d426ca669
 
 - Prior agent task completed: the routine stewardship cycle recorded in NEXT_TASK.md (HEAD e9be851121b8b77580d24d8154900a782bdec8c5, 2026-12-27T18:18:23Z stewardship cycle entry) was executed at the current HEAD 925f22974664c6b63beeac69ff7cb13d426ca669; all five offline verifiers were re-run with stable documented failures and no new regressions, the durable handoff was prepended with this entry, and the initial task message was written identically to all next-task copies. No commit was made.
@@ -7,17 +18,6 @@
 - BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
 - Prompt review: NO_PROMPT_CHANGE_JUSTIFIED.
 - Synced .kilo/handoff.md identically to research_state/agent_handoff.md; next-task copies refreshed identically this cycle.
-- Changes from this cycle are intentionally left uncommitted; working tree contains only the intended handoff/next-task updates (no commit made).
-
-## Latest — 2026-12-27T18:19:00Z @ 925f22974664c6b63beeac69ff7cb13d426ca669
-
-- Prior agent task completed: the routine stewardship cycle recorded in  (HEAD , 2026-12-27T18:18:23Z stewardship cycle entry) was executed at the current HEAD ; all five offline verifiers were re-run with stable documented failures and no new regressions, the durable handoff was prepended with this entry, and the initial task message was written identically to all next-task copies. No commit was made.
-- Git state: HEAD  matches origin/main; working tree clean before this cycle's edits.
-- All five offline verifiers return rc=1 stable documented failures (no new regressions): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
-- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z. No confirmatory artifacts; nothing executed.
-- BRAIN-001: RESOLVED_VERIFIED. No v2 research work authorized.
-- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED — no prompt-level defect demonstrated; no code changes made.
-- Synced  identically to ; next-task copies refreshed identically this cycle.
 - Changes from this cycle are intentionally left uncommitted; working tree contains only the intended handoff/next-task updates (no commit made).
 
 ## Latest — 2026-12-27T18:18:23Z @ e9be851121b8b77580d24d8154900a782bdec8c5
