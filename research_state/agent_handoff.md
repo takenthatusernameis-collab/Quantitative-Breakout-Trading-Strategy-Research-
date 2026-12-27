@@ -1,3 +1,10 @@
+## Latest — 2026-12-27T01:40:35Z @ a2ad1b84ecfa2ab0147fa6525f26d97e7f1682c3
+
+- Routine stewardship cycle completed at HEAD a2ad1b84ecfa2ab0147fa6525f26d97e7f1682c3 (matches origin/main). All five offline verifiers re-run from repo root, each rc=1 with the same stable documented failures and no new regressions. No source changes.
+- v2 confirmatory window status: earliest end 2027-01-17T22:00:00Z (~21 days remaining), evaluation target 2027-01-20T02:00:00Z, no confirmatory artifacts, zero holdout reads. Window remains in progress; no v2 research or evaluation work authorized.
+- BRAIN-001 status: RESOLVED_VERIFIED.
+- No commit made. Changes left uncommitted.
+
 ## Latest — 2026-12-27T00:50:08Z @ e4d4f6baaaa7894c3eb4a8d1087f2bd256e03256
 
 - Routine stewardship cycle completed at HEAD e4d4f6baaaa7894c3eb4a8d1087f2bd256e03256 (matches origin/main). All five offline verifiers re-run from repo root, each rc=1 with the same stable documented failures and no new regressions. No source changes.
