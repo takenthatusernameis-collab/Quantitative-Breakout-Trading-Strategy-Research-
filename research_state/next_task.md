@@ -3,11 +3,11 @@
 ## Objective
 Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repository root at the current HEAD, confirm the stable documented failures with no new regressions, account for any git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all seven next-task copies. Do not start v2 research or evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-27T01:50:45Z)
-- Latest handoff entry: `2026-12-27T01:50:45Z` @ `a5f4dc8bf0473debbf91ec9345847622d94ea567`
-- HEAD: `a5f4dc8bf0473debbf91ec9345847622d94ea567` (matches `origin/main`)
+## Current State (as of 2026-12-27T01:51:07Z)
+- Latest handoff entry: `2026-12-27T01:51:07Z` @ `46f91b235de1270b2d865f55c36a07c78e92dbb3`
+- HEAD: `46f91b235de1270b2d865f55c36a07c78e92dbb3` (matches `origin/main`)
 - Working tree: clean before this cycle's handoff/next-task edits.
-- v2 confirmatory window: in progress; earliest end 2027-01-17T22:00:00Z (~21 days remaining); evaluation target 2027-01-20T02:00:00Z; no confirmatory artifacts; zero holdout reads.
+- v2 confirmatory window: in progress; earliest end 2027-01-17T22:00:00Z (~21 days remaining as of 2026-12-27T01:51:07Z); evaluation target 2027-01-20T02:00:00Z; no confirmatory artifacts; zero holdout reads.
 - BRAIN-001: RESOLVED_VERIFIED.
 - No v2 research work authorized.
 - Verifier baseline (all rc=1): verify_v2_confirmatory_path.py (8 failures), verify_v2_confirmatory_runbook_1.py (5 failures), verify_research_v6_spec.py (4 failures), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6, holdout_reads_performed=0), verify_research_v2_selection_authorization_1.py (6 failures).
