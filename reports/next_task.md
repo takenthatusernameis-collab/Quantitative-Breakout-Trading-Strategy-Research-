@@ -1,7 +1,7 @@
 # Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
-## Latest — stewardship cycle completed (2026-12-28T23:19:43Z)
-- Git state: HEAD `21b7db2145856db727d6c5bd989b89e63b7f3b66` == `origin/main`; working tree clean. Documented HEAD `333b77cd66a1131472f3db2787f8fb0761c7e5df` drifted (origin/main advanced); accounted for — tree clean and consistent, no remediation needed (path-filtered diff excluding handoff/next-task copies is empty — non-source).
+## Latest — stewardship cycle completed (2026-12-28T23:23:46Z)
+- Git state: HEAD `ee3369070bece9d3d45cfa76402ea35d006f68e7` == `origin/main`; working tree clean. Documented HEAD `21b7db2145856db727d6c5bd989b89e63b7f3b66` drifted (origin/main advanced); accounted for — tree clean and consistent, no remediation needed (path-filtered diff excluding handoff/next-task copies is empty — non-source).
 - v2 confirmatory window still in progress; earliest end 2027-01-17T22:00:00Z. No artifacts. No v2 research authorized. No confirmatory-window candles read.
 - All five offline verifiers re-run from repo root; all rc=1 with stable documented failures, no new regressions:
   - verify_v2_confirmatory_path.py — rc=1, 8 failures
@@ -14,8 +14,8 @@
 ## Objective
 Perform a routine stewardship cycle: verify v2 confirmatory window status, re-run all five offline verifiers from repo root at current HEAD, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all next-task copies. Do not start v2 research/evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-28T23:19:43Z)
-- HEAD: 21b7db2145856db727d6c5bd989b89e63b7f3b66 (matches origin/main).
+## Current State (as of 2026-12-28T23:23:46Z)
+- HEAD: ee3369070bece9d3d45cfa76402ea35d006f68e7 (matches origin/main).
 - v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z. No artifacts. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
 - Verifier baseline (all rc=1): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
 - Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
