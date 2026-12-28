@@ -1,28 +1,36 @@
 # Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
-## Objective
-Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repo root at current HEAD, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, remove any malformed duplicate entry with empty dynamic fields (retain the superseded 2026-12-23T17:52:27Z entry, which is intentionally marked as such), and write this task message identically to all nine next-task copies. Do not start v2 research/evaluation; do not read confirmatory-window candles.
+## Latest — stewardship cycle completed (2026-12-28T23:19:43Z)
+- Git state: HEAD `21b7db2145856db727d6c5bd989b89e63b7f3b66` == `origin/main`; working tree clean. Documented HEAD `333b77cd66a1131472f3db2787f8fb0761c7e5df` drifted (origin/main advanced); accounted for — tree clean and consistent, no remediation needed (path-filtered diff excluding handoff/next-task copies is empty — non-source).
+- v2 confirmatory window still in progress; earliest end 2027-01-17T22:00:00Z. No artifacts. No v2 research authorized. No confirmatory-window candles read.
+- All five offline verifiers re-run from repo root; all rc=1 with stable documented failures, no new regressions:
+  - verify_v2_confirmatory_path.py — rc=1, 8 failures
+  - verify_v2_confirmatory_runbook_1.py — rc=1, 5 failures
+  - verify_research_v6_spec.py — rc=1, 4 failures
+  - v6_readiness_preflight.py — rc=1, evaluation_eligible=false, blocker_count=6
+  - verify_research_v2_selection_authorization_1.py — rc=1, 6 failures
+- Both durable handoff files (.kilo/handoff.md, research_state/agent_handoff.md) kept byte-identical; this task message written identically to all next-task copies.
 
-## Current State (as of 2026-12-28T23:13:03Z)
-- Latest handoff entry: `2026-12-28T23:13:03Z` @ `3b675c76b797a277831ebbad2ee5e425c831280c` (the just-completed stewardship entry; all five verifiers rc=1 stable documented failures, no new regressions; git drift `ae3ed7673bf063b76694b72a98721f7032fc3062` -> `3b675c76b797a277831ebbad2ee5e425c831280c` accounted [matches origin/main and `git ls-remote origin main`; path-filtered diff excluding handoff/next-task copies is empty — non-source; working tree clean at verification before this cycle's uncommitted handoff/next-task edits]; the superseded 2026-12-23T17:52:27Z malformed entry is intentionally retained; no malformed duplicate with empty dynamic fields other than the intentionally retained 2026-12-23T17:52:27Z entry was found; all next-task copies refreshed byte-identically this cycle; this cycle's handoff/next-task edits are intentionally left uncommitted).
-- Prior handoff entry: `2026-12-28T23:08:03Z` @ `ae3ed7673bf063b76694b72a98721f7032fc3062`.
-- HEAD: `3b675c76b797a277831ebbad2ee5e425c831280c` (matches origin/main and `git ls-remote origin main`).
-- v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days). Earliest end `2027-01-17T22:00:00Z` (~19.9 days remaining as of 2026-12-28T23:13:03Z). Evaluation target `2027-01-20T02:00:00Z` (~22.1 days remaining). No artifacts; zero holdout reads. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
+## Objective
+Perform a routine stewardship cycle: verify v2 confirmatory window status, re-run all five offline verifiers from repo root at current HEAD, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all next-task copies. Do not start v2 research/evaluation; do not read confirmatory-window candles.
+
+## Current State (as of 2026-12-28T23:19:43Z)
+- HEAD: 21b7db2145856db727d6c5bd989b89e63b7f3b66 (matches origin/main).
+- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z. No artifacts. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
 - Verifier baseline (all rc=1): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
 - Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
 
 ## Required Actions
 1. Verify git state (rev-parse HEAD, ls-remote, status).
-2. Run the five offline verifiers from the repo root; expect rc=1 stable failures.
-3. Prepend a new Latest entry to both durable handoff files and keep them byte-identical; remove any malformed duplicate with empty dynamic fields (do not delete the superseded 2026-12-23T17:52:27Z entry, which is intentionally retained).
-4. Write this task message identically to all nine next-task copies.
+2. Run the five offline verifiers from repo root; expect rc=1 stable failures.
+3. Prepend a new Latest entry to both durable handoff files and keep them byte-identical.
+4. Write this task message identically to all next-task copies.
 5. No commits.
 
 ## Constraints
-- No v2 research/evaluation until the window ends (`2027-01-17T22:00:00Z`).
+- No v2 research/evaluation until window ends.
 - Do not read confirmatory-window candles.
 - Do not modify v1/v2 artifacts or configs.
-- Verifier failures are documented/stable; do not remediate without authorization.
 - No commit unless explicitly requested.
 
 **This is a routine stewardship cycle. The confirmatory window is not yet complete.**
