@@ -1,3 +1,15 @@
+## Latest — 2026-12-28T17:18:55Z @ a2238cc194a457faa809d4ce09684d9087b95653
+
+- Prior agent task completed: routine stewardship cycle (prior handoff entry `2026-12-28T17:18:03Z` @ `214ad936d4ada8bc503a77a8ee33807b46024068`) executed at current HEAD `a2238cc194a457faa809d4ce09684d9087b95653`; all five offline verifiers re-run with stable documented rc=1 failures and no new regressions; durable handoff prepended with this entry; initial task message written identically to all nine next-task copies. No commit made.
+- Drift delta accounted for: prior recorded HEAD `214ad936d4ada8bc503a77a8ee33807b46024068` advanced to current HEAD `a2238cc194a457faa809d4ce09684d9087b95653` (matches origin/main and `git ls-remote origin main`) via an automatic harness checkpoint sweep (handoff/next-task copies only); path-filtered diff excluding handoff/next-task copies is empty — non-source. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+- All five offline verifiers return rc=1 stable documented failures: verify_v2_confirmatory_path.py 8; verify_v2_confirmatory_runbook_1.py 5; verify_research_v6_spec.py 4; v6_readiness_preflight.py evaluation_eligible=false blocker_count=6; verify_research_v2_selection_authorization_1.py 6.
+- Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
+- v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days). Earliest end `2027-01-17T22:00:00Z` (~20.2 days remaining as of 2026-12-28T17:18:55Z). Evaluation target `2027-01-20T02:00:00Z` (~22.4 days remaining). No artifacts; zero holdout reads. BRAIN-001: `RESOLVED_VERIFIED`. No v2 research work authorized.
+- Handoff sync: both durable handoff files kept byte-identical; all nine next-task copies refreshed byte-identically this cycle.
+- Malformed duplicate check: no malformed duplicate entry with empty dynamic fields present other than the intentionally retained superseded `2026-12-23T17:52:27Z` entry (nothing to remove this cycle).
+- Prompt review: `NO_PROMPT_CHANGE_JUSTIFIED`. No code changes made.
+- Changes from this cycle are intentionally left uncommitted per the task; no commit was made.
+
 ## Latest — 2026-12-28T17:18:03Z @ 214ad936d4ada8bc503a77a8ee33807b46024068
 
 - Prior agent task completed: routine stewardship cycle (prior handoff entry `2026-12-28T17:15:37Z` @ `efeace7fad9b5bc8a0092105894cb880bf158634`) executed at current HEAD `214ad936d4ada8bc503a77a8ee33807b46024068`; all five offline verifiers re-run with stable documented rc=1 failures and no new regressions; durable handoff prepended with this entry; initial task message written identically to all nine next-task copies. No commit made.
