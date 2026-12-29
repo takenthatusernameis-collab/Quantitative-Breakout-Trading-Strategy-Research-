@@ -1,29 +1,29 @@
 # Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
-## Latest — Stewardship Cycle 2026-12-29T05:27:35Z
+## Latest — Stewardship Cycle 2026-12-29T05:28:58Z
 
-- Prior agent task (2026-12-29T05:23:22Z) was recorded as complete at HEAD `8a836aed57c43825ef4b0a8ab386a5648e3af2b7`; this cycle re-verified it at current HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c` (matches origin/main and `git ls-remote origin main`). All five offline verifiers were re-run from repo root with stable rc=1 documented failures and no new regressions; the durable handoff was prepended with this entry; and this task message was written identically to all nine next-task copies. No commit made.
-- Drift delta accounted for: prior recorded HEAD `8a836aed57c43825ef4b0a8ab386a5648e3af2b7` advanced to current HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c` via automatic harness checkpoint commit `62bac74c3cb5507f6c0074e7a3ca86a466481c1c`, whose only changes are durable handoff and next-task copies; path-filtered diff excluding those copies is empty. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+- Prior agent task (2026-12-29T05:27:35Z) recorded as complete at HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c`; this cycle re-verified it at current HEAD `9628d7533efd1bee97c78941e1fa8b33a21c4242` (matches origin/main). All five offline verifiers re-run from repo root with stable rc=1 documented failures and no new regressions; durable handoff prepended with this entry; this task message written identically to all nine next-task copies. No commit made.
+- Drift delta: prior recorded HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c` advanced to current HEAD `9628d7533efd1bee97c78941e1fa8b33a21c4242` via automatic harness checkpoint commit; path-filtered diff excluding handoff/next-task copies is empty. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
 - All five offline verifiers rc=1 stable: verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
-- Failure signatures unchanged: recorded-vs-live hashed-set digest mismatch (recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`), the missing-`numpy` execution-path check, and frozen v1/v2 artifact sha256 mismatches; no new or additional failures.
+- Failure signatures unchanged: recorded-vs-live hashed-set digest mismatch (recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`), missing-`numpy` execution-path check, frozen v1/v2 artifact sha256 mismatches; no new or additional failures.
 - Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
 - v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z. Evaluation target 2027-01-20T02:00:00Z. No artifacts. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
-- Handoff sync: both durable handoff files (.kilo/handoff.md, research_state/agent_handoff.md) kept byte-identical; all nine next-task copies refreshed byte-identically this cycle.
+- Handoff sync: both durable handoff files kept byte-identical; all nine next-task copies refreshed byte-identically this cycle.
 - Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes. No commit made.
 
 ## Objective
 
-Perform a routine stewardship cycle at current HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c`: verify v2 confirmatory window status, re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all nine next-task copies. Do not start v2 research/evaluation; do not read confirmatory-window candles.
+Perform a routine stewardship cycle at current HEAD `9628d7533efd1bee97c78941e1fa8b33a21c4242`: verify v2 confirmatory window status, re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all nine next-task copies. Do not start v2 research/evaluation; do not read confirmatory-window candles.
 
-## Current State (as of 2026-12-29T05:27:35Z)
+## Current State
 
-- HEAD: `62bac74c3cb5507f6c0074e7a3ca86a466481c1c` (matches origin/main).
+- HEAD: `9628d7533efd1bee97c78941e1fa8b33a21c4242` (matches origin/main).
 - v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z. Evaluation target 2027-01-20T02:00:00Z. No artifacts. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
 - Verifier baseline (all rc=1): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
 
 ## Required Actions
 
-1. Verify git state (rev-parse HEAD, ls-remote, status) and account for git drift from prior recorded HEAD `8a836aed57c43825ef4b0a8ab386a5648e3af2b7` to current HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c`.
+1. Verify git state (rev-parse HEAD, ls-remote, status) and account for git drift from prior recorded HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c` to current HEAD `9628d7533efd1bee97c78941e1fa8b33a21c4242`.
 2. Run the five offline verifiers from repo root; expect rc=1 stable failures.
 3. Prepend a new Latest entry to both durable handoff files and keep them byte-identical.
 4. Write this task message identically to all nine next-task copies.

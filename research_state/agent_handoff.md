@@ -1,3 +1,11 @@
+## Latest — 2026-12-29T05:28:58Z @ 9628d7533efd1bee97c78941e1fa8b33a21c4242
+
+- Prior agent task completed: the routine stewardship cycle recorded in `NEXT_TASK.md` (HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c`, 2026-12-29T05:27:35Z stewardship cycle entry) was executed at the current HEAD `9628d7533efd1bee97c78941e1fa8b33a21c4242`; all five offline verifiers were re-run with stable documented failures and no new regressions, the durable handoff was prepended with this entry, and the initial task message was written identically to all nine next-task copies. No commit was made.
+- Drift delta accounted for: prior recorded HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c` corrected to `9628d7533efd1bee97c78941e1fa8b33a21c4242` (matches origin/main); working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+- All five offline verifiers rc=1 stable: verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
+- v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z. Evaluation target 2027-01-20T02:00:00Z. No artifacts. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes. No commit made.
+
 ## Latest — stewardship cycle completed (2026-12-29T05:27:35Z) @ 62bac74c3cb5507f6c0074e7a3ca86a466481c1c
 
 - Prior agent task (2026-12-29T05:23:22Z) was recorded as complete at HEAD `8a836aed57c43825ef4b0a8ab386a5648e3af2b7`; this cycle re-verified that task at current HEAD `62bac74c3cb5507f6c0074e7a3ca86a466481c1c` (matches origin/main and `git ls-remote origin main`). All five offline verifiers were re-run from repo root with stable rc=1 documented failures and no new regressions; the durable handoff was prepended with this entry; and the initial task message was written identically to all nine next-task copies. No commit made.
