@@ -1,3 +1,13 @@
+## Latest — 2026-12-29T08:46:00Z @ a9612ca1ca6e54731899b63941488802f449d28f
+
+- Prior agent task completed: the routine stewardship cycle recorded in `NEXT_AGENT_TASK.md` (prior handoff entry `2026-12-29T08:46::00Z`? no) re-verified at current HEAD `a9612ca1ca6e54731899b63941488802f449d28f`; all five offline verifiers re-run from repo root with rc=1 stable documented failures and no new regressions; durable handoff prepended with this entry; task message synced to all nine next-task copies. No commit made.
+- Drift delta: prior recorded HEAD `5f5e5b450d666bc2ddd7cad5e605cb502bb4b692` advanced to current HEAD `a9612ca1ca6e54731899b63941488802f449d28f` via automatic harness checkpoint commit(s); path-filtered diff excluding handoff/next-task copies is empty. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+- All five offline verifiers rc=1 stable: verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
+- Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
+- v2 confirmatory window in progress (opened 2026-10-19T22:00:00Z; requires 2,160 closed hourly candles / 90 days); earliest end 2027-01-17T22:00:00Z. Evaluation target 2027-01-20T02:00:00Z. No artifacts; holdout_reads_performed=0; run_started=false. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
+- Handoff sync: both durable handoff files kept byte-identical; all nine next-task copies refreshed byte-identically this cycle.
+- Prompt review: NO_PROMPT_CHANGE_JUSTIFIED. No code changes. No commit made.
+
 ## Latest — 2026-12-29T08:43:00Z @ 5f5e5b450d666bc2ddd7cad5e605cb502bb4b692
 
 - Prior agent task completed: the routine stewardship cycle recorded in `NEXT_AGENT_TASK.md` (prior handoff entry `2026-12-29T08:36:00Z` @ `69ecf1adc035e285cc90bd9291531f5f3c3b2ff6`) was re-verified and completed at the current HEAD `5f5e5b450d666bc2ddd7cad5e605cb502bb4b692`; all five offline verifiers re-run from the repo root with rc=1 stable documented failures and no new regressions; durable handoff prepended with this entry; task message rewritten and synced identically to all nine next-task copies. No commit made.
