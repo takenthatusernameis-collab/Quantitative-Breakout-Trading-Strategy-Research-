@@ -1,11 +1,11 @@
 # Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
-Perform a routine stewardship cycle at current HEAD (re-verify actual HEAD; drift from `41db12333948d32ee3961e6497b56d8360f23a17` expected): re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, sync this task message identically to all nine next-task copies, no commits.
+Perform a routine stewardship cycle at current HEAD (re-verify actual HEAD; drift from `fb007e0b6ab268f124c70e9a77bccffd58419f49` expected): re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, sync this task message identically to all nine next-task copies, no commits.
 
-## Current State (as of 2026-12-29T09:17:50Z)
+## Current State (as of 2026-12-29T09:26:38Z)
 
-- Latest handoff entry: `2026-12-29T09:17:50Z` @ `41db12333948d32ee3961e6497b56d8360f23a17`.
-- HEAD: `41db12333948d32ee3961e6497b56d8360f23a17` (matches origin/main).
+- Latest handoff entry: `2026-12-29T09:26:38Z` @ `fb007e0b6ab268f124c70e9a77bccffd58419f49`.
+- HEAD: `fb007e0b6ab268f124c70e9a77bccffd58419f49` (matches origin/main).
 - All five verifiers rc=1 stable. v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z. Evaluation target 2027-01-20T02:00:00Z. No artifacts. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
 
 ## Constraints
