@@ -1,12 +1,12 @@
 # Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
-Perform a routine stewardship cycle at current HEAD (re-verify actual HEAD; drift from `9c47cf085bdfd2bceef4f5524153930e4fc28b19` expected): re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, sync this task message identically to all nine next-task copies, no commits.
+Perform a routine stewardship cycle at current HEAD (re-verify actual HEAD; drift from `1e1dd19eb1e9e9984a73dde305ea60fff634d798` expected): re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, sync this task message identically to all nine next-task copies, no commits.
 
-## Current State (as of 2026-12-29T14:59:14Z)
+## Current State (as of 2026-12-29T15:02:00Z)
 
-- Latest handoff entry: `2026-12-29T14:59:14Z` @ `9c47cf085bdfd2bceef4f5524153930e4fc28b19`.
-- Prior handoff entry: `2026-12-29T14:51:00Z` @ `900aba686c3cd139fadf7258eefe132f9756ecf9`.
-- HEAD: `9c47cf085bdfd2bceef4f5524153930e4fc28b19` (advance from the documented latest entry `900aba686c3cd139fadf7258eefe132f9756ecf9` via automatic harness checkpoint commit `9c47cf085` swept the prior handoff entry and nine-task sync into HEAD; path-filtered diff excluding the 11 handoff/next-task copies is empty — non-source; working tree clean at verification before this cycle's uncommitted edits).
+- Latest handoff entry: `2026-12-29T15:02:00Z` @ `1e1dd19eb1e9e9984a73dde305ea60fff634d798`.
+- Prior handoff entry: `2026-12-29T14:59:14Z` @ `9c47cf085bdfd2bceef4f5524153930e4fc28b19`.
+- HEAD: `1e1dd19eb1e9e9984a73dde305ea60fff634d798` (advance from `9c47cf085bdfd2bceef4f5524153930e4fc28b19` via automatic harness checkpoint commit `1e1dd19eb` swept the 14:59Z handoff entry and nine-task sync into HEAD; path-filtered diff excluding the 11 handoff/next-task copies is empty — non-source; working tree clean at verification before this cycle's uncommitted edits).
 - All five offline verifiers exit non-zero rc=1 stable: verify_v2_confirmatory_path.py (8 failures), verify_v2_confirmatory_runbook_1.py (5 failures), verify_research_v6_spec.py (4 failures), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6 failures).
 - Failure signatures unchanged: recorded-vs-live hashed-set digest mismatch (recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`), missing-`numpy` execution-path check, frozen v1/v2 artifact sha256 mismatches, and the recorded authorized value of record `13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3` retained; no new or additional failures.
 - Preflight blockers unchanged: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
