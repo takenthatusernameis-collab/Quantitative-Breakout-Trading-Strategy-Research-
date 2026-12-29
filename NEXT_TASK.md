@@ -1,12 +1,12 @@
 # Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
-Perform a routine stewardship cycle at current HEAD (re-verify actual HEAD; drift from `de3593f1f67228cd8670ab055f2b8fdfa5d2bc0a` expected): re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, sync this task message identically to all nine next-task copies, no commits.
+Perform a routine stewardship cycle at current HEAD (re-verify actual HEAD; drift from `979dc97e669107df51548f14d957e31e982b07e9` expected): re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, sync this task message identically to all nine next-task copies, no commits.
 
-## Current State (as of 2026-12-29T13:02:00Z)
+## Current State (as of 2026-12-29T13:03:00Z)
 
-- Latest handoff entry: `2026-12-29T13:02:00Z` @ `de3593f1f67228cd8670ab055f2b8fdfa5d2bc0a`.
-- Prior handoff entry: `2026-12-29T12:55:35Z` @ `ef09d1735a0863d831031f1a790a4a4e767a3fd0`.
-- HEAD: `de3593f1f67228cd8670ab055f2b8fdfa5d2bc0a` (matches origin/main; drifted from prior `ef09d1735...` — checkpoint commit, tree clean, non-source drift).
+- Latest handoff entry: `2026-12-29T13:03:00Z` @ `979dc97e669107df51548f14d957e31e982b07e9`.
+- Prior handoff entry: `2026-12-29T13:02:00Z` @ `de3593f1f67228cd8670ab055f2b8fdfa5d2bc0a`.
+- HEAD: `979dc97e669107df51548f14d957e31e982b07e9` (matches origin/main; drifted from prior `de3593f1...` — checkpoint commit, tree clean, non-source drift).
 - All five verifiers rc=1 stable: verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
 - Failure signatures unchanged: recorded-vs-live hashed-set digest mismatch (recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`), missing-`numpy` execution-path check, frozen v1/v2 artifact sha256 mismatches, and the recorded authorized value of record `13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3`; no new or additional failures.
 - Preflight blockers unchanged: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
