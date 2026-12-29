@@ -1,9 +1,9 @@
 # Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
 
-## Latest — Stewardship Cycle 2026-12-29T06:14:56Z
+## Latest — Stewardship Cycle 2026-12-29T06:17:30Z
 
-- Prior agent task (2026-12-29T05:32:19Z) recorded as complete at HEAD `3da44400f2e4ff4aca1096d79038a90be0b07ecb`; this cycle re-verified it at current HEAD `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7` (matches origin/main). All five offline verifiers re-run from repo root with stable rc=1 documented failures and no new regressions; durable handoff prepended with this entry; this task message written identically to all nine next-task copies. No commit made.
-- Drift delta: prior recorded HEAD `3da44400f2e4ff4aca1096d79038a90be0b07ecb` advanced to current HEAD `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7` via automatic harness checkpoint commit; path-filtered diff excluding handoff/next-task copies is empty. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
+- Prior agent task (2026-12-29T06:14:56Z) recorded as complete at HEAD `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7`; this cycle re-verified it at current HEAD `461ed1b1709a990f50e608c91cafd18ce6a3756d` (matches origin/main). All five offline verifiers re-run from repo root with stable rc=1 documented failures and no new regressions; durable handoff prepended with this entry; this task message written identically to all nine next-task copies. No commit made.
+- Drift delta: prior recorded HEAD `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7` advanced to current HEAD `461ed1b1709a990f50e608c91cafd18ce6a3756d` via automatic harness checkpoint commit whose only changes are the two durable handoffs and nine next-task copies; path-filtered diff excluding handoff/next-task copies is empty. Working tree clean at verification before this cycle's uncommitted handoff/next-task edits.
 - All five offline verifiers rc=1 stable: verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
 - Failure signatures unchanged: recorded-vs-live hashed-set digest mismatch (recorded `3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff`, recomputed `8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e`), missing-`numpy` execution-path check, frozen v1/v2 artifact sha256 mismatches; no new or additional failures.
 - Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
@@ -13,17 +13,17 @@
 
 ## Objective
 
-Perform a routine stewardship cycle at current HEAD `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7`: verify v2 confirmatory window status, re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, and write this task message identically to all nine next-task copies. Do not start v2 research/evaluation; do not read confirmatory-window candles.
+Perform a routine stewardship cycle at current HEAD `461ed1b1709a990f50e608c91cafd18ce6a3756d`: verify v2 confirmatory window status, re-run all five offline verifiers from repo root, confirm stable documented failures with no new regressions, account for git drift from prior recorded HEAD `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7`, prepend a new Latest entry to both durable handoff files, and write this task message identically to all nine next-task copies. Do not start v2 research/evaluation; do not read confirmatory-window candles.
 
 ## Current State
 
-- HEAD: `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7` (matches origin/main).
+- HEAD: `461ed1b1709a990f50e608c91cafd18ce6a3756d` (matches origin/main).
 - v2 confirmatory window in progress; earliest end 2027-01-17T22:00:00Z. Evaluation target 2027-01-20T02:00:00Z. No artifacts. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
 - Verifier baseline (all rc=1): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
 
 ## Required Actions
 
-1. Verify git state (rev-parse HEAD, ls-remote, status) and account for git drift from prior recorded HEAD `3da44400f2e4ff4aca1096d79038a90be0b07ecb` to current HEAD `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7`.
+1. Verify git state (rev-parse HEAD, ls-remote, status) and account for git drift from prior recorded HEAD `5b75682e43141fa4f4a4df1a352022e9c9bd6fd7` to current HEAD `461ed1b1709a990f50e608c91cafd18ce6a3756d`.
 2. Run the five offline verifiers from repo root; expect rc=1 stable failures.
 3. Prepend a new Latest entry to both durable handoff files and keep them byte-identical.
 4. Write this task message identically to all nine next-task copies.
