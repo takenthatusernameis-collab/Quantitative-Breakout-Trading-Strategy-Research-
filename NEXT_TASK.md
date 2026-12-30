@@ -2,6 +2,8 @@
 
 Perform a routine stewardship cycle on the Quantitative Breakout Trading Strategy Research repository.
 
+Prior context: the most recent stewardship cycle is recorded in the latest entry of `.kilo/handoff.md` / `research_state/agent_handoff.md`. The working tree may have advanced by automatic harness checkpoint commits (including swept-in handoff/next-task edits) before you begin; treat drift from the prior recorded HEAD as non-source unless a non-handoff/next-task file changed.
+
 1. From the repo root, record the current HEAD with `git rev-parse HEAD` and confirm the working tree is clean before making edits.
 2. Re-run the five offline verifiers from the repo root via `python3 scripts/<verifier>` and confirm each exits non-zero rc=1 with unchanged failure signatures and no new regressions:
    - `scripts/verify_v2_confirmatory_path.py` — expect 8 failures
