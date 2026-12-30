@@ -4,6 +4,8 @@ Perform a routine stewardship cycle on the Quantitative Breakout Trading Strateg
 
 Prior context: the most recent stewardship cycle is recorded in the latest entry of `.kilo/handoff.md` / `research_state/agent_handoff.md`. The working tree may have advanced by automatic harness checkpoint commits (including swept-in handoff/next-task edits) before you begin; treat drift from the prior recorded HEAD as non-source unless a non-handoff/next-task file changed.
 
+State at handoff: all five offline verifiers exit non-zero rc=1 with stable, documented failures and no new regressions; the v2 confirmatory window is in progress (earliest end 2027-01-17T22:00:00Z, evaluation target 2027-01-20T02:00:00Z) with no artifacts and zero holdout reads; BRAIN-001 RESOLVED_VERIFIED; no v2 research is authorized.
+
 1. From the repo root, record the current HEAD with `git rev-parse HEAD` and confirm the working tree is clean before making edits.
 2. Re-run the five offline verifiers from the repo root via `python3 scripts/<verifier>` and confirm each exits non-zero rc=1 with unchanged failure signatures and no new regressions:
    - `scripts/verify_v2_confirmatory_path.py` — expect 8 failures
