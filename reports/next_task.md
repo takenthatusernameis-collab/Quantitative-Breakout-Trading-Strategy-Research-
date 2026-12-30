@@ -6,7 +6,7 @@ Prior context: the most recent stewardship cycle is recorded in the latest entry
 
 State at handoff: all five offline verifiers exit non-zero rc=1 with stable, documented failures and no new regressions; the v2 confirmatory window is in progress (earliest end 2027-01-17T22:00:00Z, evaluation target 2027-01-20T02:00:00Z) with no artifacts and zero holdout reads; BRAIN-001 RESOLVED_VERIFIED; no v2 research is authorized.
 
-Current HEAD at handoff: `e8d7f2598221b52492eee983910e6deb53ec0416`, advanced from the prior recorded HEAD `5b5ed3afdc6bbf2123af79a3f7695ea596c7e69e` by automatic harness checkpoint commit `e8d7f259` (chore(kilo): checkpoint agent session). The path-filtered diff excluding handoff/next-task copies is empty (non-source); the working tree was clean at verification before this cycle's handoff/next-task edits.
+Current HEAD at handoff: `82c99edfbfb3916b449eba5bc520321c0938acab`, advanced from the prior recorded HEAD `e8d7f2598221b52492eee983910e6deb53ec0416` by automatic harness checkpoint commit `82c99edf` (chore(kilo): checkpoint agent session). The path-filtered diff excluding handoff/next-task copies is empty (non-source); the working tree was clean at verification before this cycle's handoff/next-task edits.
 
 1. From the repo root, record the current HEAD with `git rev-parse HEAD` and confirm the working tree is clean before making edits.
 2. Re-run the five offline verifiers from the repo root via `python3 scripts/<verifier>` and confirm each exits non-zero rc=1 with unchanged failure signatures and no new regressions:
