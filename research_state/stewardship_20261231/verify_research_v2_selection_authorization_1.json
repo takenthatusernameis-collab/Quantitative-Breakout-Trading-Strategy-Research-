@@ -1,0 +1,23 @@
+{
+  "authorization_path": "configs/research_v2_selection_authorization_1.json",
+  "authorization_status": "PREREGISTERED_SELECTION_AUTHORIZATION_ONE_BOUNDED_RUN",
+  "authorized_candidates": 18,
+  "campaign_id": "v2-campaign",
+  "environment_facts": [
+    "the live ordered code hash is not compared as a drift signal; the tree identity is checked with the canonical source digest, and the authorized value of record is 13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3"
+  ],
+  "execution_path_digest": "c69cc02188d95def8a9c2e24f717ccc20c36035d5049a3216451e841dfe42cba",
+  "failures": [
+    "the authorization is not bound to the v2 universe manifest",
+    "the authorized hashed-set digest does not match the current source tree: 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff != 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e",
+    "the recorded run code identity does not recompute",
+    "the authorized value of record is not the authorized v1 code hash",
+    "the execution path does not accept the authorization: No module named 'numpy'",
+    "the v1 artifact research/candidate_manifest_v2.json does not match its recorded sha256"
+  ],
+  "hashed_set_digest": "8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e",
+  "manifest_hash": "76be0d3b31aa8682f3c93056aca2c46ac77a875dbe4a53d557645bf58e15c918",
+  "ok": false,
+  "recomputed_manifest_hash": "76be0d3b31aa8682f3c93056aca2c46ac77a875dbe4a53d557645bf58e15c918",
+  "run_id": "v2-selection-20261019"
+}

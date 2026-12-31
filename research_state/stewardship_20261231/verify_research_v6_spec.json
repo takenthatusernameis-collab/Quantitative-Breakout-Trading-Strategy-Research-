@@ -1,0 +1,40 @@
+{
+  "computed": {
+    "benchmark_forbidden_candles_after_cutoff": 13,
+    "benchmark_forbidden_content_hash": "50d357b0cb2d6f8dd36000b084d0c6993db7b505ff98aeef6597a7643e8b577e",
+    "benchmark_reusable_content_hash": "626e639b02e54bc137fe8d4ce99385f8c5e4c34c1bc5e375c6f616dabac50b52",
+    "canonical_hashed_set_digest": "8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e",
+    "canonical_src/v2_campaign": "c69cc02188d95def8a9c2e24f717ccc20c36035d5049a3216451e841dfe42cba",
+    "canonical_src/v2_confirmatory": "277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9",
+    "canonical_src/v3_campaign": "29cd064e3f67e6bb66b052978bba61290adc97d4b3f8f7989fe2a01e1990cd55",
+    "canonical_src/v3_confirmatory": "747c2387ff85b73240d89f744a70e69f25c3af2e723a6d6191fda80e80c94aba",
+    "canonical_src/v4_campaign": "49adc05c785304f32bbf64ef990c6788b0e32c8a069224acf740ae791ccee22f",
+    "canonical_src/v5_campaign": "9c5f13ff86604e5b52776262d33828e6a071419a640d6343f6ff5997c7df06e8",
+    "declared_specification_hash": "4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c",
+    "expansion_log_anchor_entry_hash": "092f10c4c5d010111d5ffee3477e33bf7917d9776d3ee28ad590e8d8c6759f68",
+    "expansion_log_versions": [
+      "v3",
+      "v4",
+      "v5",
+      "v6"
+    ],
+    "recomputed_distinct_prior_coingecko_ids": 83,
+    "recomputed_distinct_prior_symbols": 83,
+    "recomputed_earliest_window_start": "2026-10-19T22:00:00Z",
+    "recomputed_floor_market_cap_usd": 498236520,
+    "recomputed_floor_symbol": "YLDS",
+    "recomputed_latest_existing_gate": "2027-01-19T13:00:00Z",
+    "recomputed_retrieval_deadline_utc": "2026-10-29T00:45:00Z",
+    "recomputed_specification_hash": "4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c"
+  },
+  "declared_specification_hash": "4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c",
+  "failures": [
+    "the identity source v2 names a manifest hash the manifest does not carry",
+    "the identity source v2 names a file sha256 that does not match the file",
+    "the recorded hashed-set canonical digest is 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff, recomputed 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e",
+    "the recorded authorized ordered code hash is not the value of record in campaign_authorization.json"
+  ],
+  "ok": false,
+  "recomputed_specification_hash": "4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c",
+  "spec_path": "configs/research_v6.json"
+}

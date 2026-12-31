@@ -1,0 +1,56 @@
+{
+  "amendment_manifest_hash": "2701c63456e080b1a8a0cbcd478d1bf4dc04d35212f4f270ea88d7460f56f377",
+  "authorization_manifest_hash": "f411aba94231e36a4dd711376df8a182a979f20d0a248076db0d5eacfaeef943",
+  "canonical_source_digest": "8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e",
+  "confirmatory_artifacts_present": [],
+  "execution_path_digest": "277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9",
+  "failure_modes": [
+    "ABORT_BEFORE_THE_FIRST_PAYLOAD_READ",
+    "ABORT_AFTER_A_PAYLOAD_READ",
+    "PROVIDER_OR_RATE_LIMIT_FAILURE",
+    "DATASET_HASH_MISMATCH",
+    "PAIR_NOT_TRADING_OR_INSUFFICIENT_DATA",
+    "ZERO_TRADE_OR_FAILING_ASSET",
+    "NO_CONFIGURATION_SURVIVES"
+  ],
+  "failures": [
+    "the runbook does not bind the live hashed-set digest",
+    "the runbook does not bind the composite run identity of the live tree",
+    "the v1 artifact research/candidate_manifest_v2.json does not match its recorded sha256",
+    "the frozen v1_evidence artifact research/candidate_manifest_v2.json does not match its recorded sha256",
+    "the frozen v2_selection_outputs artifact research/universe_manifest_v2.json does not match its recorded sha256"
+  ],
+  "in_scope_assets": 14,
+  "ok": false,
+  "ordered_steps": [
+    "PREFLIGHT",
+    "READINESS_PROBE",
+    "SINGLE_RETRIEVAL",
+    "DATASET_PERSISTENCE_AND_EXPOSURE",
+    "WINDOW_MANIFEST",
+    "PRECONDITION_RECHECK",
+    "EVALUATION",
+    "VERDICT",
+    "WRITE_OUTPUT_LAYOUT",
+    "ACCEPTANCE"
+  ],
+  "out_of_scope_assets": [
+    "BCHUSDT",
+    "BTCUSDT",
+    "LINKUSDT",
+    "TRXUSDT"
+  ],
+  "protocol_manifest_hash": "bba9539442c92e7e7f51f72ab51e9f9e82bb4c354639be79b7db0baf4b043be3",
+  "run_code_identity": "ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342",
+  "runbook_manifest_hash": "d81d919718f2f100f2e091eed8b43a4a228213313dc1dab0fc1a512e929f2a6a",
+  "write_order": [
+    "window_manifest",
+    "shards_dir",
+    "results_stream",
+    "ledger",
+    "results_manifest",
+    "checkpoint",
+    "report",
+    "report_markdown"
+  ]
+}

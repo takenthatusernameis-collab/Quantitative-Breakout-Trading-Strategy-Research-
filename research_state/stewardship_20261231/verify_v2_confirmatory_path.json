@@ -1,0 +1,30 @@
+{
+  "amendment_manifest_hash": "2701c63456e080b1a8a0cbcd478d1bf4dc04d35212f4f270ea88d7460f56f377",
+  "authorization_manifest_hash": "f411aba94231e36a4dd711376df8a182a979f20d0a248076db0d5eacfaeef943",
+  "canonical_source_digest": "8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e",
+  "code_hash_rotation_applied": true,
+  "confirmatory_artifacts_present": [],
+  "earliest_possible_end_utc": "2027-01-17T22:00:00Z",
+  "execution_path_digest": "277a4bbec286b581ccb415fd88bb362ca2151e1b67745df23ad6802cee0ed4c9",
+  "failures": [
+    "the hashed source tree does not match the recorded canonical digest: recorded 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff, recomputed 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e",
+    "the authorization does not record the live hashed-set digest",
+    "the recorded run code identity is not the composite of the two digests",
+    "the v1 artifact research/candidate_manifest_v2.json does not match its recorded sha256",
+    "the frozen v2 artifact research/universe_manifest_v2.json does not match its recorded hash",
+    "the frozen v1_evidence artifact research/candidate_manifest_v2.json does not match its recorded sha256",
+    "the frozen v2_selection_outputs artifact research/universe_manifest_v2.json does not match its recorded sha256",
+    "the v1 campaign authorization's code hash changed"
+  ],
+  "in_scope_assets": 14,
+  "ok": false,
+  "out_of_scope_assets": [
+    "BCHUSDT",
+    "BTCUSDT",
+    "LINKUSDT",
+    "TRXUSDT"
+  ],
+  "recorded_run_code_identity": "fcf8ba956d2def013af3af157c63ec08c95e851e42037a80c3f67d32c2e7f0e8",
+  "run_code_identity": "ccb450560f3120847033c64eca84e31aeb7c731b62f0832480660cfe06deb342",
+  "window_opens_utc": "2026-10-19T22:00:00Z"
+}

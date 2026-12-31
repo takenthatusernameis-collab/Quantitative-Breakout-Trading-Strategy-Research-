@@ -1,0 +1,158 @@
+{
+  "authorization_ready": false,
+  "blocker_count": 6,
+  "checks": [
+    {
+      "detail": "present: configs/research_v6.json",
+      "name": "v6_specification",
+      "status": "PASS"
+    },
+    {
+      "detail": "present: configs/research_v6_candidate_freeze.json",
+      "name": "candidate_freeze",
+      "status": "PASS"
+    },
+    {
+      "detail": "present: configs/research_v6_execution.json",
+      "name": "execution_protocol",
+      "status": "PASS"
+    },
+    {
+      "detail": "present: configs/research_v6_execution_amendment_1.json",
+      "name": "execution_amendment",
+      "status": "PASS"
+    },
+    {
+      "detail": "present: configs/research_v6_selection_authorization_1.json",
+      "name": "selection_authorization",
+      "status": "PASS"
+    },
+    {
+      "detail": "present: configs/research_v6_confirmatory_protocol.json",
+      "name": "confirmatory_protocol",
+      "status": "PASS"
+    },
+    {
+      "detail": "present: configs/research_v6_confirmatory_runbook_1.json",
+      "name": "confirmatory_runbook",
+      "status": "PASS"
+    },
+    {
+      "detail": "present: research/data_manifest_v6.json",
+      "name": "data_manifest",
+      "status": "PASS"
+    },
+    {
+      "detail": "manifest hash recomputes",
+      "name": "candidate_freeze_manifest_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": "manifest hash recomputes",
+      "name": "execution_protocol_manifest_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": "manifest hash recomputes",
+      "name": "execution_amendment_manifest_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": "manifest hash recomputes",
+      "name": "selection_authorization_manifest_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": "manifest hash recomputes",
+      "name": "confirmatory_protocol_manifest_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": "manifest hash recomputes",
+      "name": "confirmatory_runbook_manifest_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": "manifest hash recomputes",
+      "name": "data_manifest_manifest_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": "the frozen confirmatory protocol does not define selected configuration per asset",
+      "name": "confirmatory_scope_contract",
+      "status": "BLOCKED_PROTOCOL_CONFLICT"
+    },
+    {
+      "detail": "the runbook permits 1 page(s) per series, but 2160 closed hourly candles require at least 3 responses at the documented 1000-candle page limit; publish a versioned, hash-bound pagination clarification",
+      "name": "confirmatory_retrieval_contract",
+      "status": "BLOCKED_PROTOCOL_CONFLICT"
+    },
+    {
+      "detail": "2160 closed hourly candles; 2026-10-22 02:00 UTC start; no evaluation before 2027-01-20 02:00 UTC",
+      "name": "frozen_confirmatory_boundary",
+      "status": "PASS"
+    },
+    {
+      "detail": "all execution/fetch/evaluation flags remain false",
+      "name": "no_implicit_execution_authority",
+      "status": "PASS"
+    },
+    {
+      "detail": "source digest 37ba6eb321f706cb774f13133f3bff110fb4c1a1eed3b50e0463224d3f91aa72",
+      "name": "selection_runner",
+      "status": "PASS"
+    },
+    {
+      "detail": "src/v6_confirmatory is absent or contains no Python source",
+      "name": "confirmatory_runner",
+      "status": "BLOCKED_ENGINEERING"
+    },
+    {
+      "detail": "both execution paths are outside src/breakout_research",
+      "name": "execution_code_isolated",
+      "status": "PASS"
+    },
+    {
+      "detail": "versioned binding e9c2baa9392c80892790d8ffaba6740a19df4b0247182368b643b3c7e7733b9f matches the live selection source and frozen engine",
+      "name": "selection_source_binding",
+      "status": "PASS"
+    },
+    {
+      "detail": "post-selection hash-bound manifest publisher is present",
+      "name": "selection_manifest_publisher",
+      "status": "PASS"
+    },
+    {
+      "detail": "selection output manifest is not yet published/self-hashing",
+      "name": "selected_configurations_manifest",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "detail": "separate explicit confirmatory authorization has not been published",
+      "name": "confirmatory_authorization",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "detail": "window benchmark series is not yet published; development BTC series is not a substitute",
+      "name": "confirmatory_benchmark",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "detail": "zero exposure recorded",
+      "name": "holdout_exposure_counter",
+      "status": "PASS"
+    }
+  ],
+  "confirmatory_retrieval_ready": false,
+  "confirmatory_scope_ready": false,
+  "data_ready": false,
+  "engineering_ready": false,
+  "evaluation_eligible": false,
+  "evaluation_target_utc": "2027-01-20T02:00:00Z",
+  "holdout_reads_performed": 0,
+  "minimum_closed_hourly_candles": 2160,
+  "mode": "READ_ONLY_METADATA_PREFLIGHT_NO_CANDLE_READS",
+  "next_action": "Resolve listed engineering/data prerequisites; obtain separate explicit authorization only after selection outputs and code identities are frozen.",
+  "report_version": "v6-readiness-preflight-1",
+  "run_started": false
+}
