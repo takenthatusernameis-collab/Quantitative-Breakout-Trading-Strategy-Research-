@@ -1,28 +1,3 @@
-# Task for Next Agent: v2 Confirmatory Window Stewardship Cycle
+# Next Agent Task
 
-## Objective
-Perform a routine stewardship cycle: verify the v2 confirmatory window status, re-run all five offline verifiers from the repo root at current HEAD, confirm stable documented failures with no new regressions, account for git drift, prepend a new Latest entry to both durable handoff files, remove any malformed duplicate entry with empty dynamic fields (retain the superseded 2026-12-23T17:52:27Z entry, which is intentionally marked as such), and write this task message identically to all next-task copies. Do not start v2 research/evaluation; do not read confirmatory-window candles.
-
-## Current State (as of 2026-12-28T12:20:18Z)
-- Latest handoff entry: `2026-12-28T12:20:18Z` @ `ef1685d8f8acd1ae2379576fe0052379a80e865b` (this cycle's stewardship entry; all five verifiers rc=1 stable documented failures, no new regressions; git drift `8d79f7892150689ef536a617f05d3a0783a13cd4` -> `ef1685d8f8acd1ae2379576fe0052379a80e865b` accounted [automatic harness checkpoint sweep; source diff empty]; the superseded 2026-12-23T17:52:27Z malformed entry is intentionally retained; all next-task copies refreshed byte-identically this cycle; this cycle's handoff/next-task edits are intentionally left uncommitted).
-- Prior handoff entry: `2026-12-28T12:06:09Z` @ `8d79f7892150689ef536a617f05d3a0783a13cd4`.
-- HEAD: `ef1685d8f8acd1ae2379576fe0052379a80e865b` (matches origin/main).
-- v2 confirmatory window: in progress (started `2026-10-19T22:00:00Z`; requires 2,160 closed hourly candles / 90 days). Earliest end `2027-01-17T22:00:00Z` (~20.4 days remaining as of 2026-12-28T12:20:18Z). Evaluation target `2027-01-20T02:00:00Z` (~22.6 days remaining). No artifacts; zero holdout reads. BRAIN-001 RESOLVED_VERIFIED. No v2 research authorized.
-- Verifier baseline (all rc=1): verify_v2_confirmatory_path.py (8), verify_v2_confirmatory_runbook_1.py (5), verify_research_v6_spec.py (4), v6_readiness_preflight.py (evaluation_eligible=false, blocker_count=6), verify_research_v2_selection_authorization_1.py (6).
-- Preflight blockers: confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL.
-
-## Required Actions
-1. Verify git state (rev-parse HEAD, ls-remote, status).
-2. Run the five offline verifiers from the repo root; expect rc=1 stable failures.
-3. Prepend a new Latest entry to both durable handoff files and keep them byte-identical; remove any malformed duplicate with empty dynamic fields (do not delete the superseded 2026-12-23T17:52:27Z entry, which is intentionally retained).
-4. Write this task message identically to all next-task copies.
-5. No commits.
-
-## Constraints
-- No v2 research/evaluation until the window ends (`2027-01-17T22:00:00Z`).
-- Do not read confirmatory-window candles.
-- Do not modify v1/v2 artifacts or configs.
-- Verifier failures are documented/stable; do not remediate without authorization.
-- No commit unless explicitly requested.
-
-**This is a routine stewardship cycle. The confirmatory window is not yet complete.**
+Routine stewardship cycle at 2026-12-31T11:14:52Z @ e10c6af0b7f6d957d056dd32bfeac6e1800cd46b (an automatic harness checkpoint may advance HEAD before the next agent starts, so re-verify at the current HEAD): re-verify at current HEAD, run the five offline verifiers from repo root via `scripts/` (verify_v2_confirmatory_path.py, verify_v2_confirmatory_runbook_1.py, verify_research_v6_spec.py, v6_readiness_preflight.py, verify_research_v2_selection_authorization_1.py), confirm the stable rc=1 signatures are unchanged with no new regressions (path: 8 hash-binding failures; runbook: 5; v6 spec: 4 with spec hash 4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c; preflight: evaluation_eligible=false with blocker_count=6; selection authorization: 6 with authorized value 13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3 retained and the execution path reporting `No module named 'numpy'`), keep both durable handoff files byte-identical, refresh all next-task copies byte-identically with this initial task message, no code changes, no commit.
