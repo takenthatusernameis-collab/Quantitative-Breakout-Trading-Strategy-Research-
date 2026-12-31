@@ -6,7 +6,7 @@ Prior context: the most recent stewardship cycle is recorded in the latest entry
 
 State at handoff: all five offline verifiers exit non-zero rc=1 with stable, documented failures and no new regressions; the v2 confirmatory window is in progress (earliest end 2027-01-17T22:00:00Z, evaluation target 2027-01-20T02:00:00Z) with no artifacts and zero holdout reads; BRAIN-001 RESOLVED_VERIFIED; no v2 research is authorized.
 
-Current HEAD at handoff: `03ede6275e3e6579a5e88fcc9847da0e5340d77d`, advanced from the prior recorded HEAD `e333119ff827685e94cc9d910525014740c60641` by automatic harness checkpoint commit `03ede6275` (chore(kilo): checkpoint agent session), which swept in the prior cycle's handoff entry and next-task message refresh. The intervening diff touches only the 11 handoff/next-task copies (11 files changed, 33 insertions(+), 9 deletions(-)); the path-filtered diff excluding handoff/next-task copies is empty (non-source); the working tree was clean at verification before this cycle's uncommitted handoff/next-task edits.
+Current HEAD at handoff: `0f2593c28349a6cae86487833dd1e1fa66704f2b`, advanced from the prior recorded HEAD `03ede6275e3e6579a5e88fcc9847da0e5340d77d` by automatic harness checkpoint commit `0f2593c28` (chore(kilo): checkpoint agent session), which swept in the prior cycle’s handoff entry (12 lines each) and next-task message refresh (2 insertions/2 deletions each in the nine copies); the intervening diff touches only the 11 handoff/next-task copies (11 files changed, 42 insertions(+), 18 deletions(-)); the path-filtered diff excluding handoff/next-task copies is empty (non-source); the working tree was clean at verification before this cycle’s uncommitted handoff/next-task edits.
 
 1. From the repo root, record the current HEAD with `git rev-parse HEAD` and confirm the working tree is clean before making edits.
 2. Re-run the five offline verifiers from the repo root via `python3 scripts/<verifier>` and confirm each exits non-zero rc=1 with unchanged failure signatures and no new regressions:
@@ -21,3 +21,4 @@ Current HEAD at handoff: `03ede6275e3e6579a5e88fcc9847da0e5340d77d`, advanced fr
 4. Prepend a new dated entry to both durable handoff files (`.kilo/handoff.md` and `research_state/agent_handoff.md`), keeping them byte-identical.
 5. Refresh all nine next-task copies byte-identically to this same initial task message: `NEXT_TASK.md`, `NEXT_AGENT_TASK.md`, `research_state/next_task.md`, `research_state/next_agent_task.md`, `reports/next_task.md`, `reports/NEXT_AGENT_TASK.md`, `reports/next_agent_task.md`, `.kilo/next_task.md`, `.kilo/next_agent_task.md`.
 6. Leave all changes uncommitted (no commit made).
+(End of file - total 24 lines)
