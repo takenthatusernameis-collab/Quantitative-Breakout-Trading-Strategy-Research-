@@ -1,5 +1,12 @@
-Routine stewardship cycle at 2027-01-01T13:45:04Z @ 38f4e3c47416939e15c7aa0d812c0f3962f1b2c6 (follow-up to the completed 2027-01-01T13:00:00Z cycle): re-verify at current HEAD 38f4e3c47416939e15c7aa0d812c0f3962f1b2c6, run the five offline verifiers from repo root via scripts/ (verify_v2_confirmatory_path.py, verify_v2_confirmatory_runbook_1.py, verify_research_v6_spec.py, v6_readiness_preflight.py, verify_research_v2_selection_authorization_1.py), confirm the stable rc=1 signatures are unchanged with no new regressions, keep both durable handoff files (research_state/agent_handoff.md and .kilo/handoff.md) byte-identical, refresh all next-task copies byte-identically with this initial task message, no code changes, no commit.
+# Initial Task Message for Next Agent
 
-All five verifiers exited 1 with stable failure signatures (fresh stdout JSON byte-identical to the committed research_state/stewardship_20261231 JSONs); no new regressions. BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
+**Task:** Re-check v2 confirmatory window readiness on/after 2027-01-17T22:00:00Z.
 
-Substantive next-research task (not yet due; separate): reports/task_message_next_agent.md — re-check v2 confirmatory window readiness on/after 2027-01-17T22:00:00Z. When the window completes, fetch the 14 in-scope assets' 2026-10-19T22:00:00Z->2027-01-17T22:00:00Z 1h closed candles via src/breakout_research/data/fetcher.py, run v2_confirmatory.runner.run_confirmatory, produce the v2 holdout report per required fields, and update the handoff. Until then, do not run confirmatory evaluation or expose holdout candles prematurely.
+When the window completes:
+1. Run `python3 scripts/verify_v2_confirmatory_path.py` and `python3 scripts/verify_v2_confirmatory_runbook_1.py`.
+2. If window reports complete, fetch confirmatory window data for all 14 in-scope assets (2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z, 1h closed candles) via `src/breakout_research/data/fetcher.DataFetcher`.
+3. Run confirmatory evaluation using `v2_confirmatory.runner.run_confirmatory`.
+4. Produce v2 holdout report per required fields.
+5. Update handoff with results.
+
+Until then, no evaluation; do not expose holdout candles prematurely.

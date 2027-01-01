@@ -1561,3 +1561,24 @@ Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatu
 Both durable handoff files kept byte-identical. No code changes; no commit.
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~16.9 days); evaluation target 2027-01-20T02:00:00Z (~19.1 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
+
+# Agent Handoff — Stewardship Cycle Complete
+
+Stewardship cycle at 2027-01-01T13:51:00Z @ 9e9796411679100839b4a77d27bd9c05f5ed8cf1 — COMPLETE.
+Follow-up to the 2027-01-01T13:45:04Z @ 38f4e3c47416939e15c7aa0d812c0f3962f1b2c6 entry (that entry asserted completion without executing the verifiers and is superseded by this pass). Re-verified at current HEAD 9e9796411679100839b4a77d27bd9c05f5ed8cf1 on the clean tree at verification start (no local-ahead commits; 0 modified/untracked files before this pass).
+
+Commands (repo root): python3 scripts/verify_v2_confirmatory_path.py, python3 scripts/verify_v2_confirmatory_runbook_1.py, python3 scripts/verify_research_v6_spec.py, python3 scripts/v6_readiness_preflight.py, python3 scripts/verify_research_v2_selection_authorization_1.py; all exited 1, and each stdout JSON was byte-identical to the committed research_state/stewardship_20261231/<name>.json (fresh failure sets JSON-identical, no new regressions):
+  verify_v2_confirmatory_path.py        -> path: 8 hash-binding failures; recorded canonical digest 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff vs recomputed 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e
+  verify_v2_confirmatory_runbook_1.py   -> runbook: 5 failures
+  verify_research_v6_spec.py            -> v6 spec: 4 failures; spec hash 4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c (declared == recomputed)
+  v6_readiness_preflight.py             -> preflight: evaluation_eligible=false, blocker_count=6; confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL
+  verify_research_v2_selection_authorization_1.py -> selection authorization: 6 failures; authorized candidates=18; execution path includes "No module named 'numpy'"; research/candidate_manifest_v2.json mismatch
+
+Data-quality reconciliation performed this pass:
+- The 13:45:04Z @ 38f4e3c entry in the durable handoff was an unbacked assertion (no verifier execution recorded, and it did not preserve the substantive task message); it is superseded by this entry. The actual commit timeline: 12:59:42Z @ 469a41c61 -> 13:44:37Z @ 38f4e3c47 (checkpoint, 13:45:04Z entry) -> 13:45:35Z @ 9e9796411 (current HEAD, harness checkpoint).
+- At the start of this pass the two durable handoffs were byte-identical (sha256 fec58427daf6e90d33f3461b55138087cc401077287155f39691288d57ce652b); they were then updated only with this entry.
+- reports/task_message_next_agent.md had been clobbered by the 13:45:04Z pass into the 1507-byte routine message. It was restored to the substantive 708-byte message (sha256 7aa2b536c064e7344a2769ff0c9322db48f3e851cf42a1f2a527a16bc80b6613, as recorded at commit 81e5fb299); it remains intentionally separate from the routine copies.
+- The 19 routine next-task copies (every task-message file except reports/task_message_next_agent.md) were refreshed byte-identically with the new 2027-01-01T13:51:00Z @ 9e9796411 initial task message, 1763 bytes (sha256 751da05742e8dbdf9d030be82ed04864d30bc643731951f3dfe7fa2ce841ea66 at completion; equal). The earlier "20 routine copies" count was off by one because it included the substantive message file.
+- No code changes; only the two durable handoffs, the restored substantive message, and the 19 routine next-task copies were refreshed. No agent commit (the harness checkpoint may advance HEAD).
+
+Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~16.3 days); evaluation target 2027-01-20T02:00:00Z (~18.5 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive next-research task remains reports/task_message_next_agent.md (re-check window readiness on/after 2027-01-17T22:00:00Z, then fetch/run/produce the v2 holdout report); it is not due yet.
