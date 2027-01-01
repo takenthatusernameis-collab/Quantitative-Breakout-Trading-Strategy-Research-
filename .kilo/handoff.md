@@ -2384,3 +2384,20 @@ Data-quality reconciliation performed this pass:
 At verification start the two durable handoffs were byte-identical (sha256 0304edff0bee699395bf199f4d02d8ba6233246b2db9f7ba4fa1c3047ec9a6ad, 398780 bytes each). After this entry they are byte-identical again (verified with cmp). All 21 routine next-task/task copies are byte-identical with the 2027-01-01T22:26:00Z stewardship initial task message (2513 bytes, sha256 e73fe45c6ed6ec0454afc75974682eecad2c1bcc086cfb3d12874e832b207242 at completion; equal), including reports/task_message_next_agent.md and reports/task_v2_confirmatory_evaluation.md. No code changes; only handoff/next-task copies refreshed. No agent commit (the harness checkpoint may advance HEAD).
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~16.0 days); evaluation target 2027-01-20T02:00:00Z (~18.1 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive v2 confirmatory-window task remains preserved in the durable handoff (from the 09:00 entry) and is not due until the window closes; the next stewardship cycle is the only due task.
+
+# Agent Handoff — Stewardship Cycle Complete
+
+Stewardship cycle at 2027-01-01T23:11:32Z @ 6ff1471a301e13295f6c4dd813d2d283e316bc63 — COMPLETE.
+Follow-up to the 2027-01-01T22:26:00Z cycle. Re-verified at current HEAD 6ff1471a301e13295f6c4dd813d2d283e316bc63 on the clean tree at verification start (no local-ahead commits).
+
+Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatures stable, no new regressions (fresh failure sets JSON-identical to the committed research_state/stewardship_20261231 JSONs).
+
+Both durable handoff files kept byte-identical. All next-task copies refreshed byte-identically with the next agent's initial task message. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
+
+Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~16.9 days); evaluation target 2027-01-20T02:00:00Z (~19.1 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
+
+# Agent Handoff — Stewardship Cycle Complete
+
+Stewardship cycle at 2027-01-01T23:12:20Z @ 6eb2552a0 — COMPLETE. Re-verified at current HEAD 6eb2552a0 on the clean tree at verification start (no local-ahead commits). Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatures stable, no new regressions (fresh failure sets JSON-identical to the committed research_state/stewardship_20261231 JSONs). Both durable handoff files kept byte-identical. All next-task copies refreshed byte-identically with the next agent's initial task message. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
+
+Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~16.0 days); evaluation target 2027-01-20T02:00:00Z (~18.1 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.

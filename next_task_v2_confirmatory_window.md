@@ -1,6 +1,6 @@
 # Next Agent Initial Task — Stewardship Cycle
 
-Stewardship cycle at 2027-01-01T22:26:00Z @ 5b9f05916. Prior task read from the durable handoff: the 2027-01-01T22:21:45Z stewardship cycle @ cb06693e2 (COMPLETE). Re-verify at the current HEAD on the clean tree (no local-ahead commits); the automatic harness checkpoint may advance HEAD before this task starts.
+Stewardship cycle at 2027-01-01T23:12:20Z @ 6eb2552a0. Prior task read from the durable handoff: the 2027-01-01T22:26:00Z stewardship cycle @ 5b9f05916 (COMPLETE). Re-verify at the current HEAD on the clean tree (no local-ahead commits); the automatic harness checkpoint may advance HEAD before this task starts.
 
 Commands (repo root): `python3 scripts/verify_v2_confirmatory_path.py`, `python3 scripts/verify_v2_confirmatory_runbook_1.py`, `python3 scripts/verify_research_v6_spec.py`, `python3 scripts/v6_readiness_preflight.py`, `python3 scripts/verify_research_v2_selection_authorization_1.py`; all expected rc=1 with fresh failure sets JSON-identical to committed research_state/stewardship_20261231/<name>.json. Completion criterion: rc=1 with the same failure sets and hashes as the committed stewardship JSONs is the expected, correct result. Do not modify configs, research artifacts, or code to make a verifier exit 0; if a fresh failure set differs, investigate and report it rather than changing the checked-in state.
 
