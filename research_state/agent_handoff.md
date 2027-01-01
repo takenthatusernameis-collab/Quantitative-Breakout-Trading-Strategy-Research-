@@ -2227,3 +2227,39 @@ Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.6 days); evaluati
 Stewardship cycle at 2027-01-02T08:00:00Z @ 911f88302cfb1de98f5bbc82e62796e080752ee3 — COMPLETE. Follow-up to the completed 2027-01-02T07:00:00Z cycle. Re-verified at current HEAD 911f88302cfb1de98f5bbc82e62796e080752ee3 on the clean tree at verification start (no local-ahead commits). Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatures stable, no new regressions (fresh failure sets JSON-identical to the committed research_state/stewardship_20261231 JSONs).
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.6 days); evaluation target 2027-01-20T02:00:00Z (~17.8 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
+
+# Agent Handoff — Stewardship Cycle Complete
+
+Stewardship cycle at 2027-01-02T09:00:00Z @ 12142a6566bf68e20530d29636fcc5c630821fb1 — COMPLETE.
+Follow-up to the completed 2027-01-02T08:00:00Z cycle @ 911f88302cfb1de98f5bbc82e62796e080752ee3. Re-verified at current HEAD 12142a6566bf68e20530d29636fcc5c630821fb1 on the clean tree at verification start (no local-ahead commits; the automatic harness checkpoint advanced HEAD from 911f88302cfb1de98f5bbc82e62796e080752ee3 to 12142a6566bf68e20530d29636fcc5c630821fb1 before this task started). The pending 2027-01-02T09:00:00Z task was executed and completed at this HEAD.
+
+Commands (repo root): `python3 scripts/verify_v2_confirmatory_path.py`, `python3 scripts/verify_v2_confirmatory_runbook_1.py`, `python3 scripts/verify_research_v6_spec.py`, `python3 scripts/v6_readiness_preflight.py`, `python3 scripts/verify_research_v2_selection_authorization_1.py`; all exited 1, and each stdout JSON was byte-identical to the committed `research_state/stewardship_20261231/<name>.json` (fresh failure sets JSON-identical, no new regressions):
+  verify_v2_confirmatory_path.py        -> path: 8 hash-binding failures; recorded canonical digest 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff vs recomputed 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e; stdout sha256 45e1d328de965228b36be55aa01b2006dab255e4ee8929fbbf303e9e2ff50134
+  verify_v2_confirmatory_runbook_1.py   -> runbook: 5 failures; 7 failure modes; stdout sha256 5d1562e3dfe23af340b8dc81fd11efec91051bbcba704949ad92e57cb336b5fd
+  verify_research_v6_spec.py            -> v6 spec: 4 failures; spec hash 4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c (declared == recomputed); stdout sha256 a28ccaf3e4405d7629bfcdf2015c3a4f5f429260d4cb5171f35092d016b86ac4
+  v6_readiness_preflight.py             -> preflight: evaluation_eligible=false, blocker_count=6; confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL; stdout sha256 40193407c2bdf7a72ce1333ccdb83b4dbaced08173ac3b54c885af9c2c182724
+  verify_research_v2_selection_authorization_1.py -> selection authorization: 6 failures; authorized value 13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3 retained; execution path: No module named 'numpy'; stdout sha256 29357039bcd93c031eca4112a03106e02b389a7b8a5aedd6046f56ee4c4e8243
+
+Data-quality reconciliation performed this pass:
+- At the start of this pass the two durable handoff files were byte-identical (sha256 de5553b027e8fac2c0bdb3bce4a6bb1e30521b8bde119bc80991b5d5b5423112, 374597 bytes each); they were then updated only with this entry. Both files are byte-identical again (verified with cmp).
+- All 20 canonical routine next-task copies (every task-message file except reports/task_message_next_agent.md) at the start carried the 2027-01-02T08:00:00Z @ 1d0ee96a4d78fdea74207ed925ee2397a47b2053 PENDING initial task message (1697 bytes, sha256 92aa5a2ebcd4e47e8e6fe468288e6ae594b473726a656be961bcd30545d729b6). This pass refreshed all 20 byte-identically with the 2027-01-02T09:00:00Z stewardship initial task message, 1073 bytes (sha256 787eafbb89b745c0e8d022e01339c5c54d86863bf3fcde4a476ed0e4d581391f at completion; equal), per the explicit 09:00 cycle instruction.
+- reports/task_message_next_agent.md at the start carried the 09:00 message (1073 bytes, sha256 787eafbb89b745c0e8d022e01339c5c54d86863bf3fcde4a476ed0e4d581391f). This pass wrote the 2027-01-02T10:00:00Z next-agent initial task message there (1685 bytes, sha256 f165772633d172c9f315a3843f4155aeaab11346a599f87ae92aa160dda10f79 at completion; equal). The 20 routine copies retain the 09:00 message per the cycle instruction, while the main task-message file carries the 10:00 next-agent message.
+- The harness checkpoint 12142a6566bf68e20530d29636fcc5c630821fb1 appended a duplicate of the short 2027-01-02T08:00:00Z @ 911f88302... completion entry to both durable handoffs and replaced the substantive 708-byte v2 confirmatory-window task in reports/task_message_next_agent.md (sha256 7aa2b536c064e7344a2769ff0c9322db48f3e851cf42a1f2a527a16bc80b6613, preserved in commit b2b2fe5c622bdd4b18d834d211deb5001e15ab91 and 911f88302) with the 09:00 stewardship message. Existing handoff entries were left intact; this pass adds only the 09:00 entry. The substantive task text is preserved below.
+- No code changes; only the two durable handoffs and the next-task copies were refreshed. No agent commit (the harness checkpoint may advance HEAD).
+
+Preserved substantive v2 confirmatory-window task (from commit b2b2fe5c622bdd4b18d834d211deb5001e15ab91 / 911f88302cfb1de98f5bbc82e62796e080752ee3; 708 bytes, sha256 7aa2b536c064e7344a2769ff0c9322db48f3e851cf42a1f2a527a16bc80b6613):
+
+# Initial Task Message for Next Agent
+
+**Task:** Re-check v2 confirmatory window readiness on/after 2027-01-17T22:00:00Z.
+
+When the window completes:
+1. Run `python3 scripts/verify_v2_confirmatory_path.py` and `python3 scripts/verify_v2_confirmatory_runbook_1.py`.
+2. If window reports complete, fetch confirmatory window data for all 14 in-scope assets (2026-10-19T22:00:00Z → 2027-01-17T22:00:00Z, 1h closed candles) via `src/breakout_research/data/fetcher.DataFetcher`.
+3. Run confirmatory evaluation using `v2_confirmatory.runner.run_confirmatory`.
+4. Produce v2 holdout report per required fields.
+5. Update handoff with results.
+
+Until then, no evaluation; do not expose holdout candles prematurely.
+
+Context: v2 confirmatory window ends 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z; no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive next-research task remains the v2 confirmatory-window task preserved above (re-check window readiness on/after 2027-01-17T22:00:00Z, then fetch/run/produce the v2 holdout report); it is not due until the window closes.
