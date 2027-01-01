@@ -1,6 +1,6 @@
-Stewardship cycle at 2027-01-02T03:00:00Z @ f956e15760620c6fa7a76d5f9d143fb2e52658cd — PENDING.
+Stewardship cycle at 2027-01-02T04:00:00Z @ af19bed1e577f2fde89b29550149f5cad65e6e56 — PENDING.
 
-Follow-up to the completed 2027-01-02T02:00:00Z cycle @ 1b7698a6010bca04af94ded93b5154c9e9341b98. Re-verify at current HEAD on the clean tree at verification start; the automatic harness checkpoint may advance HEAD before this task starts.
+Follow-up to the completed 2027-01-02T03:00:00Z cycle @ f956e15760620c6fa7a76d5f9d143fb2e52658cd. Re-verify at current HEAD on the clean tree at verification start; the automatic harness checkpoint may advance HEAD before this task starts.
 
 Commands (repo root): python3 scripts/verify_v2_confirmatory_path.py, python3 scripts/verify_v2_confirmatory_runbook_1.py, python3 scripts/verify_research_v6_spec.py, python3 scripts/v6_readiness_preflight.py, python3 scripts/verify_research_v2_selection_authorization_1.py; all expected rc=1 with stable signatures (fresh failure sets JSON-identical to committed research_state/stewardship_20261231 JSONs, no new regressions).
 
