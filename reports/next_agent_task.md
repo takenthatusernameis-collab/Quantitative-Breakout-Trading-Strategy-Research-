@@ -1,6 +1,6 @@
 # Next Agent Initial Task — Stewardship Cycle
 
-Stewardship cycle at 2027-01-02T10:00:00Z. Re-verify at current HEAD on the clean tree (no local-ahead commits).
+Stewardship cycle at 2027-01-01T22:16:26Z. Re-verify at current HEAD on the clean tree (no local-ahead commits).
 
 Commands (repo root): `python3 scripts/verify_v2_confirmatory_path.py`, `python3 scripts/verify_v2_confirmatory_runbook_1.py`, `python3 scripts/verify_research_v6_spec.py`, `python3 scripts/v6_readiness_preflight.py`, `python3 scripts/verify_research_v2_selection_authorization_1.py`; all expected rc=1 with fresh failure sets JSON-identical to committed research_state/stewardship_20261231/<name>.json.
 
