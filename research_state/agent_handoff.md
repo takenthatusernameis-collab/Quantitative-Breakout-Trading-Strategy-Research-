@@ -2033,3 +2033,13 @@ Data-quality reconciliation performed this pass:
 At verification start the two durable handoff files were not byte-identical (sha256 8757ebe259b9d5ca5ddc00e5d9d8c1d9a6c31b0ccbc9861728f21adc26850b70 and f8b77d03b3686fb1a66b5bcbe67a0055341a5a8ef37610fe3b46c58c53853cda respectively). After reconciling the missing 360659a5d entry and appending this entry they are byte-identical again (verified with cmp). All 20 routine next-task/task copies are byte-identical with the 2027-01-02T03:00:00Z @ f956e15760620c6fa7a76d5f9d143fb2e52658cd initial task message (1740 bytes, sha256 9394e5a519dfed0623fe4e47fc88915b06eec54b0bb510954883dc31af9003f7 at completion; equal), and reports/task_message_next_agent.md remains intact at 708 bytes / sha256 7aa2b536c064e7344a2769ff0c9322db48f3e851cf42a1f2a527a16bc80b6613. No code changes; only handoff/next-task copies refreshed. No agent commit (the harness checkpoint may advance HEAD).
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.8 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive next-research task remains reports/task_message_next_agent.md (re-check window readiness on/after 2027-01-17T22:00:00Z, then fetch/run/produce the v2 holdout report); it is not due yet.
+
+# Agent Handoff — Stewardship Cycle Complete
+
+Stewardship cycle at 2027-01-02T03:00:00Z @ f956e15760620c6fa7a76d5f9d143fb2e52658cd — COMPLETE.
+
+Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatures stable, no new regressions (fresh failure sets JSON-identical to the committed research_state/stewardship_20261231 JSONs).
+
+Both durable handoff files kept byte-identical. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
+
+Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.8 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
