@@ -1,8 +1,8 @@
-Stewardship cycle at 2027-01-02T04:00:00Z @ (current HEAD) — PENDING.
+Stewardship cycle at 2027-01-01T21:00:00Z @ (current HEAD) — PENDING.
 
-Follow-up to the completed 2027-01-02T03:00:00Z cycle. Re-verify at current HEAD on the clean tree at verification start; the automatic harness checkpoint may advance HEAD before this task starts.
+Follow-up to the completed 2027-01-01T20:07:47Z cycle. Re-verify at current HEAD on the clean tree at verification start; the automatic harness checkpoint may advance HEAD before this task starts.
 
-Commands (repo root): python3 scripts/verify_v2_confirmatory_path.py, python3 scripts/verify_v2_confirmatory_runbook_1.py, python3 scripts/verify_research_v6_spec.py, python3 scripts/v6_readiness_preflight.py, python3 scripts/verify_research_v2_selection_authorization_1.py; all expected rc=1 with stable signatures (fresh failure sets JSON-identical to committed research_state/stewardship_20261231 JSONs, no new regressions).
+Commands (repo root): python3 scripts/verify_v2_confirmatory_path.py, python3 scripts/verify_v2_confirmatory_runbook_1.py, python3 scripts/verify_research_v6_spec.py, python3 scripts/v6_readiness_preflight.py, python3 scripts/verify_research_v2_selection_authorization_1.py; all expected rc=1 with stable signatures (fresh failure sets JSON-identical to committed research_state/stewardship JSONs, no new regressions).
 
 Completion criterion: rc=1 with the same failure sets and hashes as the committed stewardship JSONs is the expected, correct result. Do not modify configs, research artifacts, or code to make a verifier exit 0; if a fresh failure set differs, investigate and report it rather than changing the checked-in state.
 
