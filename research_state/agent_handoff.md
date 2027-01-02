@@ -2919,3 +2919,19 @@ Data-quality reconciliation performed this pass:
 At verification start the two durable handoffs were byte-identical (sha256 82b0bcf4f5833c0eb5b3ad95f39bfed5fc74d28ad9ea36e236b75962316866e1, 487595 bytes each). After this entry they are byte-identical again (verified with cmp). All 20 routine next-task/task copies are byte-identical with the 2027-01-02T03:15:00Z next-agent initial task message (1712 bytes, sha256 bbd5bbdc2aa5b752b41a6217742fff1f88680199eb077e2e136d7ca2001b8a2c at completion; equal). After refreshing the copies, the five verifiers were re-run and still exited 1 with stdout JSON byte-identical to the committed research_state/stewardship_20261231 JSONs (no new regressions). No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.8 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive v2 confirmatory-window task remains preserved in the durable handoff (from the 09:00 entry) and is not due until the window closes; the next stewardship cycle is the only due task.
+
+# Agent Handoff — Stewardship Cycle Complete
+
+Stewardship cycle at 2027-01-02T03:12:35Z @ 62c8cb1b15ac3dbd9ed7510ba33ee1060862e361 — COMPLETE.
+Follow-up to the completed 2027-01-02T03:10:00Z cycle. Re-verified at current HEAD 62c8cb1b15ac3dbd9ed7510ba33ee1060862e361 on the clean tree at verification start (no local-ahead commits).
+
+Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatures stable, no new regressions (fresh failure sets JSON-identical to the committed research_state/stewardship_20261231 JSONs):
+  verify_v2_confirmatory_path.py        -> path: 8 hash-binding failures; recorded canonical digest 3e8e4169522d962c004a9e649ea8c978e08f52f4d6102bb68737f7d4180ba0ff vs recomputed 8cd17522f0f8161c014d1b919ae65071a2dc4c85112dadbe8947bd00e37ae45e
+  verify_v2_confirmatory_runbook_1.py   -> runbook: 5 failures
+  verify_research_v6_spec.py            -> v6 spec: 4 failures; spec hash 4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c
+  v6_readiness_preflight.py             -> preflight: evaluation_eligible=false, blocker_count=6; confirmatory_scope_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_retrieval_contract BLOCKED_PROTOCOL_CONFLICT, confirmatory_runner BLOCKED_ENGINEERING, selected_configurations_manifest BLOCKED_EXTERNAL, confirmatory_authorization NOT_AUTHORIZED, confirmatory_benchmark BLOCKED_EXTERNAL
+  verify_research_v2_selection_authorization_1.py -> selection authorization: 6 failures; authorized value 13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3 retained; execution path: No module named 'numpy'
+
+Both durable handoff files kept byte-identical. All next-task copies refreshed byte-identically with the next agent's initial task message. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
+
+Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.8 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
