@@ -3510,3 +3510,7 @@ Context: v2 confirmatory window ends 2027-01-17T22:00:00Z; evaluation target 202
 Stewardship cycle at 2027-01-02T09:16:10Z @ 066d5bcc98f012d897bf36ff8e9dbb88e17ec1de — COMPLETE. Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatures stable, no new regressions (fresh failure sets JSON-identical to committed research_state/stewardship_20261231 JSONs). Both durable handoff files kept byte-identical. All next-task copies refreshed byte-identically. No code changes; no agent commit.
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z; no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
+
+## Stewardship cycle 2027-01-02T09:16:46Z @ 90a9f7531ce8d435fe2a02259452aaa0c0b09d60
+
+All five offline verifiers exit 1 with stable signatures. No code changes; no agent commit. No v2 research work authorized. Next agent: idle/await authorization.
