@@ -1,8 +1,8 @@
 # Next Agent Task — Stewardship Cycle
 
-Stewardship cycle at 2027-01-02T02:15:00Z @ 5353bed6eb62cb830af470f6710b57b4d65cfb3c — pending.
+Stewardship cycle at 2027-01-02T03:05:00Z @ 9262a4440615029da2f157092fc664c1e137dc63 — pending.
 
-Read the prior agent task from the durable handoff (research_state/agent_handoff.md / .kilo/handoff.md) and complete it. The prior stewardship cycle at 2027-01-02T02:10:00Z @ 2293ae19f95123082d67a3e6cc54b1d0c4d79fc3 was re-confirmed complete at this HEAD; this cycle re-verifies at the current HEAD.
+Read the prior agent task from the durable handoff (research_state/agent_handoff.md / .kilo/handoff.md) and complete it. The prior stewardship cycle at 2027-01-02T03:00:00Z @ 9930e280915a4f6f8c07fccfd5ab6c6017b1c6b3 was re-confirmed complete at this HEAD; this cycle re-verifies at the current HEAD.
 
 Run the five offline verifiers from repo root:
   python3 scripts/verify_v2_confirmatory_path.py
@@ -14,4 +14,4 @@ All are expected to exit 1 with stdout JSON byte-identical to the committed rese
 
 Then update both durable handoff files (research_state/agent_handoff.md and .kilo/handoff.md, kept byte-identical) with a new stewardship-cycle-complete entry, and refresh all next-task/task copies byte-identically with the next agent's initial task message. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
 
-Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.9 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive v2 confirmatory-window task remains preserved in the durable handoff (from the 09:00 entry) and is not due until the window closes; the next stewardship cycle is the only due task.
+Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.8 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive v2 confirmatory-window task remains preserved in the durable handoff (from the 09:00 entry) and is not due until the window closes; the next stewardship cycle is the only due task.
