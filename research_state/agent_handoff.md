@@ -3452,18 +3452,3 @@ Stewardship cycle at 2027-01-02T08:20:00Z @ 99b4001bf6d5455e31eee70c8975f52c960a
 Ran the five offline verifiers from repo root — all exited 1 with stdout JSON byte-identical to committed research_state/stewardship_20261231/<name>.json. No new regressions; no code changes.
 
 Both durable handoff files kept byte-identical. No agent commit.
-
-# Agent Handoff — Stewardship Cycle Complete
-
-Stewardship cycle at 2027-01-02T08:21:31Z @ 8945ebec — COMPLETE. Re-verified at current HEAD 8945ebec on the clean tree at verification start (no local-ahead commits).
-
-Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatures stable, no new regressions (fresh failure sets JSON-identical to the committed research_state/stewardship_20261231 JSONs):
-  verify_v2_confirmatory_path.py        -> path: 8 hash-binding failures
-  verify_v2_confirmatory_runbook_1.py   -> runbook: 5 failures
-  verify_research_v6_spec.py            -> v6 spec: 4 failures
-  v6_readiness_preflight.py             -> preflight: evaluation_eligible=false, blocker_count=6
-  verify_research_v2_selection_authorization_1.py -> selection authorization: 6 failures; execution path: No module named 'numpy'
-
-No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
-
-Context: v2 confirmatory window ends 2027-01-17T22:00:00Z; evaluation target 2027-01-20T02:00:00Z; no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
