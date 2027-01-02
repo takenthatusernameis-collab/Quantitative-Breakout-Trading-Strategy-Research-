@@ -3045,3 +3045,27 @@ Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatu
 Both durable handoff files kept byte-identical. All next-task copies refreshed byte-identically with the next agent's initial task message. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.7 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized.
+
+# Agent Handoff — Stewardship Cycle Complete
+
+Stewardship cycle at 2027-01-02T05:01:27Z @ 3c3456a394feee821513ae49f67d67ce3fb97046 — COMPLETE.
+Follow-up to the completed 2027-01-02T04:10:00Z cycle @ c1dfdc03c7516a211626c5ba7462dd82d2caea96. Re-verified at current HEAD 3c3456a394feee821513ae49f67d67ce3fb97046 on the clean tree at verification start (no local-ahead commits; automatic harness checkpoint may advance HEAD).
+
+Ran the five offline verifiers from repo root via scripts/ — all exited 1, signatures stable, no new regressions (fresh stdout JSON byte-identical to the committed research_state/stewardship_20261231 JSONs):
+  verify_v2_confirmatory_path.py        -> 8 hash-binding failures; stdout sha256 45e1d328de965228b36be55aa01b2006dab255e4ee8929fbbf303e9e2ff50134
+  verify_v2_confirmatory_runbook_1.py   -> 5 failures; stdout sha256 5d1562e3dfe23af340b8dc81fd11efec91051bbcba704949ad92e57cb336b5fd
+  verify_research_v6_spec.py            -> 4 failures; spec hash 4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c; stdout sha256 a28ccaf3e4405d7629bfcdf2015c3a4f5f429260d4cb5171f35092d016b86ac4
+  v6_readiness_preflight.py             -> evaluation_eligible=false, blocker_count=6; stdout sha256 40193407c2bdf7a72ce1333ccdb83b4dbaced08173ac3b54c885af9c2c182724
+  verify_research_v2_selection_authorization_1.py -> 6 failures; authorized value 13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3 retained; execution path: No module named 'numpy'; stdout sha256 29357039bcd93c031eca4112a03106e02b389a7b8a5aedd6046f56ee4c4e8243
+
+Both durable handoff files kept byte-identical. All 21 next-task copies refreshed byte-identically with the new initial task message (below; 1730 bytes, sha256 2abb5e97e5ca00f66925fb4cd75428adcaf6c6d40f2693639010588b5c1520fe). No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
+
+Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.7 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive v2 confirmatory-window task remains preserved in the durable handoff and is not due until the window closes; the next stewardship cycle is the only due task.
+
+Next agent initial task message (byte-identical in all 21 next-task copies):
+
+Stewardship cycle at 2027-01-02T05:01:27Z @ 3c3456a394feee821513ae49f67d67ce3fb97046 — COMPLETE (follow-up to the completed 2027-01-02T04:10:00Z cycle @ c1dfdc03c7516a211626c5ba7462dd82d2caea96; clean tree at verification start, no local-ahead commits).
+
+Next agent initial task: run the five offline verifiers from repo root — scripts/verify_v2_confirmatory_path.py, scripts/verify_v2_confirmatory_runbook_1.py, scripts/verify_research_v6_spec.py, scripts/v6_readiness_preflight.py, scripts/verify_research_v2_selection_authorization_1.py. Confirm each exits 1 and stdout JSON is byte-identical to the committed research_state/stewardship_20261231/<name>.json. Refresh all next-task copies byte-identically with this initial task message. Keep both durable handoff files (.kilo/handoff.md and research_state/agent_handoff.md) byte-identical. No code changes; no agent commit. No v2 research work authorized; the substantive v2 confirmatory-window task is not due until 2027-01-17T22:00:00Z.
+
+This cycle: all five verifiers exited 1 with stdout JSON byte-identical to the committed stewardship JSONs (no new regressions) — path 8 hash-binding failures; runbook 5 failures; v6 spec 4 failures (spec hash 4a07911a1e0a79e0489e0ff638526ffeef2f2d217696e80308c77b440dbeac9c); preflight evaluation_eligible=false, blocker_count=6; selection authorization 6 failures (authorized value 13172b2e87ab5b5a8e7462c11ee31d9c1fc489f1a5350635a2f7743f7f6c00b3 retained; execution path: No module named 'numpy'). Both durable handoff files kept byte-identical. All 21 next-task copies refreshed byte-identically with this message. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
