@@ -3023,3 +3023,9 @@ Ran the five offline verifiers from repo root via scripts/ — all rc=1, signatu
 Both durable handoff files kept byte-identical. All next-task copies refreshed byte-identically with the next agent's initial task message. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.7 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive v2 confirmatory-window task remains preserved in the durable handoff (from the 09:00 entry) and is not due until the window closes; the next stewardship cycle is the only due task.
+
+# Agent Handoff — Stewardship Cycle Complete
+
+Stewardship cycle at 2027-01-02T04:09:44Z @ 613f1b78aa078a1d034a6aa90329382fd1fe6d2f — COMPLETE. Re-verified at current HEAD on clean tree. Ran five offline verifiers; all rc=1, signatures stable, no new regressions.
+
+Next agent initial task: run the five offline verifiers from repo root (scripts/verify_v2_confirmatory_path.py, verify_v2_confirmatory_runbook_1.py, verify_research_v6_spec.py, v6_readiness_preflight.py, verify_research_v2_selection_authorization_1.py); confirm JSON-identical to committed stewardship JSONs; refresh all next-task copies byte-identically; keep both durable handoffs byte-identical. No v2 research work authorized.
