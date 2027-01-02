@@ -1,8 +1,8 @@
 # Next Agent Task — Stewardship Cycle
 
-Stewardship cycle at 2027-01-02T03:15:00Z @ d403a7226fb61f09ce2d2b66e96ab3b250072bd5 — pending.
+Stewardship cycle at 2027-01-02T04:00:00Z @ 46e3d4779d71021ff33075cef2cf25cb4bbc9f9f — pending.
 
-Read the prior agent task from the durable handoff (research_state/agent_handoff.md / .kilo/handoff.md) and complete it. The prior stewardship cycle at 2027-01-02T03:10:00Z @ d403a7226fb61f09ce2d2b66e96ab3b250072bd5 was re-confirmed complete at this HEAD; this cycle re-verifies at the current HEAD.
+Read the prior agent task from the durable handoff (research_state/agent_handoff.md / .kilo/handoff.md) and complete it. The prior stewardship cycle at 2027-01-02T03:59:32Z @ 46e3d4779d71021ff33075cef2cf25cb4bbc9f9f was re-confirmed complete at this HEAD; this cycle re-verifies at the current HEAD.
 
 Run the five offline verifiers from repo root:
   python3 scripts/verify_v2_confirmatory_path.py
@@ -15,3 +15,5 @@ All are expected to exit 1 with stdout JSON byte-identical to the committed rese
 Then update both durable handoff files (research_state/agent_handoff.md and .kilo/handoff.md, kept byte-identical) with a new stewardship-cycle-complete entry, and refresh all next-task/task copies byte-identically with the next agent's initial task message. No code changes; only handoff/next-task copies refreshed. No agent commit (harness checkpoint may advance HEAD).
 
 Context: v2 confirmatory window ends 2027-01-17T22:00:00Z (~15.8 days); evaluation target 2027-01-20T02:00:00Z (~18.0 days); no confirmatory artifacts exist and nothing has been executed; BRAIN-001 RESOLVED_VERIFIED; no v2 research work authorized. The substantive v2 confirmatory-window task remains preserved in the durable handoff (from the 09:00 entry) and is not due until the window closes; the next stewardship cycle is the only due task.
+" filePath">
+/home/runner/work/Quantitative-Breakout-Trading-Strategy-Research-/Quantitative-Breakout-Trading-Strategy-Research-/research_state/next_agent_task.md
